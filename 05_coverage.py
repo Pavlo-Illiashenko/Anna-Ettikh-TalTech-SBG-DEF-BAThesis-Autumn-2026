@@ -1,0 +1,112 @@
+"""Step 5 - coverage metrics, tables and charts for the feasibility memo."""
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import pandas as pd
+import config
+
+DV = {
+    "EV/Sales":  ("enterpriseValue", "totalRevenue"),
+    "EV/EBITDA": ("enterpriseValue", "ebitda"),
+    "P/E":       ("marketCap", "trailingEps"),
+}
+FIELDS = ["marketCap", "enterpriseValue", "totalRevenue", "ebitda", "trailingEps",
+          "totalDebt", "revenueGrowth", "profitMargins", "returnOnAssets",
+          "sector", "country", "currency"]
+
+
+def _flags(df):
+    for dv, (num, den) in DV.items():
+        both = df[num].notna() & df[den].notna()
+        pos = pd.to_numeric(df[den], errors="coerce") > 0
+        df[f"has::{dv}"] = both
+        df[f"ok::{dv}"] = both & pos
+    df["is_financial"] = df.sector.astype(str).str.contains(
+        "Financial", case=False, na=False)
+    return df
+
+
+def tables(df):
+    res = df[df.resolved].copy()
+    out = {}
+
+    out["01_headline"] = pd.DataFrame([{
+        "holdings_in_pilot": len(df),
+        "resolved_on_yahoo": int(df.resolved.sum()),
+        "resolution_rate": round(df.resolved.mean(), 4),
+        **{f"complete_{k}": round(res[f'ok::{k}'].mean(), 4) for k in DV},
+    }]).T.rename(columns={0: "value"})
+
+    out["02_resolution_by_region"] = (
+        df.groupby("region").agg(n=("ticker", "size"), resolved=("resolved", "sum"))
+          .assign(rate=lambda t: (t.resolved / t.n).round(4)))
+
+    out["03_field_coverage"] = pd.DataFrame({
+        "non_null_rate": {f: round(res[f].notna().mean(), 4)
+                          for f in FIELDS if f in res}}).sort_values("non_null_rate")
+
+    rows = []
+    for dv in DV:
+        num, den = DV[dv]
+        d = pd.to_numeric(res[den], errors="coerce")
+        rows.append({
+            "dependent_variable": dv,
+            "both_fields_present": round(res[f"has::{dv}"].mean(), 4),
+            "denominator_positive": round(res[f"ok::{dv}"].mean(), 4),
+            "lost_to_missing": round((~res[f"has::{dv}"]).mean(), 4),
+            "lost_to_neg_or_zero": round((res[f"has::{dv}"] & ~(d > 0)).mean(), 4),
+            "usable_ex_financials": round(
+                res.loc[~res.is_financial, f"ok::{dv}"].mean(), 4),
+        })
+    out["04_dv_usability"] = pd.DataFrame(rows).set_index("dependent_variable")
+
+    out["05_dv_by_region"] = res.groupby("region")[
+        [f"ok::{k}" for k in DV]].mean().round(4)
+    out["06_dv_by_sample"] = res.groupby("sample")[
+        [f"ok::{k}" for k in DV]].mean().round(4)
+    out["07_suffix_used"] = (res.suffix_used.value_counts()
+                             .rename("holdings").to_frame())
+    return out
+
+
+def charts(t):
+    fc = t["03_field_coverage"]
+    fig, ax = plt.subplots(figsize=(7, 4.2))
+    ax.barh(fc.index, fc.non_null_rate * 100, color="#4C72B0")
+    ax.set_xlabel("% of resolved holdings with a non-null value")
+    ax.set_xlim(0, 100)
+    ax.set_title("Yahoo Finance field coverage")
+    ax.grid(axis="x", alpha=.3)
+    fig.tight_layout()
+    fig.savefig(config.FIG_DIR / "fig1_field_coverage.png", dpi=200)
+    plt.close(fig)
+
+    r = t["05_dv_by_region"] * 100
+    fig, ax = plt.subplots(figsize=(7.5, 4.2))
+    r.plot(kind="bar", ax=ax, color=["#4C72B0", "#DD8452", "#55A868"])
+    ax.set_ylabel("% usable")
+    ax.set_ylim(0, 100)
+    ax.set_title("Usable observations per dependent variable, by region")
+    ax.legend([c.split("::")[1] for c in r.columns], frameon=False)
+    ax.grid(axis="y", alpha=.3)
+    plt.xticks(rotation=20, ha="right")
+    fig.tight_layout()
+    fig.savefig(config.FIG_DIR / "fig2_dv_by_region.png", dpi=200)
+    plt.close(fig)
+
+
+def main():
+    df = _flags(pd.read_csv(config.OUTPUT_DIR / "pilot_raw.csv"))
+    t = tables(df)
+    with pd.ExcelWriter(config.OUTPUT_DIR / "coverage_tables.xlsx") as xl:
+        for name, tab in t.items():
+            tab.to_excel(xl, sheet_name=name[:31])
+    charts(t)
+    for name, tab in t.items():
+        print(f"\n===== {name} =====")
+        print(tab.to_string())
+    print(f"\nwrote {config.OUTPUT_DIR/'coverage_tables.xlsx'} and 2 figures")
+
+
+if __name__ == "__main__":
+    main()
