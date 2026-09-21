@@ -9,3 +9,6 @@ __pycache__/
 *.docx
 .DS_Store
 .env
+memo/node_modules/
+memo/package-lock.json
+memo/*.pdf

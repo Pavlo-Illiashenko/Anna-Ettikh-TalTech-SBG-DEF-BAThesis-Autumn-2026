@@ -66,8 +66,9 @@ def tables(df):
         })
     out["04_dv_usability"] = pd.DataFrame(rows).set_index("dependent_variable")
 
-    out["05_dv_by_region"] = res.groupby("region")[
-        [f"ok::{k}" for k in DV]].mean().round(4)
+    reg = res.groupby("region")[[f"ok::{k}" for k in DV]].mean().round(4)
+    reg.insert(0, "n", res.groupby("region").size())
+    out["05_dv_by_region"] = reg
     out["06_dv_by_sample"] = res.groupby("sample")[
         [f"ok::{k}" for k in DV]].mean().round(4)
     out["07_suffix_used"] = (res.suffix_used.value_counts()
@@ -87,7 +88,11 @@ def charts(t):
     fig.savefig(config.FIG_DIR / "fig1_field_coverage.png", dpi=200)
     plt.close(fig)
 
-    r = t["05_dv_by_region"] * 100
+    # Strata with fewer than 10 resolved firms are too thin to plot honestly.
+    reg = t["05_dv_by_region"]
+    reg = reg[reg.n >= 10]
+    r = reg.drop(columns="n") * 100
+    r.index = [f"{i}\n(n={int(n)})" for i, n in zip(reg.index, reg.n)]
     fig, ax = plt.subplots(figsize=(7.5, 4.2))
     r.plot(kind="bar", ax=ax, color=["#4C72B0", "#DD8452", "#55A868"])
     ax.set_ylabel("% usable")
@@ -95,7 +100,7 @@ def charts(t):
     ax.set_title("Usable observations per dependent variable, by region")
     ax.legend([c.split("::")[1] for c in r.columns], frameon=False)
     ax.grid(axis="y", alpha=.3)
-    plt.xticks(rotation=20, ha="right")
+    plt.xticks(rotation=0, fontsize=8)
     fig.tight_layout()
     fig.savefig(config.FIG_DIR / "fig2_dv_by_region.png", dpi=200)
     plt.close(fig)
