@@ -52,11 +52,11 @@ def _resolved(info):
 def pull(df=None):
     if df is None:
         df = pd.read_csv(config.OUTPUT_DIR / "pilot_sample.csv")
-    df = df.drop_duplicates(subset=["ticker", "country"]).copy()
+    df = df.drop_duplicates(subset=["ticker", "isin"]).copy()
 
     rows, n_cached = [], 0
     for i, r in enumerate(df.itertuples(), 1):
-        rec = {"ticker": r.ticker, "country": r.country, "region": r.region,
+        rec = {"ticker": r.ticker, "isin": getattr(r, "isin", None), "iso": r.iso, "region_isin": r.region_isin,
                "name_file": getattr(r, "name", None), "sample": r.sample,
                "resolved_symbol": None, "suffix_used": None, "n_tried": 0}
         for cand in str(r.candidates).split("|"):
@@ -86,7 +86,7 @@ def report(df):
     print(f"Resolved on Yahoo : {int(df.resolved.sum()):,}/{len(df):,} "
           f"({df.resolved.mean():.1%})")
     print("\nResolution rate by region:")
-    t = df.groupby("region").agg(n=("ticker", "size"), resolved=("resolved", "sum"))
+    t = df.groupby("region_isin").agg(n=("ticker", "size"), resolved=("resolved", "sum"))
     t["rate"] = (t.resolved / t.n).map("{:.1%}".format)
     print(t.to_string())
 

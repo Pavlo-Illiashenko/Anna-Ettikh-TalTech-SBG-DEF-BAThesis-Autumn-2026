@@ -4,6 +4,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pandas as pd
 import config
+from markets import region_of_country_name
 
 DV = {
     "EV/Sales":  ("enterpriseValue", "totalRevenue"),
@@ -23,6 +24,11 @@ def _flags(df):
         df[f"ok::{dv}"] = both & pos
     df["is_financial"] = df.sector.astype(str).str.contains(
         "Financial", case=False, na=False)
+    # Authoritative region comes from Yahoo's own country, because an ISIN gives
+    # legal domicile (Cayman, Bermuda) rather than where the firm operates.
+    df["region"] = df.country.map(region_of_country_name)
+    df.loc[df.region.eq("Other/Unmapped") | df.country.isna(), "region"] = \
+        df.region_isin
     return df
 
 
@@ -38,7 +44,7 @@ def tables(df):
     }]).T.rename(columns={0: "value"})
 
     out["02_resolution_by_region"] = (
-        df.groupby("region").agg(n=("ticker", "size"), resolved=("resolved", "sum"))
+        df.groupby("region_isin").agg(n=("ticker", "size"), resolved=("resolved", "sum"))
           .assign(rate=lambda t: (t.resolved / t.n).round(4)))
 
     out["03_field_coverage"] = pd.DataFrame({

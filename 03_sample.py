@@ -21,14 +21,14 @@ def draw(df=None):
     a["sample"] = "A_random50"
 
     if pool.value.notna().any():
-        pool["size_band"] = pool.groupby("region").value.transform(
+        pool["size_band"] = pool.groupby("region_isin").value.transform(
             lambda s: pd.qcut(s.rank(method="first"), 3,
                               labels=["small", "mid", "large"])
             if s.notna().sum() >= 3 else "all")
     else:
         pool["size_band"] = "all"
 
-    strata = pool.groupby(["region", "size_band"], observed=True)
+    strata = pool.groupby(["region_isin", "size_band"], observed=True)
     per = max(1, config.N_STRATIFIED // max(1, strata.ngroups))
     b = strata.apply(
         lambda g: g.sample(n=min(per, len(g)), random_state=rng),
@@ -44,7 +44,7 @@ def report(df):
     print("Sample sizes:")
     print(df["sample"].value_counts().to_string())
     print("\nComposition by region (%):")
-    comp = pd.crosstab(df.region, df["sample"], normalize="columns") * 100
+    comp = pd.crosstab(df.region_isin, df["sample"], normalize="columns") * 100
     print(comp.round(1).to_string())
     print("\n^ the gap between these two columns is the sampling-bias finding.")
 

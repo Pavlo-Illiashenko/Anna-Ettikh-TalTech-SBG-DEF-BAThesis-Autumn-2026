@@ -1,112 +1,112 @@
-"""Step 1 - load the fund holdings file and normalise it.
+"""Step 1 - load the VT holdings file and normalise it.
 
-Issuer holdings files vary (preamble rows, differing column names), so the
-loader sniffs the header row and maps columns by keyword rather than assuming
-a fixed layout. Writes output/holdings_clean.csv and prints the universe stats
-that go into the memo.
+Accepts the JSON payload captured from Vanguard's fund-data endpoint
+(holdingDetails.equityHoldings) or a CSV/XLSX export. Writes
+output/holdings_clean.csv and prints the universe stats for the memo.
 """
+import json
 import sys
 import pandas as pd
 import config
-from markets import region_of
+from markets import iso_of, region_of
 
-WANT = {
+CSV_WANT = {
     "ticker":  ["ticker", "symbol"],
-    "name":    ["name", "security", "issuer", "description"],
-    "country": ["country", "location", "market"],
-    "sector":  ["sector", "industry"],
-    "value":   ["market value", "marketvalue", "value", "base market value"],
-    "weight":  ["% of fund", "weight", "% of net", "percent"],
+    "name":    ["holdings", "name", "security", "description"],
+    "isin":    ["isin"],
+    "sedol":   ["sedol"],
+    "cusip":   ["cusip"],
+    "value":   ["market value", "marketvalue"],
+    "weight":  ["% of fund", "weight", "percent"],
+    "shares":  ["shares", "quantity"],
 }
 
 
-def _find_header(path, nrows=30):
-    """Return the row index that looks like the real header.
+def _money(s):
+    return pd.to_numeric(
+        s.astype(str).str.replace(r"[^0-9.\-]", "", regex=True), errors="coerce")
 
-    Read with a wide fixed column count so a 1-cell preamble row cannot make
-    pandas infer a 1-column file and swallow the real header.
-    """
+
+def _from_json(path):
+    d = json.loads(path.read_text())
+    hd = d.get("holdingDetails")
+    if not hd or "equityHoldings" not in hd:
+        sys.exit(f"{path.name}: no holdingDetails.equityHoldings found. "
+                 f"Top-level keys: {list(d)}")
+    eq = pd.DataFrame(hd["equityHoldings"])
+    out = pd.DataFrame({
+        "ticker": eq.get("ticker"),
+        "name":   eq.get("securityLongDescription"),
+        "isin":   eq.get("isin"),
+        "sedol":  eq.get("sedol"),
+        "cusip":  eq.get("cusip"),
+        "shares": _money(eq.get("shareQuantity")),
+        "value":  _money(eq.get("marketValueBaseCurrency")),
+        "weight": _money(eq.get("marketValuePercentage")),
+        "security_type": eq.get("securityType"),
+    })
+    return out, hd.get("asOfDate", "unknown")
+
+
+def _from_table(path):
     if path.suffix.lower() in (".xlsx", ".xls"):
-        probe = pd.read_excel(path, nrows=nrows, header=None, dtype=str)
+        df = pd.read_excel(path, dtype=str)
     else:
-        probe = pd.read_csv(path, nrows=nrows, header=None, dtype=str,
-                            names=range(40), engine="python",
-                            on_bad_lines="skip", encoding_errors="replace")
-    best, best_hits = 0, -1
-    for i in range(len(probe)):
-        cells = [str(c).strip().lower() for c in probe.iloc[i].tolist()
-                 if str(c) != "nan"]
-        hits = sum(any(any(k in c for k in keys) for c in cells)
-                   for keys in WANT.values())
-        if hits > best_hits:
-            best, best_hits = i, hits
-    return best
+        df = pd.read_csv(path, dtype=str, on_bad_lines="skip",
+                         encoding_errors="replace")
+    df.columns = [str(c).strip() for c in df.columns]
+    low = {c: c.lower() for c in df.columns}
+    out = pd.DataFrame()
+    for want, keys in CSV_WANT.items():
+        col = next((c for c in df.columns if any(k in low[c] for k in keys)), None)
+        out[want] = df[col] if col else pd.NA
+    for n in ("value", "weight", "shares"):
+        out[n] = _money(out[n])
+    out["security_type"] = "EQ.STOCK"
+    return out, "unknown"
 
 
 def load(path=None):
     path = path or config.HOLDINGS_FILE
     if not path.exists():
-        sys.exit(f"Holdings file not found: {path}\n"
-                 f"Download the VT holdings file and save it there.")
+        alt = path.with_suffix(".json")
+        if alt.exists():
+            path = alt
+        else:
+            sys.exit(f"Holdings file not found: {path}")
 
-    if path.suffix.lower() in (".xlsx", ".xls"):
-        df = pd.read_excel(path, dtype=str)
-        if not any("ticker" in str(c).lower() or "symbol" in str(c).lower() for c in df.columns):
-            df = pd.read_excel(path, dtype=str, header=_find_header(path))
-    else:
-        df = pd.read_csv(path, dtype=str, header=_find_header(path),
-                         on_bad_lines="skip", encoding_errors="replace")
+    out, as_of = (_from_json(path) if path.suffix.lower() == ".json"
+                  else _from_table(path))
 
-    df.columns = [str(c).strip() for c in df.columns]
-    lower = {c: c.lower() for c in df.columns}
+    out["ticker"] = out.ticker.astype(str).str.strip().str.upper()
+    out["isin"] = out["isin"].astype(str).str.strip().str.upper()
+    out["iso"] = out["isin"].map(iso_of)
+    out["region_isin"] = out["isin"].map(region_of)
 
-    colmap = {}
-    for want, keys in WANT.items():
-        for c in df.columns:
-            if any(k in lower[c] for k in keys):
-                colmap[want] = c
-                break
+    bad = {"", "NAN", "NONE", "--", "-"}
+    out["has_ticker"] = ~out.ticker.isin(bad)
+    out["has_isin"] = out.iso.str.len().eq(2)
+    out["usable"] = out.has_ticker & out.has_isin
 
-    missing = [k for k in ("ticker", "country") if k not in colmap]
-    if missing:
-        sys.exit(f"Could not find column(s) {missing} in {path.name}.\n"
-                 f"Columns present: {list(df.columns)}")
-
-    out = pd.DataFrame({k: df[c] for k, c in colmap.items()})
-    for k in WANT:
-        if k not in out:
-            out[k] = pd.NA
-
-    out["ticker"] = out["ticker"].astype(str).str.strip().str.upper()
-    out["country"] = out["country"].astype(str).str.strip()
-    out["region"] = out["country"].map(region_of)
-
-    for num in ("value", "weight"):
-        out[num] = pd.to_numeric(
-            out[num].astype(str).str.replace(r"[^0-9.\-]", "", regex=True),
-            errors="coerce")
-
-    bad = {"", "NAN", "NONE", "--", "-", "CASH", "USD"}
-    out["has_ticker"] = ~out["ticker"].isin(bad) & out["ticker"].notna()
-
+    out.attrs["as_of"] = as_of
     out.to_csv(config.OUTPUT_DIR / "holdings_clean.csv", index=False)
+    (config.OUTPUT_DIR / "holdings_asof.txt").write_text(
+        f"source_file={path.name}\nas_of={as_of}\nrows={len(out)}\n")
     return out
 
 
 def report(df):
-    print(f"Source file      : {config.HOLDINGS_FILE.name}")
-    print(f"Rows             : {len(df):,}")
-    print(f"With usable ticker: {int(df.has_ticker.sum()):,} "
-          f"({df.has_ticker.mean():.1%})")
-    print(f"Countries        : {df.loc[df.has_ticker, 'country'].nunique()}")
-    print(f"Unmapped markets : "
-          f"{df.loc[df.has_ticker & (df.region == 'Other/Unmapped'), 'country'].nunique()}")
-    print("\nHoldings by region:")
-    print(df[df.has_ticker].region.value_counts().to_string())
-    unmapped = sorted(df.loc[df.has_ticker & (df.region == "Other/Unmapped"),
-                             "country"].unique())
-    if unmapped:
-        print("\nCountries with no Yahoo suffix mapping:", ", ".join(unmapped))
+    print(f"Source file  : {config.HOLDINGS_FILE.name}")
+    print(f"As of        : {df.attrs.get('as_of')}")
+    print(f"Equity rows  : {len(df):,}")
+    print(f"With ticker  : {int(df.has_ticker.sum()):,} ({df.has_ticker.mean():.1%})")
+    print(f"With ISIN    : {int(df.has_isin.sum()):,} ({df.has_isin.mean():.1%})")
+    print(f"Usable (both): {int(df.usable.sum()):,} ({df.usable.mean():.1%})")
+    print(f"ISIN countries: {df.loc[df.usable, 'iso'].nunique()}")
+    print("\nHoldings by region (from ISIN):")
+    print(df[df.usable].region_isin.value_counts().to_string())
+    print("\nTop 15 ISIN countries by holding count:")
+    print(df[df.usable].iso.value_counts().head(15).to_string())
 
 
 if __name__ == "__main__":

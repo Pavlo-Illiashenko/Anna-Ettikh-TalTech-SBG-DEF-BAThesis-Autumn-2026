@@ -8,7 +8,7 @@ REPO = Path(__file__).resolve().parent
 SHARED = None
 # e.g. SHARED = Path("/Users/anna.ettikh/Library/CloudStorage/OneDrive-Shared/Anna Ettikh BA Thesis Shared Folder")
 
-HOLDINGS_FILENAME = "vt_holdings.csv"
+HOLDINGS_FILENAME = "vt_holdings.json"
 
 INPUT_DIR  = (Path(SHARED) / "Input") if SHARED else (REPO / "data")
 OUTPUT_DIR = REPO / "output"
