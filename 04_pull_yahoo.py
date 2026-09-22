@@ -49,9 +49,13 @@ def _resolved(info):
                for f in ("marketCap", "totalRevenue", "enterpriseValue"))
 
 
-def pull(df=None):
+def pull(df=None, full=False):
     if df is None:
-        df = pd.read_csv(config.OUTPUT_DIR / "pilot_sample.csv")
+        src = "holdings_symbols.csv" if full else "pilot_sample.csv"
+        df = pd.read_csv(config.OUTPUT_DIR / src)
+        if full:
+            df = df[df.mappable].copy()
+            df["sample"] = "FULL"
     df = df.drop_duplicates(subset=["ticker", "isin"]).copy()
 
     rows, n_cached = [], 0
@@ -77,7 +81,8 @@ def pull(df=None):
 
     out = pd.DataFrame(rows)
     out["resolved"] = out.resolved_symbol.notna()
-    out.to_csv(config.OUTPUT_DIR / "pilot_raw.csv", index=False)
+    name = "full_raw.csv" if full else "pilot_raw.csv"
+    out.to_csv(config.OUTPUT_DIR / name, index=False)
     print(f"\nfetched {len(df)} holdings ({n_cached} responses served from cache)")
     return out
 
@@ -92,4 +97,8 @@ def report(df):
 
 
 if __name__ == "__main__":
-    report(pull())
+    full = "--all" in sys.argv
+    if full:
+        print("FULL RUN: every mappable holding. Cached responses are reused,\n"
+              "so this is resumable - re-run after any interruption.\n")
+    report(pull(full=full))

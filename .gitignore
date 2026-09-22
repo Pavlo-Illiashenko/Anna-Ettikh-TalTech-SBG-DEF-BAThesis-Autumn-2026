@@ -12,3 +12,4 @@ __pycache__/
 memo/node_modules/
 memo/package-lock.json
 memo/*.pdf
+to_upload/
