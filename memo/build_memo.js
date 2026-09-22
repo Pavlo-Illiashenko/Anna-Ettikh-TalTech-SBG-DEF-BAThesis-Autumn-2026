@@ -60,11 +60,11 @@ const doc = new Document({
 
 P("Data feasibility test: Yahoo Finance coverage for the FTSE Global All Cap universe",
   { bold: true, size: 28, after: 60 }),
-P("Anna Ettikh  ·  21 September 2026  ·  Supervisor: Pavlo Illiashenko",
+P("Anna Ettikh  ·  22 September 2026  ·  Supervisor: Pavlo Illiashenko",
   { size: 18, color: "595959", after: 240 }),
 
 H("1. What was tested", HeadingLevel.HEADING_1),
-P("The universe is the Vanguard Total World Stock ETF (VT) holdings file, as of 31 August 2026, captured on 21 September 2026 from the fund-data endpoint behind the Vanguard product page. Vanguard offers no holdings export, so the file was taken from the payload the page itself loads."),
+P("The universe is the Vanguard Total World Stock ETF (VT) holdings file, as of 31 August 2026, captured on 22 September 2026 from the fund-data endpoint behind the Vanguard product page. Vanguard offers no holdings export, so the file was taken from the payload the page itself loads."),
 P("The file lists 10,090 equity positions. It carries no country column, but 99.9% of records carry an ISIN, whose two-letter country prefix is used to derive the Yahoo exchange suffix. Region is then taken from Yahoo's own country field, because an ISIN records legal domicile rather than where a firm operates."),
 
 table(["Universe", "Count", "Share"],
@@ -77,7 +77,7 @@ table(["Universe", "Count", "Share"],
  [4600, 2200, 2200]),
 cap("Table 1. The holdings file itself is essentially complete."),
 
-P("Two samples were drawn. Sample A is a simple random draw of 50 holdings, which is representative of the universe by count and therefore gives an unbiased estimate. Sample B allocates 198 holdings equally across region × size terciles, which is not representative but gives usable precision within each region. Yahoo data was pulled on 21 September 2026 using yfinance 1.2.0.", { after: 200 }),
+P("Two samples were drawn. Sample A is a simple random draw of 50 holdings, which is representative of the universe by count and therefore gives an unbiased estimate. Sample B allocates 198 holdings equally across region × size terciles, which is not representative but gives usable precision within each region. Yahoo data was pulled on 22 September 2026 using yfinance 1.2.0.", { after: 200 }),
 
 H("2. Headline", HeadingLevel.HEADING_1),
 P("Two things have to go right for a firm to enter the sample: its ticker must resolve to a Yahoo symbol, and the fields behind the ratio must be present and usable. Overall coverage is the product of the two."),
