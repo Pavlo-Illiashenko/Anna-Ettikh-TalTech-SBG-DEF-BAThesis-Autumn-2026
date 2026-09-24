@@ -46,6 +46,18 @@ INDICATORS = {
 
 
 def fetch(code):
+    """One row per (iso3, year, reporting unit). `name` is kept deliberately.
+
+    The Doing Business series carry SUB-NATIONAL records under the parent country's
+    iso3 code: the United States appears three times per year as `New York` (7.0),
+    `United States` (7.4) and `Los Angeles` (8.0); China appears as `Beijing`,
+    `Shanghai` and `China`. Eleven countries have such rows. Dropping `name` and
+    taking whichever row happens to come last makes the value depend on API row
+    order - and it already did: the stored US row carried the national
+    disclosure_index (7.4) next to New York's corp_transparency (5.0),
+    ownership_control (3.0) and minority_protection (35.0). Keep the name so the
+    national record can be selected on purpose.
+    """
     r = requests.get(f"{BASE}/country/all/indicator/{code}",
                      params={"format": "json", "per_page": 20000, "date": WINDOW},
                      timeout=120)
@@ -53,15 +65,38 @@ def fetch(code):
     if not (isinstance(j, list) and len(j) == 2 and j[1]):
         raise RuntimeError(f"{code}: no data - retired?")
     return pd.DataFrame([
-        {"iso3": d["countryiso3code"], "year": int(d["date"]), "value": d["value"]}
+        {"iso3": d["countryiso3code"], "name": d["country"]["value"],
+         "year": int(d["date"]), "value": d["value"]}
         for d in j[1] if d["value"] is not None and d["countryiso3code"]])
+
+
+def national_only(df, name_by_iso3):
+    """Keep the country-level record, never a city.
+
+    The national row is the one whose reporting-unit name is the World Bank's own
+    name for that country. Where a country has only one row the name is irrelevant
+    and it is kept as-is. Asserts one row per (iso3, year) afterwards, so a new
+    sub-national unit in a future refresh fails loudly instead of silently
+    reintroducing the defect.
+    """
+    want = df["iso3"].map(name_by_iso3)
+    keep = want.isna() | want.eq(df["name"])
+    n_single = df.groupby(["iso3", "year"])["value"].transform("size").eq(1)
+    out = df[keep | n_single].copy()
+    dup = out.groupby(["iso3", "year"]).size()
+    bad = dup[dup > 1]
+    assert bad.empty, f"still multiple rows for {list(bad.index)[:5]}"
+    return out
 
 
 def build():
     cv = pd.read_csv(config.OUTPUT_DIR / "country_vars.csv")
     out = cv[["iso2", "iso3", "country_wb", "income"]].drop_duplicates("iso2")
+    name_by_iso3 = dict(zip(cv["iso3"], cv["country_wb"]))
     for name, code in INDICATORS.items():
-        df = fetch(code).sort_values("year").groupby("iso3", as_index=False).last()
+        df = national_only(fetch(code), name_by_iso3)
+        df = (df.drop(columns="name").sort_values("year")
+                .groupby("iso3", as_index=False).last())
         df.columns = ["iso3", f"{name}_year", name]
         out = out.merge(df[["iso3", name, f"{name}_year"]], on="iso3", how="left")
         yrs = out[f"{name}_year"].dropna().astype(int).value_counts().to_dict()
