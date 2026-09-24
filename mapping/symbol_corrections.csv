@@ -1,0 +1,17 @@
+ticker,isin,iso,name_file,symbol,matched_name,score
+JSTL,INE019A01038,IN,JSW Steel Ltd,JSWSTEEL.NS,MANUAL - verified against Yahoo,1.0
+NAM,INE298J01013,IN,Nippon Life India Asset Management Ltd,NAM-INDIA.NS,MANUAL - verified against Yahoo,1.0
+BIL,INE787D01026,IN,Balkrishna Industries Ltd,BALKRISIND.NS,MANUAL - verified against Yahoo,1.0
+SOTL,INE089C01029,IN,Sterlite Technologies Ltd,STLTECH.NS,MANUAL - verified against Yahoo,1.0
+SEML,INE385C01021,IN,Sarda Energy & Minerals Ltd,SARDAEN.NS,MANUAL - verified against Yahoo,1.0
+SEL,INE399C01030,IN,Suprajit Engineering Ltd,SUPRAJIT.NS,MANUAL - verified against Yahoo,1.0
+TEN,LU2598331598,LU,Tenaris SA,TEN.MI,MANUAL - verified against Yahoo,1.0
+HAL,BMG455841020,BM,HAL Trust,HAL.AS,MANUAL - verified against Yahoo,1.0
+APAM,LU0569974404,LU,APERAM SA,APAM.AS,MANUAL - verified against Yahoo,1.0
+LRE,BMG5361W1047,BM,Lancashire Holdings Ltd,LRE.L,MANUAL - verified against Yahoo,1.0
+AUTO,BMG0670A1099,BM,AutoStore Holdings Ltd,AUTO.OL,MANUAL - verified against Yahoo,1.0
+MT,LU1598757687,LU,ArcelorMittal SA,MT.AS,MANUAL - verified against Yahoo,1.0
+STX,IE00BKVD2N49,IE,Seagate Technology Holdings PLC,STX,MANUAL - verified against Yahoo,1.0
+ANG,GB00BRXH2664,GB,Anglogold Ashanti Plc,AU,MANUAL - verified against Yahoo,1.0
+NVT,IE00BDVJJQ56,IE,nVent Electric PLC,NVT,MANUAL - verified against Yahoo,1.0
+IAG,CA4509131088,CA,IAMGOLD Corp,IMG.TO,MANUAL - verified against Yahoo,1.0

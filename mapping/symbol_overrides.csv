@@ -1,0 +1,671 @@
+ticker,isin,iso,name_file,symbol,matched_name,score
+DBS,SG1L01001701,SG,DBS Group Holdings Ltd,D05.SI,DBS Group Holdings Ltd,1.0
+HDFCB,INE040A01034,IN,HDFC Bank Ltd,HDFCBANK.NS,HDFC Bank Limited,1.0
+ICICIBC,INE090A01021,IN,ICICI Bank Ltd,ICICIBANK.NS,ICICI Bank Limited,1.0
+OCBC,SG1S04926220,SG,Oversea-Chinese Banking Corp Ltd,O39.SI,Oversea-Chinese Banking Corporation Limited,1.0
+NDA,FI4000297767,FI,Nordea Bank Abp,NDA-FI.HE,Nordea Bank Abp,1.0
+BHARTI,INE397D01024,IN,Bharti Airtel Ltd,BHARTIARTL.NS,Bharti Airtel Limited,1.0
+RJHI,SA0007879113,SA,Al Rajhi Bank,1120.SR,Al Rajhi Banking and Investment Corporation,0.75
+ARAMCO,SA14TG012N13,SA,Saudi Arabian Oil Co,2222.SR,Saudi Arabian Oil Company,1.0
+UOB,SG1M31001969,SG,United Overseas Bank Ltd,U11.SI,United Overseas Bank Limited,1.0
+INFO,INE009A01021,IN,Infosys Ltd,INFY.NS,Infosys Limited,1.0
+SNB,SA13L050IE10,SA,Saudi National Bank/The,1180.SR,The Saudi National Bank,1.0
+MM,INE101A01026,IN,Mahindra & Mahindra Ltd,M&M.NS,Mahindra & Mahindra Limited,1.0
+AXSB,INE238A01034,IN,Axis Bank Ltd,AXISBANK.NS,Axis Bank Limited,1.0
+BAF,INE296A01032,IN,Bajaj Finance Ltd,BAJFINANCE.NS,Bajaj Finance Limited,1.0
+ST,SG1T75931496,SG,Singapore Telecommunications Ltd,Z74.SI,Singapore Telecommunications Limited,1.0
+MAADEN,SA123GA0ITH7,SA,Saudi Arabian Mining Co,1211.SR,Saudi Arabian Mining Company (Maaden),0.75
+KMB,INE237A01036,IN,Kotak Mahindra Bank Ltd,KOTAKBANK.NS,Kotak Mahindra Bank Limited,1.0
+SUNP,INE044A01036,IN,Sun Pharmaceutical Industries Ltd,SUNPHARMA.NS,Sun Pharmaceutical Industries Limited,1.0
+STC,SA0007879543,SA,Saudi Telecom Co,7010.SR,Saudi Telecom Company,1.0
+TTAN,INE280A01028,IN,Titan Co Ltd,TITAN.NS,Titan Company Limited,1.0
+MAY,MYL1155OO000,MY,Malayan Banking Bhd,1155.KL,Malayan Banking Berhad,1.0
+KSP,IE0004927939,IE,Kingspan Group PLC,KRX.IR,Kingspan Group plc,1.0
+MSIL,INE585B01010,IN,Maruti Suzuki India Ltd,MARUTI.NS,Maruti Suzuki India Limited,1.0
+HUVR,INE030A01027,IN,Hindustan Unilever Ltd,HINDUNILVR.NS,Hindustan Unilever Limited,1.0
+PBK,MYL1295OO004,MY,Public Bank Bhd,1295.KL,Public Bank Berhad,1.0
+SGX,SG1J26887955,SG,Singapore Exchange Ltd,S68.SI,Singapore Exchange Limited,1.0
+TNB,MYL5347OO009,MY,Tenaga Nasional Bhd,5347.KL,Tenaga Nasional Berhad,1.0
+SHFL,INE721A01047,IN,Shriram Finance Ltd,SHRIRAMFIN.NS,Shriram Finance Limited,1.0
+CIMB,MYL1023OO000,MY,CIMB Group Holdings Bhd,1023.KL,CIMB Group Holdings Berhad,1.0
+9987,US98850P1093,US,Yum China Holdings Inc,YUMC,"Yum China Holdings, Inc.",1.0
+HNDL,INE038A01020,IN,Hindalco Industries Ltd,HINDALCO.NS,Hindalco Industries Limited,1.0
+TATA,INE081A01020,IN,Tata Steel Ltd,TATASTEEL.NS,Tata Steel Limited,1.0
+BHE,INE263A01024,IN,Bharat Electronics Ltd,BEL.NS,Bharat Electronics Limited,1.0
+KEP,SG1U68934629,SG,Keppel Ltd,BN4.SI,Keppel Ltd.,1.0
+EMIRATES,AEE000801010,AE,Emirates NBD Bank PJSC,EMIRATESNBD.AE,Emirates NBD Bank PJSC,1.0
+UTCEM,INE481G01011,IN,UltraTech Cement Ltd,ULTRACEMCO.NS,UltraTech Cement Limited,1.0
+HCLT,INE860A01027,IN,HCL Technologies Ltd,HCLTECH.NS,HCL Technologies Limited,1.0
+STE,SG1F60858221,SG,Singapore Technologies Engineering Ltd,S63.SI,Singapore Technologies Engineering Ltd,1.0
+APNT,INE021A01026,IN,Asian Paints Ltd,ASIANPAINT.NS,Asian Paints Limited,1.0
+3665,KYG114741062,KY,Bizlink Holding Inc,3665.TW,BizLink Holding Inc.,1.0
+DIVI,INE361B01024,IN,Divi's Laboratories Ltd,DIVISLAB.NS,Divi's Laboratories Limited,1.0
+AGN,BMG0112X1056,BM,Aegon Ltd,AGN.AS,Aegon Ltd.,1.0
+4958,KYG989221000,KY,Zhen Ding Technology Holding Ltd,4958.TW,Zhen Ding Technology Holding Limited,1.0
+EIM,INE066A01021,IN,Eicher Motors Ltd,EICHERMOT.NS,Eicher Motors Limited,1.0
+JM,BMG507361001,BM,Jardine Matheson Holdings Ltd,J36.SI,Jardine Matheson Holdings Limited,1.0
+SABIC,SA0007879121,SA,Saudi Basic Industries Corp,2010.SR,Saudi Basic Industries Corporation,1.0
+ACWA,SA15CGS10H12,SA,ACWA Power Co,2082.SR,ACWA Power Company,1.0
+ADANI,INE814H01029,IN,Adani Power Ltd,ADANIPOWER.NS,Adani Power Limited,1.0
+CICT,SG1M51904654,SG,CapitaLand Integrated Commercial Trust,C38U.SI,CapitaLand Integrated Commercial Trust,1.0
+NEST,INE239A01024,IN,Nestle India Ltd,NESTLEIND.NS,Nestlé India Limited,1.0
+TVSL,INE494B01023,IN,TVS Motor Co Ltd,TVSMOTOR.NS,TVS Motor Company Limited,1.0
+RIBL,SA0007879048,SA,Riyad Bank,1010.SR,Riyad Bank,1.0
+COAL,INE522F01014,IN,Coal India Ltd,COALINDIA.NS,Coal India Limited,1.0
+ALINMA,SA122050HV19,SA,Alinma Bank,1150.SR,Alinma Bank,1.0
+APHS,INE437A01024,IN,Apollo Hospitals Enterprise Ltd,APOLLOHOSP.NS,Apollo Hospitals Enterprise Limited,1.0
+HNAL,INE066F01020,IN,Hindustan Aeronautics Ltd,HAL.NS,Hindustan Aeronautics Limited,1.0
+YZJSGD,SG1U76934819,SG,Yangzijiang Shipbuilding Holdings Ltd,BS6.SI,Yangzijiang Shipbuilding (Holdings) Ltd.,1.0
+ADE,INE423A01024,IN,Adani Enterprises Ltd,ADANIENT.BO,Adani Enterprises Limited,1.0
+BJAUT,INE917I01010,IN,Bajaj Auto Ltd,BAJAJ-AUTO.NS,Bajaj Auto Limited,1.0
+SABB,SA0007879089,SA,Saudi Awwal Bank,1060.SR,Saudi Awwal Bank,1.0
+CIFC,INE121A01024,IN,Cholamandalam Investment and Finance Co Ltd,CHOLAFIN.NS,Cholamandalam Investment and Finance Company Limited,1.0
+SAFCO,SA0007879139,SA,SABIC Agri-Nutrients Co,2020.SR,SABIC Agri-Nutrients Company,1.0
+MAXHEALT,INE027H01010,IN,Max Healthcare Institute Ltd,MAXHEALTH.NS,Max Healthcare Institute Limited,1.0
+BJFIN,INE918I01026,IN,Bajaj Finserv Ltd,BAJAJFINSV.NS,Bajaj Finserv Ltd.,1.0
+HKL,BMG4587L1090,BM,Hongkong Land Holdings Ltd,H78.SI,Hongkong Land Holdings Limited,1.0
+SIA,SG1V61937297,SG,Singapore Airlines Ltd,C6L.SI,Singapore Airlines Limited,1.0
+TRP,INE685A01028,IN,Torrent Pharmaceuticals Ltd,TORNTPHARM.NS,Torrent Pharmaceuticals Limited,1.0
+HMB,SE0000106270,SE,H & M Hennes & Mauritz AB,HM-B.ST,H & M Hennes & Mauritz AB (publ),0.8
+2099,CA16890P1036,CA,China Gold International Resources Corp Ltd,CGG.TO,China Gold International Resources Corp. Ltd.,1.0
+MOTHERSO,INE775A01035,IN,Samvardhana Motherson International Ltd,MOTHERSON.NS,Samvardhana Motherson International Limited,1.0
+DRRD,INE089A01031,IN,Dr Reddy's Laboratories Ltd,DRREDDY.NS,Dr. Reddy's Laboratories Limited,1.0
+LAURUS,INE947Q01028,IN,Laurus Labs Ltd,LAURUSLABS.NS,Laurus Labs Limited,1.0
+HMCL,INE158A01026,IN,Hero MotoCorp Ltd,HEROMOTOCO.NS,Hero MotoCorp Limited,1.0
+PMAH,MYL8869OO009,MY,Press Metal Aluminium Holdings Bhd,8869.KL,Press Metal Aluminium Holdings Berhad,1.0
+TPWR,INE245A01021,IN,Tata Power Co Ltd/The,TATAPOWER.NS,The Tata Power Company Limited,1.0
+TATACONS,INE192A01025,IN,Tata Consumer Products Ltd,TATACONSUM.NS,Tata Consumer Products Limited,1.0
+CLAR,SG1M77906915,SG,CapitaLand Ascendas REIT,A17U.SI,CapitaLand Ascendas REIT,1.0
+KKC,INE298A01020,IN,Cummins India Ltd,CUMMINSIND.NS,Cummins India Limited,1.0
+BSF,SA0007879782,SA,Banque Saudi Fransi,1050.SR,Banque Saudi Fransi,1.0
+FB,INE171A01029,IN,Federal Bank Ltd,FEDERALBNK.NS,The Federal Bank Limited,1.0
+IH,INE053A01029,IN,Indian Hotels Co Ltd/The,INDHOTEL.NS,The Indian Hotels Company Limited,1.0
+POLICYBZ,INE417T01026,IN,PB Fintech Ltd,POLICYBZR.NS,PB Fintech Limited,1.0
+BRIT,INE216A01030,IN,Britannia Industries Ltd,BRITANNIA.NS,Britannia Industries Limited,1.0
+EEC,SA000A0DM9P2,SA,Etihad Etisalat Co,7020.SR,Etihad Etisalat Company,1.0
+ALMARAI,SA000A0ETHT1,SA,Almarai Co JSC,2280.SR,Almarai Company,1.0
+IHH,MYL5225OO007,MY,IHH Healthcare Bhd,5225.KL,IHH Healthcare Berhad,1.0
+SULAIMAN,SA1510P1UMH1,SA,Dr Sulaiman Al Habib Medical Services Group Co,4013.SR,Dr. Sulaiman Al Habib Medical Services Group Company,1.0
+BHFC,INE465A01025,IN,Bharat Forge Ltd,BHARATFORG.NS,Bharat Forge Limited,1.0
+1590,KYG014081064,KY,Airtac International Group,1590.TW,Airtac International Group,1.0
+PSYS,INE262H01021,IN,Persistent Systems Ltd,PERSISTENT.NS,Persistent Systems Limited,1.0
+SUEL,INE040H01021,IN,Suzlon Energy Ltd,SUZLON.NS,Suzlon Energy Limited,1.0
+GVTD,INE200A01026,IN,GE Vernova T&D India Ltd,GVT&D.NS,GE Vernova T&D India Limited,1.0
+GAM,MYL5398OO002,MY,Gamuda Bhd,5398.KL,Gamuda Berhad,1.0
+SDG,MYL5285OO001,MY,SD Guthrie Bhd,5285.KL,SD Guthrie Berhad,1.0
+LPC,INE326A01037,IN,Lupin Ltd,LUPIN.NS,Lupin Limited,1.0
+IOCL,INE242A01010,IN,Indian Oil Corp Ltd,IOC.NS,Indian Oil Corporation Limited,1.0
+5871,KYG202881093,KY,Chailease Holding Co Ltd,5871.TW,Chailease Holding Company Limited,1.0
+DLFU,INE271C01023,IN,DLF Ltd,DLF.NS,DLF Limited,1.0
+ARBP,INE406A01037,IN,Aurobindo Pharma Ltd,AUROPHARMA.NS,Aurobindo Pharma Limited,1.0
+INDUSTOW,INE121J01017,IN,Indus Towers Ltd,INDUSTOWER.NS,Indus Towers Limited,1.0
+SOIL,INE343H01029,IN,Solar Industries India Ltd,SOLARINDS.NS,Solar Industries India Limited,1.0
+AMM,MYL1015OO006,MY,AMMB Holdings Bhd,1015.KL,AMMB Holdings Berhad,1.0
+AL,INE208A01029,IN,Ashok Leyland Ltd,ASHOKLEY.NS,Ashok Leyland Limited,1.0
+ARNB,SA0007879105,SA,Arab National Bank,1080.SR,Arab National Bank,1.0
+PIDI,INE318A01026,IN,Pidilite Industries Ltd,PIDILITIND.NS,Pidilite Industries Limited,1.0
+ALBI,SA000A0D9HK3,SA,Bank AlBilad,1140.SR,Bank Albilad,1.0
+POWF,INE134E01011,IN,Power Finance Corp Ltd,PFC.NS,Power Finance Corporation Limited,1.0
+JINDALST,INE749A01030,IN,Jindal Steel Ltd,JINDALSTEL.NS,Jindal Steel Limited,1.0
+WIL,SG1T56930848,SG,Wilmar International Ltd,F34.SI,Wilmar International Limited,1.0
+INFOE,INE663F01032,IN,Info Edge India Ltd,NAUKRI.NS,Info Edge (India) Limited,1.0
+ADANIENS,INE931S01010,IN,Adani Energy Solutions Ltd,ADANIENSOL.NS,Adani Energy Solutions Limited,1.0
+BOS,INE323A01026,IN,Bosch Ltd,BOSCHLTD.NS,Bosch Limited,1.0
+MRCO,INE196A01026,IN,Marico Ltd,MARICO.NS,Marico Limited,1.0
+IIB,INE095A01012,IN,IndusInd Bank Ltd,INDUSINDBK.NS,IndusInd Bank Limited,1.0
+POWERIND,INE07Y701011,IN,Hitachi Energy India Ltd,POWERINDIA.NS,Hitachi Energy India Limited,1.0
+RHBBANK,MYL1066OO009,MY,RHB Bank Bhd,1066.KL,RHB Bank Berhad,1.0
+FORH,INE061F01013,IN,Fortis Healthcare Ltd,FORTIS.NS,Fortis Healthcare Limited,1.0
+NETLINK,SG1DH9000006,SG,NETLINK NBN TRUST,CJLU.SI,NetLink NBN Trust,1.0
+UOL,SG1S83002349,SG,UOL Group Ltd,U14.SI,UOL Group Limited,1.0
+MAXF,INE180A01020,IN,Max Financial Services Ltd,MFSL.NS,Max Financial Services Limited,1.0
+6415,KYG8190F1028,KY,Silergy Corp,6415.TW,Silergy Corp.,1.0
+YES,INE528G01035,IN,Yes Bank Ltd,YESBANK.NS,Yes Bank Limited,1.0
+PTG,MYL6033OO004,MY,Petronas Gas Bhd,6033.KL,PETRONAS Gas Berhad,1.0
+ELM,SA15GG53GHH3,SA,Elm Co,7203.SR,Elm Company,1.0
+YTLP,MYL6742OO000,MY,YTL Power International Bhd,6742.KL,YTL Power International Berhad,1.0
+SCI,SG1R50925390,SG,Sembcorp Industries Ltd,U96.SI,Sembcorp Industries Ltd,1.0
+BSAN,CLP1506A1070,CL,Banco Santander Chile,BSANTANDER.SN,Banco Santander-Chile,1.0
+MISC,MYL3816OO005,MY,MISC Bhd,3816.KL,MISC Berhad,1.0
+APAT,INE702C01027,IN,APL Apollo Tubes Ltd,APLAPOLLO.NS,APL Apollo Tubes Limited,1.0
+ADANIGR,INE364U01010,IN,Adani Green Energy Ltd,ADANIGREEN.NS,Adani Green Energy Limited,1.0
+MPHL,INE356A01018,IN,Mphasis Ltd,MPHASIS.NS,Mphasis Limited,1.0
+GNP,INE935A01035,IN,Glenmark Pharmaceuticals Ltd,GLENMARK.NS,Glenmark Pharmaceuticals Limited,1.0
+SIEM,INE003A01024,IN,Siemens Ltd,SIEMENS.NS,Siemens Limited,1.0
+KIT,SG1U48933923,SG,Keppel Infrastructure Trust,A7RU.SI,Keppel Infrastructure Trust,1.0
+PHNX,INE211B01039,IN,Phoenix Mills Ltd/The,PHOENIXLTD.NS,The Phoenix Mills Limited,1.0
+SECO,SA0007879550,SA,Saudi Energy Co,5110.SR,Saudi Energy Company,1.0
+HPAR,SG1D25001158,SG,Haw Par Corp Ltd,H02.SI,Haw Par Corporation Limited,1.0
+IDFCFB,INE092T01019,IN,IDFC First Bank Ltd,IDFCFIRSTB.NS,IDFC First Bank Limited,1.0
+RDCK,INE944F01028,IN,Radico Khaitan Ltd,RADICO.NS,Radico Khaitan Limited,1.0
+GCPL,INE102D01028,IN,Godrej Consumer Products Ltd,GODREJCP.NS,Godrej Consumer Products Limited,1.0
+HPCL,INE094A01015,IN,Hindustan Petroleum Corp Ltd,HINDPETRO.NS,Hindustan Petroleum Corporation Limited,1.0
+KEII,INE878B01027,IN,KEI Industries Ltd,KEI.NS,KEI Industries Limited,1.0
+BIOS,INE376G01013,IN,Biocon Ltd,BIOCON.NS,Biocon Limited,1.0
+STM,SGXE34184239,SG,Seatrium Ltd,5E2.SI,Seatrium Limited,1.0
+ABCAP,INE674K01013,IN,Aditya Birla Capital Ltd,ABCAPITAL.NS,Aditya Birla Capital Limited,1.0
+NACL,INE139A01034,IN,National Aluminium Co Ltd,NATIONALUM.NS,National Aluminium Company Limited,1.0
+ACEM,INE079A01024,IN,Ambuja Cements Ltd,AMBUJACEM.NS,Ambuja Cements Limited,1.0
+SUF,INE660A01013,IN,Sundaram Finance Ltd,SUNDARMFIN.NS,Sundaram Finance Limited,1.0
+KDCREIT,SG1AF6000009,SG,Keppel DC REIT,AJBU.SI,Keppel DC REIT,1.0
+WLCO,INE191B01025,IN,Welspun Corp Ltd,WELCORP.NS,Welspun Corp Limited,1.0
+MASAR,SA169G7I3IH8,SA,Umm Al Qura for Development & Construction Co,4325.SR,Umm Al Qura for Development and Construction Company,1.0
+IOI,MYL1961OO001,MY,IOI Corp Bhd,1961.KL,IOI Corporation Berhad,1.0
+HLBK,MYL5819OO007,MY,Hong Leong Bank Bhd,5819.KL,Hong Leong Bank Berhad,1.0
+TDC,MYL5031OO009,MY,TIME dotCom Bhd,5031.KL,TIME dotCom Berhad,1.0
+SWB,MYL5211OO007,MY,Sunway Bhd,5211.KL,Sunway Berhad,1.0
+NFIL,INE048G01026,IN,Navin Fluorine International Ltd,NAVINFLUOR.NS,Navin Fluorine International Limited,1.0
+JSW,INE121E01018,IN,JSW Energy Ltd,JSWENERGY.NS,JSW Energy Limited,1.0
+A2M,NZATME0002S8,NZ,a2 Milk Co Ltd/The,ATM.NZ,The a2 Milk Company Limited,1.0
+MUTH,INE414G01012,IN,Muthoot Finance Ltd,MUTHOOTFIN.NS,Muthoot Finance Limited,1.0
+ZYDUSLIF,INE010B01027,IN,Zydus Lifesciences Ltd,ZYDUSLIFE.NS,Zydus Lifesciences Limited,1.0
+WPRO,INE075A01022,IN,Wipro Ltd,WIPRO.NS,Wipro Limited,1.0
+UPLL,INE628A01036,IN,UPL Ltd,UPL.NS,UPL Limited,1.0
+APR,INE372A01015,IN,Apar Industries Ltd,APARINDS.NS,APAR Industries Limited,1.0
+BUPA,SA1210540914,SA,Bupa Arabia for Cooperative Insurance Co,8210.SR,Bupa Arabia for Cooperative Insurance Company,1.0
+HZ,INE267A01025,IN,Hindustan Zinc Ltd,HINDZINC.NS,Hindustan Zinc Limited,1.0
+ALARKAN,SA11U0S23612,SA,Dar Al Arkan Real Estate Development Co,4300.SR,Dar Al Arkan Real Estate Development Company,1.0
+UNBK,INE692A01016,IN,Union Bank of India Ltd,UNIONBANK.NS,Union Bank of India,1.0
+AIRARABI,AEA003001012,AE,Air Arabia PJSC,AIRARABIA.AE,Air Arabia PJSC,1.0
+EXID,INE302A01020,IN,Exide Industries Ltd,EXIDEIND.NS,Exide Industries Limited,1.0
+JOMAR,SA000A0MR864,SA,Jabal Omar Development Co,4250.SR,Jabal Omar Development Company,1.0
+PCHEM,MYL5183OO008,MY,Petronas Chemicals Group Bhd,5183.KL,PETRONAS Chemicals Group Berhad,1.0
+HAVL,INE176B01034,IN,Havells India Ltd,HAVELLS.NS,Havells India Limited,1.0
+MINT,SG2C32962814,SG,Mapletree Industrial Trust,ME8U.SI,Mapletree Industrial Trust,1.0
+GPL,INE484J01027,IN,Godrej Properties Ltd,GODREJPROP.NS,Godrej Properties Limited,1.0
+KLK,MYL2445OO004,MY,Kuala Lumpur Kepong Bhd,2445.KL,Kuala Lumpur Kepong Berhad,1.0
+MLT,SG1S03926213,SG,Mapletree Logistics Trust,M44U.SI,Mapletree Logistics Trust,1.0
+IPCA,INE571A01038,IN,Ipca Laboratories Ltd,IPCALAB.NS,Ipca Laboratories Limited,1.0
+ATHERENE,INE0LEZ01016,IN,Ather Energy Ltd,ATHERENERG.NS,Ather Energy Limited,1.0
+CIT,SG1R89002252,SG,City Developments Ltd,C09.SI,City Developments Limited,1.0
+VOLT,INE226A01021,IN,Voltas Ltd,VOLTAS.NS,Voltas Limited,1.0
+HMFC,INE548A01028,IN,HFCL Ltd,HFCL.NS,HFCL Limited,1.0
+DELHIVER,INE148O01028,IN,Delhivery Ltd,DELHIVERY.NS,Delhivery Limited,1.0
+TPW,INE813H01021,IN,Torrent Power Ltd,TORNTPOWER.NS,Torrent Power Limited,1.0
+GMRAIRPO,INE776C01039,IN,GMR Airports Ltd,GMRAIRPORT.NS,GMR Airports Limited,1.0
+OINL,INE274J01014,IN,Oil India Ltd,OIL.NS,Oil India Limited,1.0
+PEPL,INE811K01011,IN,Prestige Estates Projects Ltd,PRESTIGE.NS,Prestige Estates Projects Limited,1.0
+PIRAMALF,INE202B01038,IN,Piramal Finance Ltd,PIRAMALFIN.NS,Piramal Finance Limited,1.0
+MAXIS,MYL6012OO008,MY,Maxis Bhd,6012.KL,Maxis Berhad,1.0
+TAWUNIYA,SA000A0DPSH3,SA,Co for Cooperative Insurance/The,8010.SR,The Company for Cooperative Insurance,1.0
+GENS,SGXE21576413,SG,Genting Singapore Ltd,G13.SI,Genting Singapore Limited,1.0
+BOB,INE028A01039,IN,Bank of Baroda,BANKBARODA.NS,Bank of Baroda Limited,1.0
+CDB,MYL6947OO005,MY,CELCOMDIGI BHD,6947.KL,Celcomdigi Berhad,1.0
+CLGT,INE259A01022,IN,Colgate-Palmolive India Ltd,COLPAL.NS,Colgate-Palmolive (India) Limited,1.0
+YTL,MYL4677OO000,MY,YTL Corp Bhd,4677.KL,YTL Corporation Berhad,1.0
+SATS,SG1I52882764,SG,SATS Ltd,S58.SI,SATS Ltd.,1.0
+KALYANKJ,INE303R01014,IN,Kalyan Jewellers India Ltd,KALYANKJIL.NS,Kalyan Jewellers India Limited,1.0
+SIME,MYL4197OO009,MY,Sime Darby Bhd,4197.KL,Sime Darby Berhad,1.0
+JARIR,SA000A0BLA62,SA,Jarir Marketing Co,4190.SR,Jarir Marketing Company,1.0
+MMFS,INE774D01024,IN,Mahindra & Mahindra Financial Services Ltd,M&MFIN.NS,Mahindra & Mahindra Financial Services Limited,1.0
+CBK,INE476A01022,IN,Canara Bank,CANBK.NS,Canara Bank,1.0
+INBK,INE562A01011,IN,Indian Bank,INDIANB.NS,Indian Bank,1.0
+WAAREEEN,INE377N01017,IN,WAAREE Energies Ltd,WAAREEENER.NS,Waaree Energies Limited,1.0
+REDI,INE891D01026,IN,Redington Ltd,REDINGTON.NS,Redington Limited,1.0
+YANSAB,SA000A0HNF36,SA,Yanbu National Petrochemical Co,2290.SR,Yanbu National Petrochemical Company,1.0
+SUN,SG1Q52922370,SG,Suntec Real Estate Investment Trust,T82U.SI,Suntec Real Estate Investment Trust,1.0
+SIBC,SA0007879063,SA,Saudi Investment Bank/The,1030.SR,The Saudi Investment Bank,1.0
+SRCM,INE070A01015,IN,Shree Cement Ltd,SHREECEM.NS,Shree Cement Limited,1.0
+KREIT,SG1T22929874,SG,Keppel REIT,K71U.SI,Keppel REIT,1.0
+CRIN,INE169A01031,IN,Coromandel International Ltd,COROMANDEL.NS,Coromandel International Limited,1.0
+EIC,SA13LG50KBH9,SA,Electrical Industries Co,1303.SR,Electrical Industries Company,1.0
+PLNG,INE347G01014,IN,Petronet LNG Ltd,PETRONET.NS,Petronet LNG Limited,1.0
+PNBHOUSI,INE572E01012,IN,PNB Housing Finance Ltd,PNBHOUSING.NS,PNB Housing Finance Limited,1.0
+IJM,MYL3336OO004,MY,IJM Corp Bhd,3336.KL,IJM Corporation Berhad,1.0
+SI,INE195A01028,IN,Supreme Industries Ltd,SUPREMEIND.NS,The Supreme Industries Limited,1.0
+OBER,INE093I01010,IN,Oberoi Realty Ltd,OBEROIRLTY.NS,Oberoi Realty Limited,1.0
+AMS,AT0000A3EPA4,AT,ams-OSRAM AG,AMS2.VI,ams-OSRAM AG,1.0
+TDPS,INE419M01035,IN,TD Power Systems Ltd,TDPOWERSYS.NS,TD Power Systems Limited,1.0
+AXIATA,MYL6888OO001,MY,Axiata Group Bhd,6888.KL,Axiata Group Berhad,1.0
+JDSL,INE220G01021,IN,Jindal Stainless Ltd,JSL.NS,Jindal Stainless Limited,1.0
+RBK,INE976G01028,IN,RBL Bank Ltd,RBLBANK.NS,RBL Bank Limited,1.0
+PAG,INE761H01022,IN,Page Industries Ltd,PAGEIND.NS,Page Industries Limited,1.0
+IPRU,INE726G01019,IN,ICICI Prudential Life Insurance Co Ltd,ICICIPRULI.NS,ICICI Prudential Life Insurance Company Limited,1.0
+MGFL,INE522D01027,IN,Manappuram Finance Ltd,MANAPPURAM.NS,Manappuram Finance Limited,1.0
+FRCB,MYQ0128OO007,MY,Frontken Corp Bhd,0128.KL,Frontken Corporation Berhad,1.0
+NLL,INE794A01010,IN,Neuland Laboratories Ltd,NEULANDLAB.NS,Neuland Laboratories Limited,1.0
+FCT,SG1T60930966,SG,Frasers Centrepoint Trust,J69U.SI,Frasers Centrepoint Trust,1.0
+ANANDRAT,INE463V01026,IN,Anand Rathi Wealth Ltd,ANANDRATHI.NS,Anand Rathi Wealth Limited,1.0
+TCOM,INE151A01013,IN,Tata Communications Ltd,TATACOMM.NS,Tata Communications Limited,1.0
+DLG,MYL7277OO006,MY,Dialog Group Bhd,7277.KL,Dialog Group Berhad,1.0
+ASTRA,INE006I01046,IN,Astral Ltd,ASTRAL.NS,Astral Limited,1.0
+UPL,MYL2089OO000,MY,United Plantations BHD,2089.KL,United Plantations Berhad,1.0
+TRMDA,GB00BZ3CNK81,GB,TORM PLC,TRMD,TORM plc,1.0
+PI,INE603J01030,IN,PI Industries Ltd,PIIND.NS,PI Industries Limited,1.0
+MPACT,SG2D18969584,SG,Mapletree Pan Asia Commercial Trust,N2IU.SI,Mapletree Pan Asia Commercial Trust,1.0
+ETIHADEN,AEG000601019,AE,Etihad Energy Holding PJSC,ETIHADENERGY.AE,Etihad Energy Holding PJSC,1.0
+MAZDOCKS,INE249Z01020,IN,Mazagon Dock Shipbuilders Ltd,MAZDOCK.NS,Mazagon Dock Shipbuilders Limited,1.0
+JUBI,INE797F01020,IN,Jubilant Foodworks Ltd,JUBLFOOD.NS,Jubilant FoodWorks Limited,1.0
+CD,SG1N31909426,SG,ComfortDelGro Corp Ltd,C52.SI,ComfortDelGro Corporation Limited,1.0
+BLSTR,INE472A01039,IN,Blue Star Ltd,BLUESTARCO.NS,Blue Star Limited,1.0
+KOEL,INE146L01010,IN,Kirloskar Oil Engines Ltd,KIRLOSENG.NS,Kirloskar Oil Engines Limited,1.0
+RIYADHCA,SA15LGLI0N19,SA,Riyadh Cables Group Co,4142.SR,Riyadh Cables Group Company,1.0
+T,MYL4863OO006,MY,Telekom Malaysia Bhd,4863.KL,Telekom Malaysia Berhad,1.0
+PETD,MYL5681OO001,MY,Petronas Dagangan Bhd,5681.KL,PETRONAS Dagangan Berhad,1.0
+KVB,INE036D01028,IN,Karur Vysya Bank Ltd/The,KARURVYSYA.NS,The Karur Vysya Bank Limited,1.0
+INRI,MYQ0166OO007,MY,Inari Amertron Bhd,0166.KL,Inari Amertron Berhad,1.0
+HCP,INE531E01026,IN,Hindustan Copper Ltd,HINDCOPPER.NS,Hindustan Copper Limited,1.0
+AEM,SG1BA1000003,SG,AEM Holdings Ltd,AWX.SI,AEM Holdings Ltd.,1.0
+LICHF,INE115A01026,IN,LIC Housing Finance Ltd,LICHSGFIN.NS,LIC Housing Finance Limited,1.0
+FLT,SG1CI9000006,SG,Frasers Logistics & Commercial Trust,BUOU.SI,Frasers Logistics & Commercial Trust,1.0
+BANDHAN,INE545U01014,IN,Bandhan Bank Ltd,BANDHANBNK.NS,Bandhan Bank Limited,1.0
+SSG,SG2D54973185,SG,Sheng Siong Group Ltd,OV8.SI,Sheng Siong Group Ltd,1.0
+ALDREES,SA000A0HNGZ6,SA,Aldrees Petroleum and Transport Services Co,4200.SR,Aldrees Petroleum and Transport Services Company,1.0
+MOFS,INE338I01027,IN,Motilal Oswal Financial Services Ltd,MOTILALOFS.NS,Motilal Oswal Financial Services Limited,1.0
+FLUOROCH,INE09N301011,IN,Gujarat Fluorochemicals Ltd,FLUOROCHEM.NS,Gujarat Fluorochemicals Limited,1.0
+SAL,SA15T1L22JH8,SA,SAL Saudi Logistics Services,4263.SR,SAL Saudi Logistics Services Company,1.0
+MINDSPCE,INE0CCU25019,IN,Mindspace Business Parks REIT,MINDSPACE.BO,Mindspace Business Parks REIT,1.0
+APTY,INE438A01022,IN,Apollo Tyres Ltd,APOLLOTYRE.NS,Apollo Tyres Limited,1.0
+CHOLAHLD,INE149A01033,IN,Cholamandalam Financial Holdings Ltd,CHOLAHLDNG.NS,Cholamandalam Financial Holdings Limited,1.0
+LUBEREF,SA15M1HH2NH5,SA,Saudi Aramco Base Oil Co,2223.SR,Saudi Aramco Base Oil Company - Luberef,0.8
+VITRO,MYQ0097OO004,MY,ViTrox Corp Bhd,0097.KL,ViTrox Corporation Berhad,1.0
+ITCHOTEL,INE379A01028,IN,ITC Hotels Ltd,ITCHOTELS.NS,ITC Hotels Limited,1.0
+WPRTS,MYL5246OO003,MY,Westports Holdings Bhd,5246.KL,Westports Holdings Berhad,1.0
+POONAWAL,INE511C01022,IN,Poonawalla Fincorp Ltd,POONAWALLA.NS,Poonawalla Fincorp Limited,1.0
+LGEL,INE324D01010,IN,LG Electronics India Ltd,LGEINDIA.NS,LG Electronics India Limited,1.0
+WPL,INE049B01025,IN,Wockhardt Ltd,WOCKPHARMA.NS,Wockhardt Limited,1.0
+TADAWULG,SA15DHKGHBH4,SA,Saudi Tadawul Group Holding Co,1111.SR,Saudi Tadawul Group Holding Company,1.0
+AJP,INE031B01049,IN,Ajanta Pharma Ltd,AJANTPHARM.NS,Ajanta Pharma Limited,1.0
+DLPL,INE600L01024,IN,Dr Lal PathLabs Ltd,LALPATHLAB.NS,Dr. Lal PathLabs Limited,1.0
+SCHFL,INE513A01022,IN,Schaeffler India Ltd,SCHAEFFLER.NS,Schaeffler India Limited,1.0
+KPJ,MYL5878OO003,MY,KPJ Healthcare Bhd,5878.KL,KPJ Healthcare Berhad,1.0
+ADES,SA55SG6H5716,SA,Ades Holding Co,2382.SR,ADES Holding Company,1.0
+SAMMAANC,INE148I01020,IN,Sammaan Capital Ltd,SAMMAANCAP.NS,Sammaan Capital Limited,1.0
+MOUWASAT,SA12C051UH11,SA,Mouwasat Medical Services Co,4002.SR,Mouwasat Medical Services Company,1.0
+IGBREIT,MYL5227TO002,MY,IGB Real Estate Investment Trust,5227.KL,IGB Real Estate Investment Trust,1.0
+RASAN,SA162GIK1SH5,SA,Rasan Information Technology Co,8313.SR,Rasan Information Technology Company,1.0
+ENDU,INE913H01037,IN,Endurance Technologies Ltd,ENDURANCE.NS,Endurance Technologies Limited,1.0
+DALBHARA,INE00R701025,IN,Dalmia Bharat Ltd,DALBHARAT.NS,Dalmia Bharat Limited,1.0
+IOIPG,MYL5249OO007,MY,IOI Properties Group Bhd,5249.KL,IOI Properties Group Berhad,1.0
+TAIBA,SA0007879790,SA,Taiba Investments Co,4090.SR,Taiba Investment Company,1.0
+BURSA,MYL1818OO003,MY,Bursa Malaysia Bhd,1818.KL,Bursa Malaysia Berhad,1.0
+QLG,MYL7084OO006,MY,QL Resources Bhd,7084.KL,QL Resources Berhad,1.0
+NARH,INE410P01011,IN,Narayana Hrudayalaya Ltd,NH.NS,Narayana Hrudayalaya Limited,1.0
+HSCH,INE019C01026,IN,Himadri Speciality Chemical Ltd,HSCL.NS,Himadri Speciality Chemical Limited,1.0
+COCHIN,INE704P01025,IN,Cochin Shipyard Ltd,COCHINSHIP.NS,Cochin Shipyard Limited,1.0
+CLAS,SGXC16332337,SG,CapitaLand Ascott Trust,HMN.SI,CapitaLand Ascott Trust,1.0
+UMSH,SG1J94892465,SG,UMS Integration Ltd,558.SI,UMS Integration Limited,1.0
+SF,INE387A01021,IN,Sundram Fasteners Ltd,SUNDRMFAST.NS,Sundram Fasteners Limited,1.0
+PREIT,SG1V52937132,SG,Parkway Life Real Estate Investment Trust,C2PU.SI,Parkway Life Real Estate Investment Trust,1.0
+ASTRA,SA11RGL0IU14,SA,Astra Industrial Group Co,1212.SR,Astra Industrial Group Company,1.0
+4966,KYG6892A1085,KY,Parade Technologies Ltd,4966.TWO,"Parade Technologies, Ltd.",1.0
+GLXO,INE159A01016,IN,GlaxoSmithKline Pharmaceuticals Ltd,GLAXO.NS,GlaxoSmithKline Pharmaceuticals Limited,1.0
+DALLAH,SA135G51UI10,SA,Dallah Healthcare Co,4004.SR,Dallah Healthcare Company,1.0
+BHARTIHE,INE343G01021,IN,Bharti Hexacom Ltd,BHARTIHEXA.NS,Bharti Hexacom Limited,1.0
+KGRB,MYQ0151OO009,MY,Kelington Group Bhd,0151.KL,Kelington Group Berhad,1.0
+DATAPATT,INE0IX101010,IN,Data Patterns India Ltd,DATAPATTNS.NS,Data Patterns (India) Limited,1.0
+ZAINKSA,SA121053DR18,SA,Mobile Telecommunications Co Saudi Arabia,7030.SR,Mobile Telecommunications Company Saudi Arabia,1.0
+PEP,MYL4065OO008,MY,PPB Group Bhd,4065.KL,PPB Group Berhad,1.0
+4991,KYG377541019,KY,GCS Holdings Inc,4991.TWO,"GCS Holdings, Inc.",1.0
+SIPCHEM,SA000A0KFKK0,SA,Sahara International Petrochemical Co,2310.SR,Sahara International Petrochemical Company,1.0
+SDPR,MYL5288OO005,MY,Sime Darby Property Bhd,5288.KL,Sime Darby Property Berhad,1.0
+BOMH,INE457A01014,IN,Bank of Maharashtra,MAHABANK.NS,Bank of Maharashtra,1.0
+ARENM,INE885A01032,IN,Amara Raja Energy & Mobility Ltd,ARE&M.NS,Amara Raja Energy & Mobility Limited,1.0
+TMX,INE152A01029,IN,Thermax Ltd,THERMAX.NS,Thermax Limited,1.0
+FR,SG1W35938974,SG,First Resources Ltd,EB5.SI,First Resources Limited,1.0
+JCNC,SG1B51001017,SG,Jardine Cycle & Carriage Ltd,C07.SI,Jardine Cycle & Carriage Limited,1.0
+GESCO,INE017A01032,IN,Great Eastern Shipping Co Ltd/The,GESHIP.NS,The Great Eastern Shipping Company Limited,1.0
+AIAE,INE212H01026,IN,AIA Engineering Ltd,AIAENG.NS,AIA Engineering Limited,1.0
+PATANJAL,INE619A01035,IN,Patanjali Foods Ltd,PATANJALI.NS,Patanjali Foods Limited,1.0
+BRGD,INE791I01019,IN,Brigade Enterprises Ltd,BRIGADE.NS,Brigade Enterprises Limited,1.0
+CUBK,INE491A01021,IN,City Union Bank Ltd,CUB.NS,City Union Bank Limited,1.0
+PIRPHARM,INE0DK501011,IN,Piramal Pharma Ltd,PPLPHARMA.NS,Piramal Pharma Limited,1.0
+PREMIERE,INE0BS701011,IN,Premier Energies Ltd,PREMIERENE.NS,Premier Energies Limited,1.0
+TRCL,INE331A01037,IN,Ramco Cements Ltd/The,RAMCOCEM.NS,The Ramco Cements Limited,1.0
+SUNMED,MYL5555OO007,MY,Sunway Healthcare Holdings bhd,5555.KL,Sunway Healthcare Holdings Berhad,1.0
+KJC,INE217B01036,IN,Kajaria Ceramics Ltd,KAJARIACER.NS,Kajaria Ceramics Limited,1.0
+ZCVCS,INE342J01019,IN,ZF Commercial Vehicle Control Systems India Ltd,ZFCVINDIA.NS,ZF Commercial Vehicle Control Systems India Limited,1.0
+SAVOLA,SA0007879162,SA,Savola Group/The,2050.SR,Savola Group Company,1.0
+TMKN,INE325A01013,IN,Timken India Ltd,TIMKEN.NS,Timken India Limited,1.0
+USM,INE228A01035,IN,Usha Martin Ltd,USHAMART.NS,Usha Martin Limited,1.0
+BOI,INE084A01016,IN,Bank of India,BANKINDIA.NS,Bank of India,1.0
+EDEL,INE532F01054,IN,Edelweiss Financial Services Ltd,EDELWEISS.NS,Edelweiss Financial Services Limited,1.0
+CU,INE120A01034,IN,Carborundum Universal Ltd,CARBORUNIV.NS,Carborundum Universal Limited,1.0
+CRAFTSMA,INE00LO01017,IN,Craftsman Automation Ltd,CRAFTSMAN.NS,Craftsman Automation Limited,1.0
+LREIT,SGXC61949712,SG,Lendlease Global Commercial REIT,JYEU.SI,Lendlease Global Commercial REIT,1.0
+VGRD,INE951I01027,IN,V-Guard Industries Ltd,VGUARD.NS,V-Guard Industries Limited,1.0
+DN,INE288B01029,IN,Deepak Nitrite Ltd,DEEPAKNTR.NS,Deepak Nitrite Limited,1.0
+IFAST,SG1AF5000000,SG,iFAST Corp Ltd,AIY.SI,iFAST Corporation Ltd.,1.0
+ARTO,INE769A01020,IN,Aarti Industries Ltd,AARTIIND.NS,Aarti Industries Limited,1.0
+CENOMICE,SA14QG523GH3,SA,Arabian Centres Co,4321.SR,Arabian Centres Company,1.0
+EREIT,SGXC55341835,SG,ESR-REIT,9A4U.SI,ESR-REIT,1.0
+TELX,INE670A01012,IN,Tata Elxsi Ltd,TATAELXSI.NS,Tata Elxsi Limited,1.0
+HOMEFIRS,INE481N01025,IN,Home First Finance Co India Ltd,HOMEFIRST.NS,Home First Finance Company India Limited,1.0
+GENT,MYL3182OO002,MY,Genting Bhd,3182.KL,Genting Berhad,1.0
+ELEQ,INE285A01027,IN,Elgi Equipments Ltd,ELGIEQUIP.NS,Elgi Equipments Limited,1.0
+KAYAN,SA000A0MQCJ2,SA,Saudi Kayan Petrochemical Co,2350.SR,Saudi Kayan Petrochemical Company,1.0
+GRAN,INE101D01020,IN,Granules India Ltd,GRANULES.NS,Granules India Limited,1.0
+GABR,INE524A01029,IN,Gabriel India Ltd,GABRIEL.NS,Gabriel India Limited,1.0
+SIIG,SA000A0B89Q3,SA,Saudi Industrial Investment Group,2250.SR,Saudi Industrial Investment Group,1.0
+99SMART,MYL5326OO003,MY,99 Speed Mart Retail Holdings Bhd,5326.KL,99 Speed Mart Retail Holdings Berhad,1.0
+CSTRL,INE172A01027,IN,Castrol India Ltd,CASTROLIND.NS,Castrol India Limited,1.0
+BRGR,INE463A01038,IN,Berger Paints India Ltd,BERGEPAINT.NS,Berger Paints India Limited,1.0
+GUJENERG,INE844O01030,IN,Gujarat Energy Ltd,GUJENERGY.NS,Gujarat Energy Limited,1.0
+ARVND,INE034A01011,IN,Arvind Ltd,ARVIND.NS,Arvind Limited,1.0
+HPHT,SG2D00968206,SG,Hutchison Port Holdings Trust,NS8U.SI,Hutchison Port Holdings Trust,1.0
+SIB,INE683A01023,IN,South Indian Bank Ltd/The,SOUTHBANK.NS,The South Indian Bank Limited,1.0
+TTCH,INE092A01019,IN,Tata Chemicals Ltd,TATACHEM.NS,Tata Chemicals Limited,1.0
+NLC,INE589A01014,IN,NLC India Ltd,NLCINDIA.NS,NLC India Limited,1.0
+JAMJOOMP,SA15QGU1UNH6,SA,Jamjoom Pharmaceuticals Factory Co,4015.SR,Jamjoom Pharmaceuticals Factory Company,1.0
+ODL,BMG671801022,BM,Odfjell Drilling Ltd,ODL.OL,Odfjell Drilling Ltd.,1.0
+LIIL,INE473A01011,IN,Linde India Ltd,LINDEINDIA.NS,Linde India Limited,1.0
+ETEL,EGS48031C016,EG,Telecom Egypt Co,EGS48031C016.CA,Telecom Egypt,1.0
+6781,KYG0097V1086,KY,Advanced Energy Solution Holding Co Ltd,6781.TW,"Advanced Energy Solution Holding Co., Ltd.",1.0
+MIS,SA14PGMJGG18,SA,Al Moammar Information Systems Co,7200.SR,Al Moammar Information Systems Company,1.0
+ABMB,MYL2488OO004,MY,Alliance Bank Malaysia Bhd,2488.KL,Alliance Bank Malaysia Berhad,1.0
+PRICOL,INE726V01018,IN,Pricol Ltd,PRICOLLTD.NS,Pricol Limited,1.0
+GRIL,INE371A01025,IN,Graphite India Ltd,GRAPHITE.NS,Graphite India Limited,1.0
+AXRB,MYL5106TO008,MY,Axis Real Estate Investment Trust,5106.KL,Axis Real Estate Investment Trust,1.0
+TLNGR,INE133E01013,IN,Tilaknagar Industries Ltd,TI.NS,Tilaknagar Industries Ltd.,1.0
+BRCM,INE119A01028,IN,Balrampur Chini Mills Ltd,BALRAMCHIN.NS,Balrampur Chini Mills Limited,1.0
+APPC,SA000A0LE310,SA,Advanced Petrochemical Co,2330.SR,Advanced Petrochemical Company,1.0
+AMAK,SA15HG50KL10,SA,Al Masane Al Kobra Mining Co,1322.SR,Al Masane Al Kobra Mining Company,1.0
+SCGB,MYL5263OO008,MY,Sunway Construction Group Bhd,5263.KL,Sunway Construction Group Berhad,1.0
+UBBL,INE686F01025,IN,United Breweries Ltd,UBL.NS,United Breweries Limited,1.0
+SREIT,MYL5176TO001,MY,Sunway Real Estate Investment Trust,5176.KL,Sunway Real Estate Investment Trust,1.0
+VATW,INE956G01038,IN,VA Tech Wabag Ltd,WABAG.NS,VA Tech Wabag Limited,1.0
+NAHDI,SA15HG521213,SA,Nahdi Medical Co,4164.SR,Nahdi Medical Company,1.0
+3M,INE470A01017,IN,3M India Ltd,3MINDIA.NS,3M India Limited,1.0
+CYL,INE136B01020,IN,Cyient Ltd,CYIENT.NS,Cyient Limited,1.0
+FNH,MYL3689OO006,MY,Fraser & Neave Holdings Bhd,3689.KL,Fraser & Neave Holdings Bhd,1.0
+FML,INE451A01017,IN,Force Motors Ltd,FORCEMOT.NS,Force Motors Limited,1.0
+AISG,INE439A01020,IN,Asahi India Glass Ltd,ASAHIINDIA.NS,Asahi India Glass Limited,1.0
+GWN,INE536A01023,IN,Grindwell Norton Ltd,GRINDWELL.NS,Grindwell Norton Limited,1.0
+FSOL,INE684F01012,IN,Firstsource Solutions Ltd,FSL.NS,Firstsource Solutions Limited,1.0
+YNS,MYL7293OO003,MY,Yinson Holdings BHD,7293.KL,Yinson Holdings Berhad,1.0
+AAREIT,SG2D63974620,SG,AIMS APAC REIT,O5RU.SI,AIMS APAC REIT,1.0
+ZEN,INE251B01027,IN,Zen Technologies Ltd,ZENTEC.NS,Zen Technologies Limited,1.0
+LMC,MYL3794OO004,MY,Malayan Cement Bhd,3794.KL,Malayan Cement Berhad,1.0
+CLINT,SG1V35936920,SG,Capitaland India Trust,CY6U.SI,CapitaLand India Trust,1.0
+FLOW,BMG3602E1084,BM,Flow Traders Ltd,FLOW.AS,Flow Traders Ltd.,1.0
+JPVL,INE351F01018,IN,Jaiprakash Power Ventures Ltd,JPPOWER.NS,Jaiprakash Power Ventures Limited,1.0
+CAREIT,SGXC43938841,SG,Centurion Accommodation Reit,8C8U.SI,Centurion Accommodation REIT,1.0
+NTPCGREE,INE0ONG01011,IN,NTPC Green Energy Ltd,NTPCGREEN.NS,NTPC Green Energy Limited,1.0
+NIC,SA0007879170,SA,National Industrialization Co,2060.SR,National Industrialization Company,1.0
+UJJIVANS,INE551W01018,IN,Ujjivan Small Finance Bank Ltd,UJJIVANSFB.NS,Ujjivan Small Finance Bank Limited,1.0
+ENGR,INE510A01028,IN,Engineers India Ltd,ENGINERSIN.NS,Engineers India Limited,1.0
+PENT,MYL7160OO004,MY,Pentamaster Corp Bhd,7160.KL,Pentamaster Corporation Berhad,1.0
+ONESOURC,INE013P01021,IN,Onesource Specialty Pharma Ltd,ONESOURCE.NS,OneSource Specialty Pharma Limited,1.0
+HWA,INE671A01010,IN,Honeywell Automation India Ltd,HONAUT.NS,Honeywell Automation India Limited,1.0
+GP,INE260B01028,IN,Godfrey Phillips India Ltd,GODFRYPHLP.NS,Godfrey Phillips India Limited,1.0
+CHEMICAL,SA0007879402,SA,Saudi Chemical Co Holding,2230.SR,Saudi Chemical Holding Company,1.0
+TATAINVE,INE672A01026,IN,Tata Investment Corp Ltd,TATAINVEST.NS,Tata Investment Corporation Limited,1.0
+CEAT,INE482A01020,IN,Ceat Ltd,CEATLTD.NS,CEAT Limited,1.0
+KBL,INE614B01018,IN,Karnataka Bank Ltd/The,KTKBANK.NS,The Karnataka Bank Limited,1.0
+MPI,MYL3867OO008,MY,Malaysian Pacific Industries Bhd,3867.KL,Malaysian Pacific Industries Berhad,1.0
+SCHN,INE839M01018,IN,Schneider Electric Infrastructure Ltd,SCHNEIDER.NS,Schneider Electric Infrastructure Limited,1.0
+TRIV,INE152M01016,IN,Triveni Turbine Ltd,TRITURBINE.NS,Triveni Turbine Limited,1.0
+ARCP,INE242C01024,IN,Anant Raj Ltd,ANANTRAJ.NS,Anant Raj Limited,1.0
+UWC,MYL5292OO007,MY,UWC BHD,5292.KL,UWC Berhad,1.0
+Z,INE256A01028,IN,Zee Entertainment Enterprises Ltd,ZEEL.NS,Zee Entertainment Enterprises Limited,1.0
+ATLP,INE100A01010,IN,Atul Ltd,ATUL.NS,Atul Ltd,1.0
+TOPG,MYL7113OO003,MY,Top Glove Corp Bhd,7113.KL,Top Glove Corporation Bhd.,1.0
+SNI,BMG850801025,BM,Stolt-Nielsen Ltd,SNI.OL,Stolt-Nielsen Limited,1.0
+CANF,INE477A01020,IN,Can Fin Homes Ltd,CANFINHOME.NS,Can Fin Homes Limited,1.0
+GRAV,INE024L01027,IN,Gravita India Ltd,GRAVITA.NS,Gravita India Limited,1.0
+GRWRHITE,INE291A01017,IN,Garware Hi-Tech Films Ltd,GRWRHITECH.NS,Garware Hi-Tech Films Limited,1.0
+SLPA,INE790G01031,IN,Shilpa Medicare Ltd,SHILPAMED.NS,Shilpa Medicare Limited,1.0
+SADAFCO,SA000A0EAXM3,SA,Saudia Dairy & Foodstuff Co,2270.SR,Saudia Dairy & Foodstuff Company,1.0
+FAKEEHCA,SA562GSHUOH7,SA,Dr Soliman Abdel Kader Fakeeh Hospital Co,4017.SR,Dr. Soliman Abdel Kader Fakeeh Hospital Company,1.0
+CARE,SA139051UIH0,SA,National Medical Care Co,4005.SR,National Medical Care Company,1.0
+SEERA,SA132GSGS910,SA,Seera Group Holding,1810.SR,Seera Holding Group,1.0
+BAL,SG2E67980267,SG,Bumitama Agri Ltd,P8Z.SI,Bumitama Agri Ltd.,1.0
+MDA,INE842C01021,IN,Minda Corp Ltd,MINDACORP.NS,Minda Corporation Limited,1.0
+CPNREI/F,TH8351010013,TH,CPN RETAIL GROWTH LEASEH-FOR,CPNREIT.BK,CPN Retail Growth Leasehold REIT,0.8
+BLACKBUC,INE0UIZ01018,IN,BlackBuck Ltd,BLACKBUCK.NS,BlackBuck Limited,1.0
+CCLP,INE421D01022,IN,CCL Products India Ltd,CCL.NS,CCL Products (India) Limited,1.0
+SOCCO,SA0007879501,SA,Southern Province Cement Co,3050.SR,Southern Province Cement Company,1.0
+4763,KYG5138S1057,KY,Jinan Acetate Chemical Co Ltd,4763.TW,"Jinan Acetate Chemical Co., Ltd.",1.0
+ECLX,INE738I01010,IN,eClerx Services Ltd,ECLERX.NS,eClerx Services Limited,1.0
+ARABIAND,SA15L1I156H7,SA,Arabian Drilling Co,2381.SR,Arabian Drilling Company,1.0
+ASTM,INE386C01029,IN,Astra Microwave Products Ltd,ASTRAMICRO.NS,Astra Microwave Products Limited,1.0
+FNXC,INE235A01022,IN,Finolex Cables Ltd,FINCABLES.NS,Finolex Cables Limited,1.0
+AADHARHF,INE883F01010,IN,Aadhar Housing Finance Ltd,AADHARHFC.NS,Aadhar Housing Finance Limited,1.0
+EASTPIPE,SA15GH80KKH0,SA,East Pipes Integrated Co for Industry,1321.SR,East Pipes Integrated Company for Industry,1.0
+CREDAG,INE741K01010,IN,CreditAccess Grameen Ltd,CREDITACC.NS,CreditAccess Grameen Limited,1.0
+HBLENGIN,INE292B01021,IN,HBL Engineering Ltd,HBLENGINE.NS,HBL Engineering Limited,1.0
+ALRAJHI,SA14GG523Q50,SA,Al Rajhi REIT,4340.SR,Al Rajhi REIT Fund,0.75
+NTCPH,INE987B01026,IN,Natco Pharma Ltd,NATCOPHARM.NS,NATCO Pharma Limited,1.0
+JUBLPHAR,INE700A01033,IN,Jubilant Pharmova Ltd,JUBLPHARMA.NS,Jubilant Pharmova Limited,1.0
+SAUDIRE,SA1210540419,SA,Saudi Reinsurance Co,8200.SR,Saudi Reinsurance Company,1.0
+UTIAM,INE094J01016,IN,UTI Asset Management Co Ltd,UTIAMC.NS,UTI Asset Management Company Limited,1.0
+RETAL,SA15J1S23H17,SA,Retal Urban Development Co,4322.SR,Retal Urban Development Company,1.0
+MRL,INE178A01016,IN,Chennai Petroleum Corp Ltd,CHENNPETRO.NS,Chennai Petroleum Corporation Limited,1.0
+EID,INE126A01031,IN,EID Parry India Ltd,EIDPARRY-BL.NS,EID PARRY INDIA LTD,1.0
+EAT,SA128G53E019,SA,Etihad GO Telecom Co,7040.SR,Etihad GO Telecom Co.,1.0
+INXW,INE066P01011,IN,Inox Wind Ltd,INOXWIND.NS,Inox Wind Limited,1.0
+WHIRL,INE716A01013,IN,Whirlpool of India Ltd,WHIRLPOOL.NS,Whirlpool of India Limited,1.0
+KKB,INE732A01036,IN,Kirloskar Brothers Ltd,KIRLOSBROS.NS,Kirloskar Brothers Limited,1.0
+SYNG,INE398R01022,IN,Syngene International Ltd,SYNGENE.NS,Syngene International Limited,1.0
+HMN,INE548C01032,IN,Emami Ltd,EMAMILTD.NS,Emami Limited,1.0
+SHEP,INE151G01028,IN,Shaily Engineering Plastics Ltd,SHAILY.NS,Shaily Engineering Plastics Limited,1.0
+JUBLINGR,INE0BY001018,IN,Jubilant Ingrevia Ltd,JUBLINGREA.NS,Jubilant Ingrevia Limited,1.0
+CLCT,SG1U25933169,SG,CapitaLand China Trust,AU8U.SI,CapitaLand China Trust,1.0
+KKPC,INE811A01038,IN,Kirloskar Pneumatic Co Ltd,KIRLPNU.NS,Kirloskar Pneumatic Company Limited,1.0
+YACCO,SA0007879451,SA,Yamama Cement Co,3020.SR,YAMAMA Cement Company,1.0
+JYL,INE668F01031,IN,Jyothy Labs Ltd,JYOTHYLAB.NS,Jyothy Labs Limited,1.0
+SRECO,SA0007870047,SA,Saudi Real Estate Co,4020.SR,Saudi Real Estate Company,1.0
+MAHGL,INE002S01010,IN,Mahanagar Gas Ltd,MGL.NS,Mahanagar Gas Limited,1.0
+VAMP,INE540H01012,IN,Voltamp Transformers Ltd,VOLTAMP.NS,Voltamp Transformers Limited,1.0
+INDA,INE306R01017,IN,Intellect Design Arena Ltd,INTELLECT.NS,Intellect Design Arena Limited,1.0
+GMB,MYL5209OO001,MY,Gas Malaysia Bhd,5209.KL,Gas Malaysia Berhad,1.0
+3BBIF/F,TH6247010015,TH,3BB INTERNET INFRASTRUCTUR-F,3BBIF.BK,3BB Internet Infrastructure Fund,0.75
+PREIT,MYL5212TO004,MY,Pavilion Real Estate Investment Trust,5212.KL,Pavilion Real Estate Investment Trust,1.0
+ITMAX,MYL5309OO009,MY,ITMAX SYSTEM Bhd,5309.KL,ITMAX System Berhad,1.0
+ZYWL,INE768C01028,IN,Zydus Wellness Ltd,ZYDUSWELL.NS,Zydus Wellness Limited,1.0
+GDSP,INE233A01035,IN,Godrej Industries Ltd,GODREJIND.NS,Godrej Industries Limited,1.0
+UOBK,SG1J21887414,SG,UOB-Kay Hian Holdings Ltd,U10.SI,UOB-Kay Hian Holdings Limited,1.0
+SHRIPIST,INE526E01018,IN,SPR Auto Technologies Ltd,SHRIPISTON.NS,SPR Auto Technologies Limited,1.0
+MLK,MYL5264OO006,MY,Malakoff Corp Bhd,5264.KL,Malakoff Corporation Berhad,1.0
+EXTRA,SA12U0RHUHH8,SA,United Electronics Co,4003.SR,United Electronics Company,1.0
+AOTHAIM,SA1230K1UGH7,SA,Abdullah Al Othaim Markets Co,4001.SR,Abdullah Al-Othaim Markets Company,1.0
+SPPT,INE663A01033,IN,Supreme Petrochem Ltd,SPLPETRO.NS,Supreme Petrochem Limited,1.0
+FFB,MYL5306OO005,MY,Farm Fresh Bhd,5306.KL,Farm Fresh Berhad,1.0
+VTEX,INE825A01020,IN,Vardhman Textiles Ltd,VTL.NS,Vardhman Textiles Limited,1.0
+METROHL,INE112L01020,IN,Metropolis Healthcare Ltd,METROPOLIS.NS,Metropolis Healthcare Limited,1.0
+PLM,INE205C01021,IN,Poly Medicure Ltd,POLYMED.NS,Poly Medicure Limited,1.0
+MRKS,INE750C01026,IN,Marksans Pharma Ltd,MARKSANS.NS,Marksans Pharma Limited,1.0
+GODPI,INE177H01039,IN,Godawari Power and Ispat Ltd,GPIL.BO,Godawari Power & Ispat Limited,1.0
+SERT,SGXC11267561,SG,Stoneweg Europe Stapled Trust,SEB.SI,Stoneweg Europe Stapled Trust,1.0
+SGS,SA13R051UVH9,SA,Saudi Ground Services Co,4031.SR,Saudi Ground Services Company,1.0
+JSAW,INE324A01032,IN,Jindal Saw Ltd,JINDALSAW.NS,Jindal Saw Limited,1.0
+OUEREIT,SG2G60000004,SG,OUE Real Estate Investment Trust,TS0U.SI,OUE Real Estate Investment Trust,1.0
+RPWR,INE614G01033,IN,Reliance Power Ltd,RPOWER.NS,Reliance Power Limited,1.0
+STR,INE939A01011,IN,Strides Pharma Science Ltd,STAR.NS,Strides Pharma Science Limited,1.0
+CDREIT,SG1T66931158,SG,CDL Hospitality Trusts,J85.SI,CDL Hospitality Trusts,1.0
+NTTDCR,SGXC92727947,SG,NTT DC REIT,NTDU.SI,NTT DC REIT,1.0
+OLG,SGXE65760014,SG,OLAM GROUP LTD,VC2.SI,Olam Group Limited,1.0
+SPIMACO,SA0007879188,SA,Saudi Pharmaceutical Industries & Medical Appliances Corp,2070.SR,Saudi Pharmaceutical Industries and Medical Appliances Corporation,1.0
+JKI,INE573A01042,IN,JK Tyre & Industries Ltd,JKTYRE.NS,JK Tyre & Industries Limited,1.0
+3673,KYG898431096,KY,TPK Holding Co Ltd,3673.TW,"TPK Holding Co., Ltd.",1.0
+SCHI,INE659A01023,IN,Sudarshan Chemical Industries Ltd,SUDARSCHEM.NS,Sudarshan Chemical Industries Limited,1.0
+6456,KYG3808R1011,KY,General Interface Solution GIS Holding Ltd,6456.TW,General Interface Solution (GIS) Holding Limited,1.0
+PRJ,INE074A01025,IN,Praj Industries Ltd,PRAJIND.NS,Praj Industries Limited,1.0
+CAB,MYL2836OO004,MY,Carlsberg Brewery Malaysia Bhd,2836.KL,Carlsberg Brewery Malaysia Berhad,1.0
+CATERING,SA1330R2TQ16,SA,Catrion Catering Holding Co,6004.SR,CATRION Catering Holding Company,1.0
+HEIM,MYL3255OO006,MY,Heineken Malaysia Bhd,3255.KL,Heineken Malaysia Berhad,1.0
+RMT,INE703B01027,IN,Ratnamani Metals & Tubes Ltd,RATNAMANI.NS,Ratnamani Metals & Tubes Limited,1.0
+GEXP,INE887G01027,IN,Gokaldas Exports Ltd,GOKEX.NS,Gokaldas Exports Limited,1.0
+EACCO,SA0007879527,SA,Eastern Province Cement Co,3080.SR,Eastern Province Cement Company,1.0
+GREATEC,MYQ0208OO007,MY,Greatech Technology Bhd,0208.KL,Greatech Technology Berhad,1.0
+RMKF,INE399G01023,IN,Ramkrishna Forgings Ltd,RKFORGE.NS,Ramkrishna Forgings Limited,1.0
+GILL,INE322A01010,IN,Gillette India Ltd,GILLETTE.NS,Gillette India Limited,1.0
+GENM,MYL4715OO008,MY,Genting Malaysia Bhd,4715.KL,Genting Malaysia Berhad,1.0
+WELSPUNL,INE192B01031,IN,Welspun Living Ltd,WELSPUNLIV.NS,Welspun Living Limited,1.0
+AJMANBAN,AEA003201018,AE,Ajman Bank PJSC,AJMANBANK.AE,Ajman Bank PJSC,1.0
+ADCO,SA0007879683,SA,Arriyadh Development Co,4150.SR,Arriyadh Development Co.,1.0
+KNPL,INE531A01024,IN,Kansai Nerolac Paints Ltd,KANSAINER.NS,Kansai Nerolac Paints Limited,1.0
+JKBK,INE168A01041,IN,Jammu & Kashmir Bank Ltd/The,J&KBANK.BO,Jammu and Kashmir Bank Limited,1.0
+SACCO,SA0007879469,SA,Saudi Cement Co,3030.SR,Saudi Cement Company,1.0
+PRIF,INE367G01038,IN,Prime Focus Ltd,PFOCUS.NS,Prime Focus Limited,1.0
+DNEX,MYL4456OO009,MY,Dagang NeXchange Bhd,4456.KL,Dagang NeXchange Berhad,1.0
+MSGB,MYL8583OO006,MY,Mah Sing Group Bhd,8583.KL,Mah Sing Group Berhad,1.0
+ALHAMMAD,SA13J051UJH4,SA,Al Hammadi Holding,4007.SR,Al Hammadi Holding Company,1.0
+ZENT,INE520A01027,IN,Zensar Technologies Ltd,ZENSARTECH.NS,Zensar Technologies Limited,1.0
+LEMONTRE,INE970X01018,IN,Lemon Tree Hotels Ltd,LEMONTREE.NS,Lemon Tree Hotels Limited,1.0
+ECW,MYL8206OO004,MY,Eco World Development Group Bhd,8206.KL,Eco World Development Group Berhad,1.0
+SIE,SG1I53882771,SG,SIA Engineering Co Ltd,S59.SI,SIA Engineering Company Limited,1.0
+EIH,INE230A01023,IN,EIH Ltd,EIHOTEL.NS,EIH Limited,1.0
+MEH,SA141H01UKH9,SA,Middle East Healthcare Co,4009.SR,Middle East Healthcare Company,1.0
+MSP,VGG5884M1041,VG,MAS P.L.C.,MSP.JO,MAS P.L.C.,1.0
+ALPM,INE901L01018,IN,Alembic Pharmaceuticals Ltd,APLLTD.NS,Alembic Pharmaceuticals Limited,1.0
+BATA,INE176A01028,IN,Bata India Ltd,BATAINDIA.NS,Bata India Limited,1.0
+KECI,INE389H01022,IN,KEC International Ltd,KEC.NS,KEC International Limited,1.0
+GMM,INE541A01023,IN,GMM Pfaudler Ltd,GMMPFAUDLR.NS,GMM Pfaudler Limited,1.0
+POWM,INE211R01019,IN,Power Mech Projects Ltd,POWERMECH.NS,Power Mech Projects Limited,1.0
+QACCO,SA0007879493,SA,Qassim Cement Co/The,3040.SR,Qassim Cement Company,1.0
+SARE,INE979A01025,IN,Saregama India Ltd,SAREGAMA.NS,Saregama India Limited,1.0
+ELCN,INE205B01031,IN,Elecon Engineering Co Ltd,ELECON.NS,Elecon Engineering Company Limited,1.0
+VI,INE386A01023,IN,Vesuvius India Ltd,VESUVIUS.BO,Vesuvius India Limited,1.0
+METROBRA,INE317I01021,IN,Metro Brands Ltd,METROBRAND.NS,Metro Brands Limited,1.0
+CLPL,INE475E01026,IN,Caplin Point Laboratories Ltd,CAPLIPOINT.NS,Caplin Point Laboratories Limited,1.0
+LEEJAM,SA14K0Q0SJ16,SA,Leejam Sports Co JSC,1830.SR,Leejam Sports Company,1.0
+BC,MYL3395OO000,MY,Berjaya Corp Bhd,3395.KL,Berjaya Corporation Berhad,1.0
+BDE,INE233B01017,IN,Blue Dart Express Ltd,BLUEDART.NS,Blue Dart Express Limited,1.0
+AARTIPHA,INE0LRU01027,IN,Aarti Pharmalabs Ltd,AARTIPHARM.NS,Aarti Pharmalabs Limited,1.0
+JM,INE780C01023,IN,JM Financial Ltd,JMFINANCIL.NS,JM Financial Limited,1.0
+GPPV,INE517F01014,IN,Gujarat Pipavav Port Ltd,GPPL.NS,Gujarat Pipavav Port Limited,1.0
+SPTOTO,MYL1562OO007,MY,Sports Toto Bhd,1562.KL,Sports Toto Berhad,1.0
+ALMOOSA,SA1661VHUP11,SA,Almoosa Health Co,4018.SR,Almoosa Health Company,1.0
+BORORENE,INE666D01022,IN,Borosil Renewables Ltd,BORORENEW.NS,Borosil Renewables Limited,1.0
+GMDC,INE131A01031,IN,Gujarat Mineral Development Corp Ltd,GMDCLTD.NS,Gujarat Mineral Development Corporation Limited,1.0
+DCBB,INE503A01015,IN,DCB Bank Ltd,DCBBANK.NS,DCB Bank Limited,1.0
+ICEM,INE383A01012,IN,India Cements Ltd/The,INDIACEM.NS,The India Cements Limited,1.0
+CARE,INE752H01013,IN,Care Ratings Ltd,CARERATING.NS,CARE Ratings Limited,1.0
+HAPPSTMN,INE419U01012,IN,Happiest Minds Technologies Ltd,HAPPSTMNDS.NS,Happiest Minds Technologies Limited,1.0
+SPADV,INE232I01014,IN,Sun Pharma Advanced Research Co Ltd,SPARC.NS,Sun Pharma Advanced Research Company Limited,1.0
+FEHT,SG2F08984575,SG,Far East Hospitality Trust,Q5T.SI,Far East Hospitality Trust,1.0
+KRB,INE001B01026,IN,KRBL Ltd,KRBL.NS,KRBL Limited,1.0
+NANO,SGXE61652363,SG,Nanofilm Technologies International Ltd,MZH.SI,Nanofilm Technologies International Limited,1.0
+DCMS,INE499A01024,IN,DCM Shriram Ltd,DCMSHRIRAM.NS,DCM Shriram Limited,1.0
+MFCB,MYL3069OO001,MY,Mega First Corp BHD,3069.KL,Mega First Corporation Berhad,1.0
+BUDGET,SA000A0MWH44,SA,United International Transportation Co,4260.SR,United International Transportation Company,1.0
+INMART,INE933S01016,IN,IndiaMart InterMesh Ltd,INDIAMART.NS,IndiaMART InterMESH Limited,1.0
+VEB,MYL5243OO000,MY,Velesto Energy Bhd,5243.KL,Velesto Energy Berhad,1.0
+BWO,BMG1738J1247,BM,BW Offshore Ltd,BWO.OL,BW Offshore Limited,1.0
+STH,SG1V12936232,SG,StarHub Ltd,CC3.SI,StarHub Ltd,1.0
+NATGATE,MYQ0270OO007,MY,Nationgate Holdings Bhd,0270.KL,NationGate Holdings Berhad,1.0
+BAUTO,MYL5248OO009,MY,Bermaz Auto Bhd,5248.KL,Bermaz Auto Berhad,1.0
+ZIIC,SA0007879410,SA,Advanced Building Industries Co,2240.SR,Advanced Building Industries Co.,1.0
+ORIENTEL,INE142Z01019,IN,Orient Electric Ltd,ORIENTELEC.NS,Orient Electric Limited,1.0
+RFMD,SG1CH4000003,SG,Raffles Medical Group Ltd,BSL.SI,Raffles Medical Group Ltd,1.0
+SSOF,INE269A01021,IN,Sonata Software Ltd,SONATSOFTW.NS,Sonata Software Limited,1.0
+COS,SG1S76928401,SG,COSCO SHIPPING International Singapore Co Ltd,F83.SI,"COSCO SHIPPING International (Singapore) Co., Ltd.",1.0
+SACO,SA0007870070,SA,Saudi Automotive Services Co,4050.SR,Saudi Automotive Services Company,1.0
+BECTORS,INE495P01020,IN,Mrs Bectors Food Specialities Ltd,BECTORFOOD.NS,Mrs. Bectors Food Specialities Limited,1.0
+PTCIN,INE877F01012,IN,PTC India Ltd,PTC.NS,PTC India Limited,1.0
+ARVINDFA,INE955V01021,IN,Arvind Fashions Ltd,ARVINDFASN.BO,Arvind Fashions Limited,1.0
+TIME,INE508G01029,IN,Time Technoplast Ltd,TIMETECHNO.NS,Time Technoplast Limited,1.0
+BIMB,MYL5258OO008,MY,BANK ISLAM MALAYSIA BHD,5258.KL,Bank Islam Malaysia Berhad,1.0
+EQUITASB,INE063P01018,IN,Equitas Small Finance Bank Ltd,EQUITASBNK.NS,Equitas Small Finance Bank Limited,1.0
+TFFIF/F,TH7642010014,TH,THAILAND FUTURE FUND-FOREIGN,TFFIF.BK,Thailand Future Fund,0.75
+ALARABIA,SA15D1I1VJH7,SA,Arabian Contracting Services Co,4071.SR,Arabian Contracting Services Company,1.0
+SII,INE429E01023,IN,Safari Industries India Ltd,SAFARI.NS,Safari Industries (India) Limited,1.0
+2P,SA15LISJGI11,SA,Perfect Presentation For Commercial Services Co,7204.SR,Perfect Presentation for Commercial Services Company,1.0
+JUST,INE599M01018,IN,Just Dial Ltd,JUSTDIAL.NS,Just Dial Limited,1.0
+YNCCO,SA0007879519,SA,Yanbu Cement Co,3060.SR,Yanbu Cement Company,1.0
+CONCORDB,INE338H01029,IN,Concord Biotech Ltd,CONCORDBIO.NS,Concord Biotech Limited,1.0
+VO,INE410B01037,IN,Vinati Organics Ltd,VINATIORGA.NS,Vinati Organics Limited,1.0
+BETCO,DK0060952240,DK,Better Collective A/S,BETCO-DKK.CO,Better Collective A/S,1.0
+CPBI,INE348B01021,IN,Century Plyboards India Ltd,CENTURYPLY.NS,Century Plyboards (India) Limited,1.0
+RTPOW,INE399K01017,IN,RattanIndia Power Ltd,RTNPOWER.NS,RattanIndia Power Limited,1.0
+SKF,INE640A01023,IN,SKF India Ltd,SKFINDIA.NS,SKF India Limited,1.0
+SCI,MYL4731OO005,MY,Scientex BHD,4731.KL,Scientex Berhad,1.0
+BLA,INE050E01027,IN,Balaji Amines Ltd,BALAMINES.NS,Balaji Amines Limited,1.0
+ZETRIX,MYQ0138OO006,MY,Zetrix Ai Bhd,0138.KL,Zetrix AI Berhad,1.0
+BWE,BMG0702P1086,BM,BW Energy Ltd,BWE.OL,BW Energy Limited,1.0
+ASTR,INE203A01020,IN,AstraZeneca Pharma India Ltd,ASTRAZEN.NS,AstraZeneca Pharma India Limited,1.0
+GOAGRO,INE850D01014,IN,Godrej Agrovet Ltd,GODREJAGRO.NS,Godrej Agrovet Limited,1.0
+FNXP,INE183A01024,IN,Finolex Industries Ltd,FINPIPE.NS,Finolex Industries Limited,1.0
+JKLC,INE786A01032,IN,JK Lakshmi Cement Ltd,JKLAKSHMI.NS,JK Lakshmi Cement Limited,1.0
+RINDL,INE855B01025,IN,Rain Industries Ltd,RAIN.NS,Rain Industries Limited,1.0
+ACCE,INE731H01025,IN,Action Construction Equipment Ltd,ACE.NS,Action Construction Equipment Limited,1.0
+AACL,INE150B01039,IN,Alkyl Amines Chemicals,ALKYLAMINE.NS,Alkyl Amines Chemicals Limited,1.0
+SPOST,SG1N89910219,SG,Singapore Post Ltd,S08.SI,Singapore Post Limited,1.0
+7749,KYG4R4EN1020,KY,Intelligo Technology Inc,7749.TW,Intelligo Technology Inc.,1.0
+HART,MYL5168OO009,MY,Hartalega Holdings Bhd,5168.KL,Hartalega Holdings Berhad,1.0
+GTFL,INE276A01018,IN,Garware Technical Fibres Ltd,GARFIBRES.NS,Garware Technical Fibres Limited,1.0
+MHSC,INE288A01013,IN,Maharashtra Scooters Ltd,MAHSCOOTER.NS,Maharashtra Scooters Ltd.,1.0
+KPIG,INE542W01025,IN,KPI Green Energy Ltd,KPIGREEN.NS,KPI Green Energy Limited,1.0
+KNRC,INE634I01029,IN,KNR Constructions Ltd,KNRCON.NS,KNR Constructions Limited,1.0
+GPIN,INE955D01029,IN,Genus Power Infrastructures Ltd,GENUSPOWER.NS,Genus Power Infrastructures Limited,1.0
+RELI,INE036A01016,IN,Reliance Infrastructure Ltd,RELINFRA.NS,Reliance Infrastructure Limited,1.0
+STMB,MYL6139OO009,MY,Syarikat Takaful Malaysia Keluarga Bhd,6139.KL,Syarikat Takaful Malaysia Keluarga Berhad,1.0
+AVNT,INE871C01038,IN,Avanti Feeds Ltd,AVANTIFEED.NS,Avanti Feeds Limited,1.0
+MAST,INE759A01021,IN,Mastek Ltd,MASTEK.NS,Mastek Limited,1.0
+YZJFH,SGXE77102635,SG,Yangzijiang Financial Holding Ltd,YF8.SI,Yangzijiang Financial Holding Ltd.,1.0
+SANL,INE058A01010,IN,Sanofi India Ltd,SANOFI.NS,Sanofi India Limited,1.0
+PAD,MYL7052OO003,MY,Padini Holdings Bhd,7052.KL,Padini Holdings Berhad,1.0
+KRI,MYL7153OO009,MY,Kossan Rubber Industries Bhd,7153.KL,Kossan Rubber Industries Bhd,1.0
+BCORP,INE340A01012,IN,Birla Corp Ltd,BIRLACORPN.NS,Birla Corporation Limited,1.0
+CRS,INE739E01017,IN,Cera Sanitaryware Ltd,CERA.NS,Cera Sanitaryware Limited,1.0
+BINDAWOO,SA154HG210H6,SA,BinDawood Holding Co,4161.SR,BinDawood Holding Company,1.0
+BJE,INE193E01025,IN,Bajaj Electricals Ltd,BAJAJELEC.NS,Bajaj Electricals Limited,1.0
+SCERCO,SA0007879154,SA,Saudi Ceramic Co,2040.SR,Saudi Ceramic Company,1.0
+EUREKAFO,INE0KCE01017,IN,Eureka Forbes Ltd,EUREKAFORB.NS,Eureka Forbes Limited,1.0
+SYML,INE225D01027,IN,Symphony Ltd,SYMPHONY.NS,Symphony Limited,1.0
+SANOFICO,INE0UOS01011,IN,Sanofi Consumer Healthcare India Ltd,SANOFICONR.NS,Sanofi Consumer Healthcare India Limited,1.0
+BAWAN,SA13DG50KB18,SA,Bawan Co,1302.SR,Bawan Company,1.0
+SIGNATUR,INE903U01023,IN,SignatureGlobal India Ltd,SIGNATURE.NS,Signatureglobal (India) Limited,1.0
+MBSB,MYL1171OO007,MY,MBSB Bhd,1171.KL,MBSB Berhad,1.0
+PFIZ,INE182A01018,IN,Pfizer Ltd,PFIZER.NS,Pfizer Limited,1.0
+TTLS,INE517B01013,IN,Tata Teleservices Maharashtra Ltd,TTML.NS,Tata Teleservices (Maharashtra) Limited,1.0
+RSTON,SG1U22933048,SG,Riverstone Holdings Ltd,AP4.SI,Riverstone Holdings Limited,1.0
+CTOS,MYL5301OO006,MY,CTOS Digital Bhd,5301.KL,CTOS Digital Berhad,1.0
+ALDAWAA,SA15H14I11H6,SA,Al-Dawaa Medical Services Co,4163.SR,Al-Dawaa Medical Services Company,1.0
+ION,INE570A01022,IN,ION Exchange India Ltd,IONEXCHANG.NS,Ion Exchange (India) Limited,1.0
+CBOI,INE483A01010,IN,Central Bank of India Ltd,CENTRALBK.NS,Central Bank of India,1.0
+RITE,INE320J01015,IN,RITES Ltd,RITES.NS,RITES Limited,1.0
+SHRS,INE087H01022,IN,Shree Renuka Sugars Ltd,RENUKA.NS,Shree Renuka Sugars Limited,1.0
+BLSIN,INE153T01027,IN,BLS International Services Ltd,BLS.NS,BLS International Services Limited,1.0
+MHS,INE271B01025,IN,Maharashtra Seamless Ltd,MAHSEAMLES.NS,Maharashtra Seamless Limited,1.0
+DRB,MYL1619OO005,MY,DRB-Hicom Bhd,1619.KL,DRB-HICOM Berhad,1.0
+ELSC,INE086A01029,IN,Electrosteel Castings Ltd,ELECTCAST.NS,Electrosteel Castings Limited,1.0
+PPC,INE633B01018,IN,Polyplex Corp Ltd,POLYPLEX.BO,Polyplex Corporation Limited,1.0
+FIRT,SG1U27933225,SG,First Real Estate Investment Trust,AW9U.SI,First Real Estate Investment Trust,1.0
+ACMESOLA,INE622W01025,IN,Acme Solar Holdings Ltd,ACMESOLAR.NS,ACME Solar Holdings Limited,1.0
+9802,KYG368891068,KY,Fulgent Sun International Holding Co Ltd,9802.TW,"Fulgent Sun International (Holding) Co., Ltd.",1.0
+GRFL,INE079J01017,IN,Gateway Distriparks Ltd,GATEWAY.NS,Gateway Distriparks Limited,1.0
+BAB,MYL5210OO009,MY,Bumi Armada Bhd,5210.KL,Bumi Armada Berhad,1.0
+SKPI,INE908D01010,IN,Shakti Pumps India Ltd,SHAKTIPUMP.NS,Shakti Pumps (India) Limited,1.0
+CHEMPLAS,INE488A01050,IN,Chemplast Sanmar Ltd,CHEMPLASTS.NS,Chemplast Sanmar Limited,1.0
+RLXF,INE131B01039,IN,Relaxo Footwears Ltd,RELAXO.NS,Relaxo Footwears Limited,1.0
+RALI,INE613A01020,IN,Rallis India Ltd,RALLIS.NS,Rallis India Limited,1.0
+PNCL,INE195J01029,IN,PNC Infratech Ltd,PNCINFRA.NS,PNC Infratech Limited,1.0
+TRE,INE256C01024,IN,Triveni Engineering & Industries Ltd,TRIVENI.NS,Triveni Engineering & Industries Limited,1.0
+IGSEC,INE858B01029,IN,ISGEC Heavy Engineering Ltd,ISGEC.BO,Isgec Heavy Engineering Limited,1.0
+HIBI,MYL5199OO004,MY,Hibiscus Petroleum Bhd,5199.KL,Hibiscus Petroleum Berhad,1.0
+WESL,INE855C01023,IN,Websol Energy System Ltd,WEBELSOLAR.NS,Websol Energy System Limited,1.0
+ALOK,INE270A01029,IN,Alok Industries Ltd,ALOKINDS.NS,Alok Industries Limited,1.0
+TXMRE,INE621L01012,IN,Texmaco Rail & Engineering Ltd,TEXRAIL.NS,Texmaco Rail & Engineering Limited,1.0
+YLLG,SG1T57930854,SG,Yanlord Land Group Ltd,Z25.SI,Yanlord Land Group Limited,1.0
+MUST,SG1CI1000004,SG,Manulife US Real Estate Investment Trust,BTOU.SI,Manulife US Real Estate Investment Trust,1.0
+4927,KYG0407M1033,KY,Apex International Co Ltd,4927.TW,"Apex International Co., Ltd.",1.0
+TTKPT,INE690A01028,IN,TTK Prestige Ltd,TTKPRESTIG.NS,TTK Prestige Limited,1.0
+CMS,MYL2852OO001,MY,Cahya Mata Sarawak Bhd,2852.KL,Cahya Mata Sarawak Berhad,1.0
+ASBL,INE442H01029,IN,Ashoka Buildcon Ltd,ASHOKA.NS,Ashoka Buildcon Limited,1.0
+NETM,INE870H01013,IN,Network18 Media & Investments Ltd,NETWORK18.NS,Network18 Media & Investments Limited,1.0
+RW,INE301A01014,IN,Raymond Ltd,RAYMOND.NS,Raymond Limited,1.0
+PRIME,SGXC75818630,SG,Prime US REIT,OXMU.SI,Prime US REIT,1.0
+AUPS,INE132H01018,IN,AurionPro Solutions Ltd,AURIONPRO.NS,Aurionpro Solutions Limited,1.0
+ORAS,EGS95001C011,EG,Orascom Construction PLC,EGS95001C011.CA,Orascom Construction PLC,1.0
+UEMS,MYL5148OO001,MY,UEM Sunrise Bhd,5148.KL,UEM Sunrise Berhad,1.0
+GALSURF,INE600K01018,IN,Galaxy Surfactants Ltd,GALAXYSURF.NS,Galaxy Surfactants Limited,1.0
+TC,INE332A01027,IN,Thomas Cook India Ltd,THOMASCOOK.NS,Thomas Cook (India) Limited,1.0
+ROTH,MYL4162OO003,MY,British American Tobacco Malaysia Bhd,4162.KL,British American Tobacco (Malaysia) Berhad,1.0
+RAYMONDL,INE02ID01020,IN,Raymond Lifestyle Ltd,RAYMONDLSL.NS,Raymond Lifestyle Limited,1.0
+6741,KYG6525T1022,KY,91APP Inc,6741.TWO,"91APP, Inc.",1.0
+JBIL,INE091G01026,IN,Jai Balaji Industries Ltd,JAIBALAJI.NS,Jai Balaji Industries Limited,1.0
+TEAM,INE985S01024,IN,TeamLease Services Ltd,TEAMLEASE.NS,TeamLease Services Limited,1.0
+MRC,MYL1651OO008,MY,Malaysian Resources Corp Bhd,1651.KL,Malaysian Resources Corporation Berhad,1.0
+KORE,SG1EA1000007,SG,KORE US REIT,CMOU.SI,KORE US REIT,1.0
+TANC,MYL2429OO008,MY,Tanco Holdings Bhd,2429.KL,Tanco Holdings Berhad,1.0
+SUCB,MYL7106OO007,MY,Supermax Corp Bhd,7106.KL,Supermax Corporation Berhad,1.0
+WCTHG,MYL9679OO001,MY,WCT Holdings Bhd,9679.KL,WCT Holdings Berhad,1.0
+ORCMNT,INE876N01018,IN,Orient Cement Ltd,ORIENTCEM.NS,Orient Cement Limited,1.0
+RJEX,INE343B01030,IN,Rajesh Exports Ltd,RAJESHEXPO.NS,Rajesh Exports Limited,1.0
+4137,KYG211641017,KY,Chlitina Holding Ltd,4137.TW,Chlitina Holding Limited,1.0
+6550,KYG7171A1085,KY,Polaris Group,6550.TW,Polaris Group,1.0
+VGM,INE884A01027,IN,Vaibhav Global Ltd,VAIBHAVGBL.NS,Vaibhav Global Limited,1.0
+DOGT,MYL7204OO000,MY,D&O Green Technologies Bhd,7204.KL,D & O Green Technologies Berhad,1.0
+VALU,EGS505Z1C018,EG,U Consumer Finance,EGS505Z1C018.CA,U Consumer Finance,1.0

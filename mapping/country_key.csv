@@ -1,0 +1,60 @@
+yahoo_country,iso2,note
+China,CN,
+United States,US,
+Japan,JP,
+India,IN,
+Taiwan,TW,"World Bank publishes no data for Taiwan - decision D2"
+South Korea,KR,"World Bank name is 'Korea. Rep.'"
+Australia,AU,
+United Kingdom,GB,
+Canada,CA,
+Turkey,TR,"World Bank name is 'Turkiye'"
+Hong Kong,HK,"World Bank name is 'Hong Kong SAR. China'"
+Sweden,SE,
+Germany,DE,
+Brazil,BR,
+France,FR,
+Thailand,TH,
+Switzerland,CH,
+Malaysia,MY,
+Israel,IL,
+Saudi Arabia,SA,
+Italy,IT,
+South Africa,ZA,
+Indonesia,ID,
+Singapore,SG,
+Netherlands,NL,
+Spain,ES,
+Norway,NO,
+Denmark,DK,
+Mexico,MX,
+Belgium,BE,
+Greece,GR,
+Ireland,IE,
+Finland,FI,
+New Zealand,NZ,
+Poland,PL,
+Austria,AT,
+Chile,CL,
+Bermuda,BM,"genuine offshore listing per Yahoo. not an ISIN artefact"
+Qatar,QA,
+Kuwait,KW,
+United Arab Emirates,AE,
+Cayman Islands,KY,"genuine offshore listing per Yahoo. not an ISIN artefact"
+Iceland,IS,
+Portugal,PT,
+Luxembourg,LU,
+Romania,RO,
+Czech Republic,CZ,"World Bank name is 'Czechia'"
+Colombia,CO,
+Hungary,HU,
+Macau,MO,"World Bank name is 'Macao SAR. China'"
+Jersey,JE,"no World Bank row"
+Uruguay,UY,
+Peru,PE,
+Monaco,MC,
+Isle of Man,IM,"World Bank row exists but covariates are null"
+Guernsey,GG,"no World Bank row"
+Lithuania,LT,
+Mongolia,MN,
+Cambodia,KH,

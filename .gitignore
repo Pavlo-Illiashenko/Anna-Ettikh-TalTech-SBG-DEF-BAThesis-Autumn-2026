@@ -1,6 +1,7 @@
 .venv/
 output/
 cache/
+cache_search/
 data/
 __pycache__/
 *.pyc
@@ -13,3 +14,7 @@ memo/node_modules/
 memo/package-lock.json
 memo/*.pdf
 to_upload/
+
+# The mapping layer IS the sample definition - it must be version-controlled.
+!mapping/
+!mapping/*.csv

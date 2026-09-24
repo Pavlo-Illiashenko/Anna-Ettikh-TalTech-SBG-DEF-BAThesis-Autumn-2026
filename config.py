@@ -13,6 +13,8 @@ HOLDINGS_FILENAME = "vt_holdings.json"
 INPUT_DIR  = (Path(SHARED) / "Input") if SHARED else (REPO / "data")
 OUTPUT_DIR = REPO / "output"
 CACHE_DIR  = REPO / "cache"
+SEARCH_CACHE_DIR = REPO / "cache_search"
+MAPPING_DIR = REPO / "mapping"   # symbol overrides/corrections/exclusions
 FIG_DIR    = OUTPUT_DIR / "figures"
 
 HOLDINGS_FILE = INPUT_DIR / HOLDINGS_FILENAME
@@ -23,5 +25,5 @@ N_RANDOM       = 50    # sample A - as promised to Pavlo
 N_STRATIFIED   = 200   # sample B - region x size, reflects the real universe
 REQUEST_PAUSE  = 0.6   # seconds between Yahoo calls
 
-for _d in (OUTPUT_DIR, CACHE_DIR, FIG_DIR):
+for _d in (OUTPUT_DIR, CACHE_DIR, FIG_DIR, MAPPING_DIR):
     _d.mkdir(parents=True, exist_ok=True)

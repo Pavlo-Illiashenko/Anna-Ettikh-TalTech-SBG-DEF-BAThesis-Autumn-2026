@@ -1,25 +1,44 @@
-"""Step 5 - coverage metrics, tables and charts for the feasibility memo."""
+"""Step 5 - coverage metrics, tables and charts for the feasibility memo.
+
+Usage: 05_coverage.py [input.csv]   (default: full_raw.csv)
+
+P/E is `trailingPE`, not `marketCap / trailingEps`. The latter mixes units - a
+company-level numerator over a per-share denominator - and returned a median of
+7.9bn. It was harmless while P/E was only used as a present/positive flag, but
+the ratio itself was meaningless. `trailingPE` is already in the pull.
+"""
+import sys
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pandas as pd
 import config
+from countrykey import clean_numeric
 from markets import region_of_country_name
 
+# (numerator, denominator) or (field, None) for a ratio Yahoo reports directly.
 DV = {
     "EV/Sales":  ("enterpriseValue", "totalRevenue"),
     "EV/EBITDA": ("enterpriseValue", "ebitda"),
-    "P/E":       ("marketCap", "trailingEps"),
+    "P/E":       ("trailingPE", None),
 }
 FIELDS = ["marketCap", "enterpriseValue", "totalRevenue", "ebitda", "trailingEps",
-          "totalDebt", "revenueGrowth", "profitMargins", "returnOnAssets",
-          "sector", "country", "currency"]
+          "trailingPE", "totalDebt", "revenueGrowth", "profitMargins",
+          "returnOnAssets", "sector", "country", "currency"]
 
 
 def _flags(df):
     for dv, (num, den) in DV.items():
+        if den is None:
+            v = pd.to_numeric(df[num], errors="coerce")
+            df[f"has::{dv}"] = v.notna()
+            df[f"ok::{dv}"] = v > 0
+            continue
+        # Enterprise value must itself be positive: a negative EV (net cash above
+        # market cap) makes the multiple uninterpretable even on positive sales.
         both = df[num].notna() & df[den].notna()
-        pos = pd.to_numeric(df[den], errors="coerce") > 0
+        pos = (pd.to_numeric(df[den], errors="coerce") > 0) & \
+              (pd.to_numeric(df[num], errors="coerce") > 0)
         df[f"has::{dv}"] = both
         df[f"ok::{dv}"] = both & pos
     df["is_financial"] = df.sector.astype(str).str.contains(
@@ -54,15 +73,18 @@ def tables(df):
     rows = []
     for dv in DV:
         num, den = DV[dv]
-        d = pd.to_numeric(res[den], errors="coerce")
         rows.append({
             "dependent_variable": dv,
             "both_fields_present": round(res[f"has::{dv}"].mean(), 4),
-            "denominator_positive": round(res[f"ok::{dv}"].mean(), 4),
+            "usable": round(res[f"ok::{dv}"].mean(), 4),
+            "n_usable": int(res[f"ok::{dv}"].sum()),
             "lost_to_missing": round((~res[f"has::{dv}"]).mean(), 4),
-            "lost_to_neg_or_zero": round((res[f"has::{dv}"] & ~(d > 0)).mean(), 4),
+            "lost_to_neg_or_zero": round(
+                (res[f"has::{dv}"] & ~res[f"ok::{dv}"]).mean(), 4),
             "usable_ex_financials": round(
                 res.loc[~res.is_financial, f"ok::{dv}"].mean(), 4),
+            "n_usable_ex_financials": int(
+                res.loc[~res.is_financial, f"ok::{dv}"].sum()),
         })
     out["04_dv_usability"] = pd.DataFrame(rows).set_index("dependent_variable")
 
@@ -107,16 +129,24 @@ def charts(t):
 
 
 def main():
-    df = _flags(pd.read_csv(config.OUTPUT_DIR / "pilot_raw.csv"))
+    src = sys.argv[1] if len(sys.argv) > 1 else "full_raw.csv"
+    path = config.OUTPUT_DIR / src
+    df = pd.read_csv(path, low_memory=False)
+    df, n_inf = clean_numeric(df)
+    print(f"read {path.name}: {len(df)} rows, coerced {n_inf} inf values to NaN")
+
+    df = _flags(df)
     t = tables(df)
-    with pd.ExcelWriter(config.OUTPUT_DIR / "coverage_tables.xlsx") as xl:
+    stem = "coverage_tables" if src == "full_raw.csv" else f"coverage_{path.stem}"
+    out = config.OUTPUT_DIR / f"{stem}.xlsx"
+    with pd.ExcelWriter(out) as xl:
         for name, tab in t.items():
             tab.to_excel(xl, sheet_name=name[:31])
     charts(t)
     for name, tab in t.items():
         print(f"\n===== {name} =====")
         print(tab.to_string())
-    print(f"\nwrote {config.OUTPUT_DIR/'coverage_tables.xlsx'} and 2 figures")
+    print(f"\nwrote {out} and 2 figures")
 
 
 if __name__ == "__main__":

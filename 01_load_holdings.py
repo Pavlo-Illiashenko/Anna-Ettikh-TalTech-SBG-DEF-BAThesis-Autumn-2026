@@ -86,7 +86,13 @@ def load(path=None):
     bad = {"", "NAN", "NONE", "--", "-"}
     out["has_ticker"] = ~out.ticker.isin(bad)
     out["has_isin"] = out.iso.str.len().eq(2)
-    out["usable"] = out.has_ticker & out.has_isin
+    # Common equity only. Preferred lines, rights and warrants are different
+    # securities on the same firm: they carry no revenue or EBITDA of their own,
+    # and a preferred line resolves to the ordinary share's symbol, which would
+    # enter the same firm twice (LIBERTY LATIN AMERICAN pref -> LILAK).
+    NOT_COMMON = {"EQ.PREF", "EQ.RIGHT", "EQ.WRT"}
+    out["is_common"] = ~out.security_type.isin(NOT_COMMON)
+    out["usable"] = out.has_ticker & out.has_isin & out.is_common
 
     out.attrs["as_of"] = as_of
     out.to_csv(config.OUTPUT_DIR / "holdings_clean.csv", index=False)

@@ -11,14 +11,14 @@ candidates, tried in order; step 4 records which one resolved.
 """
 
 SUFFIX = {
-    "US": [""], "CA": [".TO", ".V"],
-    "GB": [".L"], "IE": [".IR", ".L"], "JE": [".L"], "GG": [".L"], "IM": [".L"],
-    "DE": [".DE"], "FR": [".PA"], "NL": [".AS"], "CH": [".SW"], "IT": [".MI"],
+    "US": [""], "CA": [".TO", ".V", ""],
+    "GB": [".L", ""], "IE": [".IR", ".L", ""], "JE": [".L"], "GG": [".L"], "IM": [".L"],
+    "DE": [".DE"], "FR": [".PA"], "NL": [".AS", ".PA", ".MI", ""], "CH": [".SW"], "IT": [".MI"],
     "ES": [".MC"], "SE": [".ST"], "NO": [".OL"], "DK": [".CO"], "FI": [".HE"],
     "BE": [".BR"], "AT": [".VI"], "PT": [".LS"], "LU": [".PA", ".BR", ""],
     "PL": [".WA"], "GR": [".AT"], "HU": [".BD"], "CZ": [".PR"], "TR": [".IS"],
     "RO": [".RO"], "IS": [".IC"],
-    "JP": [".T"], "HK": [".HK"], "CN": [".SS", ".SZ"], "TW": [".TW"],
+    "JP": [".T"], "HK": [".HK"], "CN": [".SS", ".SZ"], "TW": [".TW", ".TWO"],
     "KR": [".KS", ".KQ"], "IN": [".NS", ".BO"], "SG": [".SI"], "MY": [".KL"],
     "TH": [".BK"], "ID": [".JK"], "PH": [".PS"], "VN": [".VN"],
     "AU": [".AX"], "NZ": [".NZ"],
@@ -33,6 +33,12 @@ SUFFIX = {
 
 # Offshore registration -> not a market. Guess the venue from ticker shape.
 OFFSHORE = {"KY", "BM", "VG", "PA", "LR", "MH", "CW", "AN", "GI", "BS"}
+
+# Markets where the holdings file writes a share class as a bare trailing letter
+# (INVEB, NOVOB) but Yahoo hyphenates it (INVE-B, NOVO-B). Measured against the
+# full run: Sweden 59/144 and Denmark 27/42 resolved without this; Norway 46/46
+# and Finland 30/31 need no such rule, so they are deliberately not listed.
+SHARE_CLASS_ISO = {"SE", "DK"}
 
 REGION_OF_ISO = {}
 for _c in ["US", "CA"]:
@@ -55,12 +61,49 @@ def iso_of(isin):
     return isin[:2] if len(isin) >= 2 and isin[:2].isalpha() else ""
 
 
+def _strip_bloomberg_tail(t):
+    """The file is a Bloomberg export: RR/ is Rolls-Royce, WALMEX* is Wal-Mart de
+    Mexico. Neither trailing marker belongs to the Yahoo symbol."""
+    return t[:-1] if t and t[-1] in "/*" else t
+
+
+def _stem_variants(t, iso):
+    """Extra stems tried after the plain one. Never replaces it."""
+    out = []
+    if iso in SHARE_CLASS_ISO:
+        v = _share_class_variant(t)
+        if v:
+            out.append(v)
+    if iso == "CA" and t.endswith("-U"):
+        out.append(t + "N")   # DIR-U -> DIR-UN, Yahoo's form for REIT units
+    return out
+
+
+def _share_class_variant(t):
+    """INVEB -> INVE-B, NOVOB -> NOVO-B. None if there is no class letter to split.
+
+    Always an *extra* candidate, never a replacement: ALFA and SAND are real
+    Swedish symbols that end in a class-like letter and resolve unchanged.
+    """
+    if len(t) >= 4 and t[-1] in "ABCD" and "-" not in t and t[-2].isalnum():
+        return t[:-1] + "-" + t[-1]
+    return None
+
+
 def candidates(ticker, isin):
     """Yahoo symbol candidates, best guess first."""
-    t = str(ticker or "").strip().upper().replace(" ", "-").replace("/", "-")
+    raw = str(ticker or "").strip().upper()
+    iso = iso_of(isin)
+
+    # Thai foreign-board tag: the file writes DELTA/F, Yahoo lists DELTA.BK.
+    # The NVDR form (SCC-R) is a genuine Yahoo symbol and is left alone.
+    if iso == "TH" and raw.endswith("/F"):
+        raw = raw[:-2]
+
+    raw = _strip_bloomberg_tail(raw)
+    t = raw.replace(" ", "-").replace("/", "-")
     if not t or t in {"NAN", "NONE", "--", "-"}:
         return []
-    iso = iso_of(isin)
 
     if iso in OFFSHORE:
         # Legal domicile only. Numeric tickers are Hong Kong; otherwise assume a
@@ -74,7 +117,17 @@ def candidates(ticker, isin):
         return []
     if iso == "HK" and t.isdigit():
         return [t.zfill(4) + ".HK"]
-    return [t + s for s in sufs]
+    if iso == "CN" and t.isdigit() and len(t) <= 5:
+        # H-share: a CN ISIN with a short numeric code is a Hong Kong listing.
+        # Mainland codes are six digits - all 1,847 CN codes that resolved on
+        # .SS/.SZ are 6-digit, and every short code failed there.
+        return [t.zfill(4) + ".HK"]
+
+    stems = [t] + _stem_variants(t, iso)
+    # Suffix-major: exhaust both stems on the likeliest venue before trying the
+    # next one. The plain stem always comes first, so nothing that already
+    # resolved can be displaced by the variant.
+    return [stem + suf for suf in sufs for stem in stems]
 
 
 def region_of(isin):
@@ -83,24 +136,20 @@ def region_of(isin):
 
 # Yahoo returns a country NAME; used for the authoritative region after
 # resolution, since an ISIN gives legal domicile rather than where a firm operates.
-_NAME_TO_ISO = {
-    "United States": "US", "Canada": "CA", "United Kingdom": "GB", "Ireland": "IE",
-    "Germany": "DE", "France": "FR", "Netherlands": "NL", "Switzerland": "CH",
-    "Italy": "IT", "Spain": "ES", "Sweden": "SE", "Norway": "NO", "Denmark": "DK",
-    "Finland": "FI", "Belgium": "BE", "Austria": "AT", "Portugal": "PT",
-    "Luxembourg": "LU", "Poland": "PL", "Greece": "GR", "Hungary": "HU",
-    "Czech Republic": "CZ", "Czechia": "CZ", "Turkey": "TR", "Romania": "RO",
-    "Japan": "JP", "Hong Kong": "HK", "China": "CN", "Taiwan": "TW",
-    "South Korea": "KR", "Korea": "KR", "India": "IN", "Singapore": "SG",
-    "Malaysia": "MY", "Thailand": "TH", "Indonesia": "ID", "Philippines": "PH",
-    "Vietnam": "VN", "Australia": "AU", "New Zealand": "NZ",
-    "Brazil": "BR", "Mexico": "MX", "Chile": "CL", "Colombia": "CO",
-    "Peru": "PE", "Argentina": "AR", "South Africa": "ZA", "Israel": "IL",
-    "Saudi Arabia": "SA", "Qatar": "QA", "United Arab Emirates": "AE",
-    "Kuwait": "KW", "Egypt": "EG", "Pakistan": "PK", "Sri Lanka": "LK",
-    "Bangladesh": "BD", "Cyprus": "CY", "Malta": "MT", "Slovenia": "SI",
-    "Estonia": "EE", "Latvia": "LV", "Lithuania": "LT",
-}
+#
+# The map lives in mapping/country_key.csv, not here, because the same map keys
+# the country-level merge and is therefore part of the sample definition. It was
+# previously duplicated as a literal in this module, which is exactly the kind of
+# drift that produced the Cayman-domicile bug - one source of truth only.
+def _load_name_to_iso():
+    import csv
+    import config
+    with open(config.MAPPING_DIR / "country_key.csv", newline="") as fh:
+        return {r["yahoo_country"]: r["iso2"] for r in csv.DictReader(fh)
+                if r.get("iso2")}
+
+
+_NAME_TO_ISO = _load_name_to_iso()
 
 
 def region_of_country_name(name):
