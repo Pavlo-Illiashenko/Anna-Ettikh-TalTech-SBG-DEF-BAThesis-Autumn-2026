@@ -5,9 +5,12 @@ is a judgement call; each fixes a number that is currently wrong.
 
 1. COUNTRY ASSIGNMENT (decision D0). A firm's country is Yahoo's `country` - the
    country of primary listing and operations - never the ISIN's legal domicile.
-   ISIN domicile and Yahoo country disagree for 436 of 9,377 firms, and the
-   disagreements are not random: 145 Chinese operating companies carry Cayman
-   Islands ISINs, 47 Hong Kong firms carry Bermuda ISINs. Keying the
+   ISIN domicile and Yahoo country disagree for 470 of the 9,666 firms that carry
+   a Yahoo country (4.9%), and the disagreements are not random: 150 Chinese
+   operating companies carry Cayman Islands ISINs, 48 Hong Kong firms carry
+   Bermuda ISINs. (An earlier estimate of 436/145/47 was made before the
+   duplicate and null-country repairs; `report()` prints the measured figures.)
+   Keying the
    country-level merge on ISIN would hand those firms Cayman's and Bermuda's
    control-of-corruption scores. H1 and H2 are country-level hypotheses, so that
    is not a cosmetic error - and it would not surface as a failed join, missing
@@ -173,6 +176,43 @@ def drop_nvdr_duplicates(df):
     dup = duplicate_firms(df)
     drop = dup.index[dup["ticker"].astype(str).str.endswith("-R")]
     return df.drop(index=drop), len(drop)
+
+
+def repaired(df=None, vintage=True, country_vars=False, verbose=False):
+    """The canonical repair sequence. Every consumer of the cross-section calls
+    this rather than re-deriving it.
+
+    It exists because it was already re-derived twice, inconsistently: both
+    `05_coverage.py` and `12_freeze.py` applied repair 2 (inf coercion) but not
+    repair 3 (the nine NVDR duplicates), so the published coverage tables counted
+    9,377 usable EV/Sales observations while `report()` counted 9,368. Nine firms
+    is small enough to survive review and large enough to make two tables in the
+    same thesis contradict each other.
+
+    Returns (df, info). `info` carries the counts a table footnote has to state.
+    """
+    if df is None:
+        df = pd.read_csv(config.OUTPUT_DIR / "full_raw.csv", low_memory=False)
+    info = {"rows_in": len(df)}
+
+    df = df[df["resolved"] == True].copy()
+    info["resolved"] = len(df)
+
+    df, info["n_inf"] = clean_numeric(df)
+    df, unmapped = attach_iso2(df)
+    info["unmapped_countries"] = unmapped
+    if country_vars:
+        df = attach_country_vars(df)
+    df, info["n_nvdr"] = drop_nvdr_duplicates(df)
+    if vintage:
+        df = attach_vintage(df)
+    info["n_firms"] = len(df)
+
+    if verbose:
+        print(f"repaired: {info['rows_in']} rows -> {info['resolved']} resolved "
+              f"-> {info['n_firms']} firms "
+              f"({info['n_inf']} inf coerced, {info['n_nvdr']} NVDR lines dropped)")
+    return df, info
 
 
 def report():

@@ -46,9 +46,7 @@ def _asof():
 def manifest():
     import countrykey
     raw = pd.read_csv(config.OUTPUT_DIR / "full_raw.csv", low_memory=False)
-    res = raw[raw["resolved"] == True].copy()
-    res, _ = countrykey.clean_numeric(res)
-    res = countrykey.attach_vintage(res)
+    res, info = countrykey.repaired(df=raw)
     ok = (res["enterpriseValue"] > 0) & (res["totalRevenue"] > 0)
 
     try:
@@ -73,10 +71,13 @@ def manifest():
              f"  ({int((res['ttm_quarter_end'] >= '2026-04-01').sum())} of "
              f"{int(res['ttm_quarter_end'].notna().sum())} in 2026Q2 or later)")
     L.append("")
-    L.append("COUNTS")
-    L.append(f"  holdings in scope     {len(raw)}")
-    L.append(f"  resolved              {int(raw['resolved'].sum())} "
-             f"({raw['resolved'].mean():.1%})")
+    L.append("COUNTS - on the repaired cross-section (countrykey.repaired)")
+    L.append(f"  holdings in scope     {info['rows_in']}")
+    L.append(f"  resolved              {info['resolved']} "
+             f"({info['resolved']/info['rows_in']:.1%})")
+    L.append(f"  inf values coerced    {info['n_inf']}  (trailingPE)")
+    L.append(f"  NVDR lines dropped    {info['n_nvdr']}  (Thai /F + -R pairs)")
+    L.append(f"  firms in cross-sect.  {info['n_firms']}")
     L.append(f"  EV/Sales usable       {int(ok.sum())}")
     L.append(f"  countries (Yahoo)     {res['country'].nunique()}")
     L.append("")

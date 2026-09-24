@@ -13,7 +13,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pandas as pd
 import config
-from countrykey import clean_numeric
+import countrykey
 from markets import region_of_country_name
 
 # (numerator, denominator) or (field, None) for a ratio Yahoo reports directly.
@@ -51,20 +51,27 @@ def _flags(df):
     return df
 
 
-def tables(df):
-    res = df[df.resolved].copy()
+def tables(df, info):
+    # `df` arrives resolved-only and repaired, so the pre-filter counts come from
+    # `info` rather than from the frame itself.
+    res = df.copy()
     out = {}
 
     out["01_headline"] = pd.DataFrame([{
-        "holdings_in_pilot": len(df),
-        "resolved_on_yahoo": int(df.resolved.sum()),
-        "resolution_rate": round(df.resolved.mean(), 4),
+        "holdings_in_scope": info["rows_in"],
+        "resolved_on_yahoo": info["resolved"],
+        "resolution_rate": round(info["resolved"] / info["rows_in"], 4),
+        "nvdr_duplicates_dropped": info["n_nvdr"],
+        "inf_values_coerced": info["n_inf"],
+        "firms_in_cross_section": info["n_firms"],
         **{f"complete_{k}": round(res[f'ok::{k}'].mean(), 4) for k in DV},
     }]).T.rename(columns={0: "value"})
 
+    raw = info["_raw"]
     out["02_resolution_by_region"] = (
-        df.groupby("region_isin").agg(n=("ticker", "size"), resolved=("resolved", "sum"))
-          .assign(rate=lambda t: (t.resolved / t.n).round(4)))
+        raw.groupby("region_isin").agg(n=("ticker", "size"),
+                                       resolved=("resolved", "sum"))
+           .assign(rate=lambda t: (t.resolved / t.n).round(4)))
 
     out["03_field_coverage"] = pd.DataFrame({
         "non_null_rate": {f: round(res[f].notna().mean(), 4)
@@ -131,12 +138,13 @@ def charts(t):
 def main():
     src = sys.argv[1] if len(sys.argv) > 1 else "full_raw.csv"
     path = config.OUTPUT_DIR / src
-    df = pd.read_csv(path, low_memory=False)
-    df, n_inf = clean_numeric(df)
-    print(f"read {path.name}: {len(df)} rows, coerced {n_inf} inf values to NaN")
+    raw = pd.read_csv(path, low_memory=False)
+    df, info = countrykey.repaired(df=raw, vintage=False, verbose=True)
+    info["_raw"] = raw
+    print(f"read {path.name}: {info['rows_in']} rows")
 
     df = _flags(df)
-    t = tables(df)
+    t = tables(df, info)
     stem = "coverage_tables" if src == "full_raw.csv" else f"coverage_{path.stem}"
     out = config.OUTPUT_DIR / f"{stem}.xlsx"
     with pd.ExcelWriter(out) as xl:

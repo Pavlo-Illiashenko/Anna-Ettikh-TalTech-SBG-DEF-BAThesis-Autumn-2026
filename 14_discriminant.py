@@ -154,6 +154,34 @@ def report(p):
     v = pd.DataFrame(verdicts)
     print(v.to_string(index=False))
 
+    # G2 only asks whether a candidate is distinct from CORRUPTION. It cannot see
+    # two candidates that are the same instrument as each other, so it returns
+    # PASS for both `disclosure_index` and `minority_protection` even though they
+    # correlate at 0.80 and come from the same World Bank survey. That pair was
+    # caught by hand; on the next data refresh it would not be. Hence G2b.
+    print("\n" + "-" * 78)
+    print("GATE G2b - candidates against EACH OTHER (redundancy, not discriminance)")
+    print("-" * 78)
+    cand = [c for c in list(INDICATORS) + ["mean_analyst", "mean_dispersion",
+                                           "mean_inst"] if c in d1.columns]
+    redundant = []
+    for i, a in enumerate(cand):
+        for b in cand[i + 1:]:
+            sub = d1[[a, b]].dropna()
+            if len(sub) <= 2:
+                continue
+            r = float(sub[a].corr(sub[b]))
+            if abs(r) >= 0.80:
+                redundant.append({"a": a, "b": b, "r": round(r, 3),
+                                  "verdict": "REDUNDANT - pick one"})
+    if redundant:
+        print(pd.DataFrame(redundant).to_string(index=False))
+        print("\nUse at most one of each pair. Two measures of the same construct "
+              "inflate\nthe apparent breadth of the country controls without adding "
+              "information.")
+    else:
+        print("no candidate pair reaches |r| >= 0.80")
+
     print("\n" + "-" * 78)
     print("VIF for the intended country-level specification")
     print("-" * 78)
