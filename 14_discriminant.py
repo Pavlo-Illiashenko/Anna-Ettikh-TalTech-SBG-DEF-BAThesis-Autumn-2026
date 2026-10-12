@@ -1,11 +1,11 @@
 """Step 14 - country-level disclosure variables, and the discriminant-validity test.
 
-Gate G2 from A3_PLAN.md. Pavlo's design requires corruption and information
+Gate G2. Pavlo's design requires corruption and information
 opacity as SEPARATE constructs with separate hypotheses. A disclosure measure that
 correlates ~0.9 with control of corruption cannot support that, however good its
 coverage: the regression could not attribute anything to one rather than the other,
 and the two-hypothesis architecture would collapse into one finding about
-"institutional quality" (WRITING_PLAN.md 3.6).
+"institutional quality".
 
 Thresholds, fixed BEFORE measuring so this is a test and not a rationalisation:
   |r| < 0.80   proceed as designed

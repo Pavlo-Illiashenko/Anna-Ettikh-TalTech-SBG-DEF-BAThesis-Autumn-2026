@@ -8,9 +8,9 @@ literature (analyst following; forecast dispersion; institutional ownership):
   forecast_dispersion  (targetHighPrice - targetLowPrice) / targetMeanPrice
   inst_ownership       heldPercentInstitutions
 
-Why firm-level at all. `WRITING_PLAN.md` 3.6 identifies the project's biggest
-design risk: country-level corruption and country-level disclosure indices load on
-the same development factor, so H1 and H2 may not be empirically separable. That
+Why firm-level at all. The project's biggest design risk is that country-level
+corruption and country-level disclosure indices load on the same development
+factor, so H1 and H2 may not be empirically separable. That
 risk is a property of using two COUNTRY-level measures. A firm-level proxy has
 within-country variation, which no country index can have, so H2 can be tested
 with country fixed effects absorbing everything H1 is about.
@@ -19,7 +19,7 @@ with country fixed effects absorbing everything H1 is about.
 98.9% Canada, 97.4% US, 89.6% UK but 0.0% India, 0.0% Turkey, 0.3% South Korea,
 1.7% Taiwan, 7.5% China. Missingness is aligned with the treatment variable, so
 any estimate would be identified off Anglophone developed markets and generalised
-to exactly the countries with no data. Ruled out in writing - see OPACITY_MEASURE.md.
+to exactly the countries with no data. `--diagnose` prints the coverage table.
 
 Usage: 13_opacity.py [--diagnose]
 """

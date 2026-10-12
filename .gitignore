@@ -15,6 +15,16 @@ memo/package-lock.json
 memo/*.pdf
 to_upload/
 
+# Working notes - private, not for the shared repo
+HANDOFF.md
+SESSIONS.md
+A2_PLAN.md
+A2_STAGE2_PLAN.md
+A3_PLAN.md
+LITERATURE_PLAN.md
+OPACITY_MEASURE.md
+SOURCES.md
+
 # The mapping layer IS the sample definition - it must be version-controlled.
 !mapping/
 !mapping/*.csv
