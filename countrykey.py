@@ -203,10 +203,13 @@ def attach_dv(df, basis=None):
         a = a.drop(columns=["isin"]).add_prefix("a_").rename(
             columns={"a_resolved_symbol": "resolved_symbol"})
         df = df.merge(a, on="resolved_symbol", how="left")
-        df["dv_ev"] = df["a_ev_q1"]
-        df["dv_sales"] = df["a_revenue"]
-        df["dv_ebitda"] = df["a_ebitda"]
-        df["dv_pe"] = df["a_pe"]
+        # Firms failing step 15's revenue consistency check (a unit or currency
+        # mismatch in Yahoo's statements) get no annual DVs at all.
+        ok = df["a_consistent"].fillna(False).astype(bool)
+        df["dv_ev"] = df["a_ev_q1"].where(ok)
+        df["dv_sales"] = df["a_revenue"].where(ok)
+        df["dv_ebitda"] = df["a_ebitda"].where(ok)
+        df["dv_pe"] = df["a_pe"].where(ok)
         df["dv_vintage"] = df["a_fy_end"]
     else:
         raise ValueError(f"unknown basis {basis!r}")

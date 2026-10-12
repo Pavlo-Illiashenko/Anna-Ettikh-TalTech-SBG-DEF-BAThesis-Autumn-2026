@@ -47,6 +47,12 @@ and sub-unit pairs such as GBp/GBP, have fx_adj = 1 exactly.
     EV/EBITDA = EV / EBITDA                    (FY2025)
     P/E       = mcap_q1 / Net Income Common Stockholders (FY2025)
 
+CONSISTENCY CHECKS (config.REVENUE_CHECK, config.MAX_DAILY_JUMP) drop a firm's
+annual DVs when FY2025 revenue is more than 3x away from TTM revenue - Yahoo's
+statements endpoint sometimes reports in a different currency from its own label -
+or when the price series has a one-day move above 3x (an unadjusted bonus issue or
+a pence/pound switch). 96 firms on the full run.
+
 The EV formula is the one Yahoo uses for `.info` enterpriseValue, so the two
 bases differ in period, not in definition. Cash is cash plus short-term
 investments where reported, falling back to cash and equivalents.
@@ -272,6 +278,14 @@ def build(base, info_extra):
         rec["price_q1_mean"], rec["price_q1_days"] = _window_mean(s, q_lo, q_hi)
         pull_day = r.price_time.normalize() if pd.notna(r.price_time) else pd.NaT
         rec["price_pull"] = _on_or_before(s, pull_day) if pd.notna(pull_day) else np.nan
+        # Largest one-day move between the start of Q1 and the pull date. The
+        # rescaling assumes one consistent series; a factor-3 jump in a day is
+        # almost always a broken one - an unadjusted bonus issue (common in
+        # Turkey) or a pence/pound switch on London lines (BCG.L: 190 -> 2.27).
+        w = s[(s.index >= q_lo) & (s.index <= pull_day)] if pd.notna(pull_day) else s.iloc[:0]
+        w = w[w > 0]
+        rec["max_daily_jump"] = (float(np.exp(np.abs(np.log(w).diff()).max()))
+                                 if len(w) > 1 else np.nan)
 
         ex = info_extra.get(sym, {})
         qc = SUBUNIT.get(ex.get("currency"), ex.get("currency"))
@@ -304,6 +318,22 @@ def build(base, info_extra):
     a["ev_sales"] = a.ev_q1 / a.revenue
     a["ev_ebitda"] = a.ev_q1 / a.ebitda
     a["pe"] = a.mcap_q1 / a.net_income
+    # CONSISTENCY CHECK. Yahoo's statements endpoint does not always report in the
+    # currency `.info` labels as financialCurrency: HCL Technologies' annual
+    # figures arrive in INR against a USD label (x79), Doosan Bobcat's in KRW
+    # against USD (x1,388), MODEC's in USD against JPY. Nothing in the payload says
+    # so. FY2025 revenue and TTM revenue to June 2026 overlap by at least six
+    # months, so they should be of the same order; a ratio outside [1/3, 3] is a
+    # unit or currency mismatch far more often than real growth, and the firm's
+    # annual DVs are dropped (`consistent` = False) rather than trusted.
+    ttm = base.set_index("resolved_symbol")["totalRevenue"]
+    a["revenue_ttm"] = pd.to_numeric(a.resolved_symbol.map(ttm), errors="coerce")
+    a["revenue_ratio_vs_ttm"] = a.revenue / a.revenue_ttm
+    checkable = (a.revenue > 0) & (a.revenue_ttm > 0)
+    lo, hi = config.REVENUE_CHECK
+    a["revenue_ok"] = ~checkable | a.revenue_ratio_vs_ttm.between(lo, hi)
+    a["price_ok"] = ~(pd.to_numeric(a.max_daily_jump, errors="coerce") > config.MAX_DAILY_JUMP)
+    a["consistent"] = a.revenue_ok & a.price_ok
     a["revenue_growth"] = a.revenue / a.revenue_prior - 1
     a["leverage"] = a.total_debt / a.total_assets
     a["roa"] = a.net_income / a.total_assets
@@ -331,16 +361,22 @@ def report(a, base):
     print(f"Q1 trading days, median        {a.price_q1_days.median():.0f}")
     print(f"fx_adj != 1                    {int((a.fx_adj.sub(1).abs() > 1e-9).sum())} "
           f"(missing: {int(a.fx_adj.isna().sum())})")
+    print(f"failed revenue check           {int((~a.revenue_ok).sum())} "
+          f"(FY2025/TTM revenue outside 1/3..3)")
+    print(f"failed price check             {int((~a.price_ok).sum())} "
+          f"(a one-day move above x{config.MAX_DAILY_JUMP:g})")
+    print(f"-> annual DVs dropped for      {int((~a.consistent).sum())} firms")
     for dv, num, den in (("EV/Sales", "ev_q1", "revenue"), ("EV/EBITDA", "ev_q1", "ebitda"),
                          ("P/E", "mcap_q1", "net_income")):
-        ok = (a[num] > 0) & (a[den] > 0)
+        ok = (a[num] > 0) & (a[den] > 0) & a.consistent
         print(f"usable {dv:10s}              {int(ok.sum())}")
 
     # Cross-check against the TTM basis: same firms, different period. A median
     # near 1 with a few-percent spread is expected; a factor of 10 or 100 is a
-    # unit error (the sort the GBp/ZAc sub-units would produce).
-    m = a.merge(base[["resolved_symbol", "enterpriseValue", "totalRevenue"]],
-                on="resolved_symbol")
+    # unit error (the sort the GBp/ZAc sub-units would produce). Run on the firms
+    # that passed the consistency check, so it tests what the DVs actually use.
+    m = a[a.consistent].merge(base[["resolved_symbol", "enterpriseValue", "totalRevenue",
+                                    "sector"]], on="resolved_symbol")
     ok = (m.ev_q1 > 0) & (m.revenue > 0) & (m.enterpriseValue > 0) & (m.totalRevenue > 0)
     r = (m.ev_q1 / m.revenue) / (m.enterpriseValue / m.totalRevenue)
     r = r[ok]
@@ -351,9 +387,12 @@ def report(a, base):
     bad = m[ok][np.abs(np.log(r)) > np.log(10)]
     if len(bad):
         print("  worst (check these by hand):")
-        print(bad.assign(ratio=r[bad.index])[["resolved_symbol", "quote_ccy", "report_ccy",
-                                               "ratio"]].sort_values("ratio").head(10)
-              .to_string(index=False))
+        print(bad.assign(ratio=r[bad.index])[["resolved_symbol", "sector", "quote_ccy",
+                                               "report_ccy", "ratio"]]
+              .sort_values("ratio").head(15).to_string(index=False))
+        fin = bad.sector.astype(str).str.contains("Financial|Real Estate", na=False)
+        print(f"  of the >10x cases, financials/real estate (no EV multiple): "
+              f"{int(fin.sum())} of {len(bad)}")
 
 
 def main():

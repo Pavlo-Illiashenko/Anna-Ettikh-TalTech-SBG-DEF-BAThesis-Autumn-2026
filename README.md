@@ -82,8 +82,11 @@ On the annual basis:
 - **EV** = market cap + total debt − cash and short-term investments (FY2025
   balance sheet). This is the same definition Yahoo uses for the TTM basis.
 - **P/E** = market cap ÷ net income attributable to common shareholders.
+- **Two consistency checks** drop a firm's annual DVs: FY2025 revenue more than 3x away
+  from TTM revenue (Yahoo's statements are sometimes in a different currency from its
+  own label), or a one-day price move above 3x (a broken price series). 96 firms.
 - `15_pull_annual.py` prints a cross-check of annual vs TTM EV/Sales for the same
-  firms. A median near 1 is expected; a factor of 10 or 100 would mean a unit error.
+  firms: median 1.03 (IQR 0.87-1.23) on the full run.
 
 Results land in `output/` (gitignored). Raw Yahoo responses are cached per symbol
 in `cache/`, so reruns are free and a throttled run can be resumed. The full

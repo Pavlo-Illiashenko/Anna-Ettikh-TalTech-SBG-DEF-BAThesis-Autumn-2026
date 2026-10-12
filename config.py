@@ -25,6 +25,8 @@ PRICE_CACHE_DIR  = REPO / "cache_prices"   # step 15: daily Close + FX
 BASIS = "annual"
 FY_WINDOW    = ("2025-01-01", "2025-12-31")   # "FY2025" = latest period ending in here
 PRICE_WINDOW = ("2026-01-01", "2026-03-31")   # average daily Close over this window
+REVENUE_CHECK = (1 / 3, 3)                    # FY2025 / TTM revenue outside this -> unit mismatch
+MAX_DAILY_JUMP = 3.0                          # one-day price move above this -> broken series
 
 HOLDINGS_FILE = INPUT_DIR / HOLDINGS_FILENAME
 
