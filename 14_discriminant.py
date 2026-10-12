@@ -115,7 +115,8 @@ def sample_panel(disc):
     res, _ = countrykey.clean_numeric(res)
     res, _ = countrykey.attach_iso2(res, strict=False)
     res, _ = countrykey.drop_nvdr_duplicates(res)
-    res = res[(res["enterpriseValue"] > 0) & (res["totalRevenue"] > 0)]
+    res = countrykey.attach_dv(res)
+    res = res[countrykey.usable(res, "EV/Sales")]
 
     firm = pd.read_csv(config.OUTPUT_DIR / "opacity_firm.csv", low_memory=False)
     agg = firm.groupby("iso2").agg(

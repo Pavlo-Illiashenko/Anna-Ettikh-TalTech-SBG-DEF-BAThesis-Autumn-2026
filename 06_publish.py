@@ -39,12 +39,15 @@ def _counts():
         import pandas as pd
         import countrykey
         df, info = countrykey.repaired()
-        ev = (pd.to_numeric(df["enterpriseValue"], errors="coerce") > 0)
-        n_evs = int((ev & (pd.to_numeric(df["totalRevenue"], errors="coerce") > 0)).sum())
-        n_eve = int((ev & (pd.to_numeric(df["ebitda"], errors="coerce") > 0)).sum())
-        n_pe = int((pd.to_numeric(df["trailingPE"], errors="coerce") > 0).sum())
+        n_evs = int(countrykey.usable(df, "EV/Sales").sum())
+        n_eve = int(countrykey.usable(df, "EV/EBITDA").sum())
+        n_pe = int(countrykey.usable(df, "P/E").sum())
+        basis = {"annual": "FY2025 annual financials, Q1 2026 average price",
+                 "ttm": "trailing twelve months to June 2026, price 22 Sept 2026"
+                 }[info["basis"]]
         return (
             "COUNTS (repaired basis - countrykey.repaired)\n"
+            f"  financials basis        {basis}\n"
             f"  holdings in scope       {info['rows_in']:,}\n"
             f"  resolved on Yahoo       {info['resolved']:,} "
             f"({info['resolved']/info['rows_in']:.1%})\n"
@@ -77,7 +80,8 @@ def stamp():
         f"Generated      : {datetime.date.today().isoformat()}\n"
         f"From commit    : {short}  ({commit})\n"
         f"Working tree   : {'DIRTY - uncommitted changes' if dirty else 'clean'}\n"
-        f"Repository     : https://github.com/Ettikh/thesis-code\n\n"
+        f"Repository     : https://github.com/Pavlo-Illiashenko/"
+        f"Anna-Ettikh-TalTech-SBG-DEF-BAThesis-Autumn-2026\n\n"
         f"Holdings source: {asof}\n"
         "                 Vanguard VT, Portfolio composition -> Equity,\n"
         "                 captured from the VT-AdditionalFundData payload.\n"
@@ -90,8 +94,11 @@ def stamp():
         "  fig2_dv_by_region.png     usable observations per DV, by region\n"
         "  cache_<asof>.tar.gz       raw Yahoo responses - the only archived copy.\n"
         "                            The pull is NOT repeatable: .info returns\n"
-        "                            prices as of the moment it is called.\n\n"
-        "Reproduce with 01_load_holdings.py through 05_coverage.py; see README.md.\n"
+        "                            prices as of the moment it is called.\n"
+        "                            Includes cache_annual/ and cache_prices/\n"
+        "                            (step 15: FY2025 statements, daily prices, FX).\n\n"
+        "Reproduce with 01_load_holdings.py through 05_coverage.py, then\n"
+        "15_pull_annual.py for the annual basis; see README.md.\n"
     )
     out = config.OUTPUT_DIR / "README.txt"
     out.write_text(txt)

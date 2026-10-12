@@ -178,7 +178,55 @@ def drop_nvdr_duplicates(df):
     return df.drop(index=drop), len(drop)
 
 
-def repaired(df=None, vintage=True, country_vars=False, verbose=False):
+def attach_dv(df, basis=None):
+    """The dependent-variable inputs, on the chosen basis, under one set of names.
+
+    Every consumer reads `dv_ev`, `dv_sales`, `dv_ebitda`, `dv_pe` and never the
+    raw Yahoo fields, so switching `config.BASIS` switches the whole pipeline.
+      ttm     enterpriseValue / totalRevenue / ebitda / trailingPE  (step 4)
+      annual  ev_q1 / revenue / ebitda / pe from annual_raw.csv     (step 15)
+    `dv_vintage` is the end of the period the financials cover.
+    """
+    basis = basis or config.BASIS
+    if basis == "ttm":
+        df["dv_ev"] = pd.to_numeric(df["enterpriseValue"], errors="coerce")
+        df["dv_sales"] = pd.to_numeric(df["totalRevenue"], errors="coerce")
+        df["dv_ebitda"] = pd.to_numeric(df["ebitda"], errors="coerce")
+        df["dv_pe"] = pd.to_numeric(df["trailingPE"], errors="coerce")
+        df["dv_vintage"] = df.get("ttm_quarter_end")
+    elif basis == "annual":
+        p = config.OUTPUT_DIR / "annual_raw.csv"
+        if not p.exists():
+            raise FileNotFoundError(
+                f"{p.name} missing - run 15_pull_annual.py, or set BASIS='ttm'")
+        a = pd.read_csv(p, parse_dates=["fy_end"], low_memory=False)
+        a = a.drop(columns=["isin"]).add_prefix("a_").rename(
+            columns={"a_resolved_symbol": "resolved_symbol"})
+        df = df.merge(a, on="resolved_symbol", how="left")
+        df["dv_ev"] = df["a_ev_q1"]
+        df["dv_sales"] = df["a_revenue"]
+        df["dv_ebitda"] = df["a_ebitda"]
+        df["dv_pe"] = df["a_pe"]
+        df["dv_vintage"] = df["a_fy_end"]
+    else:
+        raise ValueError(f"unknown basis {basis!r}")
+    df["basis"] = basis
+    return df
+
+
+def usable(df, dv):
+    """Positive numerator and denominator. A negative EV (net cash above market
+    cap) makes an EV multiple uninterpretable even on positive sales."""
+    if dv == "EV/Sales":
+        return (df["dv_ev"] > 0) & (df["dv_sales"] > 0)
+    if dv == "EV/EBITDA":
+        return (df["dv_ev"] > 0) & (df["dv_ebitda"] > 0)
+    if dv == "P/E":
+        return df["dv_pe"] > 0
+    raise ValueError(dv)
+
+
+def repaired(df=None, vintage=True, country_vars=False, verbose=False, basis=None):
     """The canonical repair sequence. Every consumer of the cross-section calls
     this rather than re-deriving it.
 
@@ -206,10 +254,12 @@ def repaired(df=None, vintage=True, country_vars=False, verbose=False):
     df, info["n_nvdr"] = drop_nvdr_duplicates(df)
     if vintage:
         df = attach_vintage(df)
+    df = attach_dv(df, basis)
+    info["basis"] = df["basis"].iat[0] if len(df) else (basis or config.BASIS)
     info["n_firms"] = len(df)
 
     if verbose:
-        print(f"repaired: {info['rows_in']} rows -> {info['resolved']} resolved "
+        print(f"repaired [{info['basis']}]: {info['rows_in']} rows -> {info['resolved']} resolved "
               f"-> {info['n_firms']} firms "
               f"({info['n_inf']} inf coerced, {info['n_nvdr']} NVDR lines dropped)")
     return df, info
@@ -275,6 +325,17 @@ def report():
         by = miss.groupby("country").size().sort_values(ascending=False)
         print(f"  {v:24s} missing {len(miss):4d} firms, "
               f"{miss['iso2'].nunique():2d} countries: {dict(by.head(5))}")
+
+    if (config.OUTPUT_DIR / "annual_raw.csv").exists():
+        a = attach_dv(df.copy(), "annual")
+        e = a[usable(a, "EV/Sales")]
+        print(f"\n[5] annual basis (FY2025, Q1 2026 price), EV/Sales sample n={len(e)}:")
+        print(f"    fiscal year ends    : {e['a_fy_end'].min():%Y-%m-%d} .. "
+              f"{e['a_fy_end'].max():%Y-%m-%d}, "
+              f"{int((e['a_fy_end'].dt.month == 12).sum())} in December")
+        for dv in ("EV/Sales", "EV/EBITDA", "P/E"):
+            print(f"    usable {dv:10s}   : {int(usable(a, dv).sum())}")
+        print(f"    no FY2025 period    : {int(a['a_fy_end'].isna().sum())} firms")
 
     print("\nNOTE: assert every estimation-sample country has non-null covariates "
           "is NOT yet enforced -\n      it fails on Taiwan (decision D2) and the "

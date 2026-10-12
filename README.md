@@ -49,9 +49,41 @@ That is the only line either of us needs to change.
 ./.venv/bin/python 02_build_symbols.py   # ticker + ISIN -> Yahoo symbol candidates
 ./.venv/bin/python 03_sample.py          # draw the two pilot samples
 ./.venv/bin/python 04_pull_yahoo.py      # fetch fields (cached, throttled)
+./.venv/bin/python 15_pull_annual.py     # FY2025 statements + Q1 2026 prices
 ./.venv/bin/python 05_coverage.py        # tables + figures
 ./.venv/bin/python 06_publish.py         # stamp provenance, copy to OneDrive
 ```
+
+## Which financials: `config.BASIS`
+
+The dependent variables can be built on two bases, and every script follows
+`BASIS` in `config.py`:
+
+| `BASIS` | Financials | Price | Source |
+|---|---|---|---|
+| `"annual"` (default) | FY2025 annual statements: each firm's latest fiscal year ending in calendar 2025 | mean daily close, Q1 2026 | `15_pull_annual.py` |
+| `"ttm"` | trailing twelve months to June 2026 | 22 Sept 2026, the pull date | `04_pull_yahoo.py` |
+
+`annual` is the design as specified (2025 annuals, Q1 2026 price, no look-ahead).
+`ttm` is what Yahoo's summary endpoint returns and is kept for comparison.
+Scripts never read raw Yahoo fields for the ratios; they read `dv_ev`, `dv_sales`,
+`dv_ebitda`, `dv_pe` from `countrykey.attach_dv`, so the switch is one line.
+
+On the annual basis:
+
+- **Market cap at the Q1 2026 average** = Yahoo's market cap on the pull date ×
+  (mean Q1 close ÷ close on the pull date), using one split-adjusted price series.
+  This keeps Yahoo's handling of share classes and quote sub-units (London prices
+  in pence, Johannesburg in cents). It assumes the share count did not change
+  between Q1 and September 2026.
+- **Currency.** 12% of firms quote in one currency and report in another (HKD
+  vs CNY for Hong Kong-listed Chinese firms). Ratios are put into the reporting
+  currency with the Q1 2026 average exchange rate.
+- **EV** = market cap + total debt − cash and short-term investments (FY2025
+  balance sheet). This is the same definition Yahoo uses for the TTM basis.
+- **P/E** = market cap ÷ net income attributable to common shareholders.
+- `15_pull_annual.py` prints a cross-check of annual vs TTM EV/Sales for the same
+  firms. A median near 1 is expected; a factor of 10 or 100 would mean a unit error.
 
 Results land in `output/` (gitignored). Raw Yahoo responses are cached per symbol
 in `cache/`, so reruns are free and a throttled run can be resumed. The full
@@ -87,6 +119,7 @@ cap for the size strata, since the index is cap-weighted.
 Negative EBITDA and negative EPS remove firms that Yahoo reports perfectly well,
 so coverage and usability are reported separately.
 
-Ratios are currency-neutral (numerator and denominator share a currency), but any
-size control in levels would need FX conversion — `currency` is captured for that
-reason.
+On the TTM basis, Yahoo's own market cap and EV are already in the reporting
+currency, so the ratios are currency-neutral. The annual basis converts
+explicitly (see above). Any size control in levels would still need conversion
+to one common currency; `currency` is captured for that reason.

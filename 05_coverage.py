@@ -2,10 +2,10 @@
 
 Usage: 05_coverage.py [input.csv]   (default: full_raw.csv)
 
-P/E is `trailingPE`, not `marketCap / trailingEps`. The latter mixes units - a
-company-level numerator over a per-share denominator - and returned a median of
-7.9bn. It was harmless while P/E was only used as a present/positive flag, but
-the ratio itself was meaningless. `trailingPE` is already in the pull.
+The DVs come from `countrykey.attach_dv`, on whichever basis `config.BASIS`
+names (FY2025 annual or TTM). On the TTM basis P/E is `trailingPE`, not
+`marketCap / trailingEps`: the latter mixes units - a company-level numerator
+over a per-share denominator - and returned a median of 7.9bn.
 """
 import sys
 import matplotlib
@@ -16,31 +16,23 @@ import config
 import countrykey
 from markets import region_of_country_name
 
-# (numerator, denominator) or (field, None) for a ratio Yahoo reports directly.
+# Fields whose presence the coverage table reports, by name in `attach_dv`'s output.
 DV = {
-    "EV/Sales":  ("enterpriseValue", "totalRevenue"),
-    "EV/EBITDA": ("enterpriseValue", "ebitda"),
-    "P/E":       ("trailingPE", None),
+    "EV/Sales":  ("dv_ev", "dv_sales"),
+    "EV/EBITDA": ("dv_ev", "dv_ebitda"),
+    "P/E":       ("dv_pe", None),
 }
 FIELDS = ["marketCap", "enterpriseValue", "totalRevenue", "ebitda", "trailingEps",
           "trailingPE", "totalDebt", "revenueGrowth", "profitMargins",
-          "returnOnAssets", "sector", "country", "currency"]
+          "returnOnAssets", "sector", "country", "currency",
+          "a_revenue", "a_ebitda", "a_net_income", "a_total_assets", "a_mcap_q1"]
 
 
 def _flags(df):
     for dv, (num, den) in DV.items():
-        if den is None:
-            v = pd.to_numeric(df[num], errors="coerce")
-            df[f"has::{dv}"] = v.notna()
-            df[f"ok::{dv}"] = v > 0
-            continue
-        # Enterprise value must itself be positive: a negative EV (net cash above
-        # market cap) makes the multiple uninterpretable even on positive sales.
-        both = df[num].notna() & df[den].notna()
-        pos = (pd.to_numeric(df[den], errors="coerce") > 0) & \
-              (pd.to_numeric(df[num], errors="coerce") > 0)
-        df[f"has::{dv}"] = both
-        df[f"ok::{dv}"] = both & pos
+        has = df[num].notna() if den is None else df[num].notna() & df[den].notna()
+        df[f"has::{dv}"] = has
+        df[f"ok::{dv}"] = has & countrykey.usable(df, dv)
     df["is_financial"] = df.sector.astype(str).str.contains(
         "Financial", case=False, na=False)
     # Authoritative region comes from Yahoo's own country, because an ISIN gives
@@ -58,6 +50,7 @@ def tables(df, info):
     out = {}
 
     out["01_headline"] = pd.DataFrame([{
+        "basis": info["basis"],
         "holdings_in_scope": info["rows_in"],
         "resolved_on_yahoo": info["resolved"],
         "resolution_rate": round(info["resolved"] / info["rows_in"], 4),
@@ -79,7 +72,6 @@ def tables(df, info):
 
     rows = []
     for dv in DV:
-        num, den = DV[dv]
         rows.append({
             "dependent_variable": dv,
             "both_fields_present": round(res[f"has::{dv}"].mean(), 4),

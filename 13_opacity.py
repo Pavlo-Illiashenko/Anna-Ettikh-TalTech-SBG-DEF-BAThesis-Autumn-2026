@@ -62,7 +62,8 @@ def prepare(df):
     df, _ = countrykey.attach_iso2(df, strict=False)
     df = countrykey.attach_vintage(df)
     df, _ = countrykey.drop_nvdr_duplicates(df)
-    df = df[(df["enterpriseValue"] > 0) & (df["totalRevenue"] > 0)].copy()
+    df = countrykey.attach_dv(df)
+    df = df[countrykey.usable(df, "EV/Sales")].copy()
 
     df["analyst_following"] = df["numberOfAnalystOpinions"]
     disp_ok = (df["targetMeanPrice"] > 0) & df["targetHighPrice"].notna() \
@@ -177,7 +178,7 @@ def main():
     keep = ["ticker", "isin", "resolved_symbol", "shortName", "country", "iso2",
             "country_src", "sector", "marketCap", "enterpriseValue", "totalRevenue",
             "analyst_following", "forecast_dispersion", "inst_ownership",
-            "months_stale"]
+            "months_stale", "basis", "dv_vintage"]
     df[[c for c in keep if c in df.columns]].to_csv(out, index=False)
     print(f"wrote {out} - {len(df)} firms")
     return df
