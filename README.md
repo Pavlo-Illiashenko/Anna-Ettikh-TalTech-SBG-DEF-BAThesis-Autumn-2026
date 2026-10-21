@@ -97,6 +97,14 @@ attrition and descriptive tables. Rules, reasons and costs are in
 `SAMPLE_DEFINITION.md`. Run `08_sample.py --rates` once first: it writes the Q1
 2026 USD rates used for the size control.
 
+**Estimation.** The specifications, predicted signs and reading rules are fixed in
+`ANALYSIS_PLAN.md`, committed before any regression was run. `09_estimate.py` fits
+M1–M5 for the three multiples. It uses OLS with sector fixed effects,
+country-clustered standard errors on t(G − 1), and a wild cluster bootstrap for the
+tests of record. Output: `output/results_main.xlsx`, plus the raw statsmodels output
+in `output/estimation_raw.txt`. `10_robustness.py` re-runs the tests of record under
+every check in the plan: `output/results_robustness.xlsx`, `output/robustness_raw.txt`.
+
 Results land in `output/` (gitignored). Raw Yahoo responses are cached per symbol
 in `cache/`, so reruns are free and a throttled run can be resumed. The full
 ~10,000-holding pull takes roughly four hours at the current request pause.
