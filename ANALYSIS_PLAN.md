@@ -1,0 +1,117 @@
+# Analysis plan — committed before any regression was run
+
+Written 2026-10-22, against the estimation samples in `SAMPLE_DEFINITION.md`
+(commit `019d4fa`). It is committed **before** `09_estimate.py` exists, so git
+history shows that the specifications, the predicted signs and the rules for
+reading the results were fixed before any coefficient was seen. Deciding the
+expected sign after seeing the results is the failure the assessment criteria
+call "subjective opinion pretending to be objective". This file is the record
+that it did not happen.
+
+Anything changed after results exist is listed in the **Deviations** section at
+the end, with the reason. Nothing above that section is edited.
+
+## Dependent variables
+
+ln EV/Sales (**primary**), ln EV/EBITDA, ln P/E. All are winsorised at 1/99 within
+their own estimation sample, then logged (`08_sample.py`). Every specification is
+run on all three. The hypothesis tests of record use EV/Sales, the largest and
+best-covered sample. The other two are reported in full as corroboration.
+
+## Variables and predicted signs
+
+| Variable | Definition | Prediction |
+|---|---|---|
+| **control of corruption** | World Bank WGI, higher = **cleaner** | **H1: β > 0** (weaker control of corruption → lower multiples) |
+| **disclosure index** | World Bank extent-of-disclosure, 0–10 | **H2a: β > 0** |
+| **ln forecast dispersion** | ln(0.01 + (target high − target low) / target mean), firms with ≥ 2 analysts | **H2b: non-directional.** A: β < 0 (information risk priced). B: β > 0 (optimism persists, Miller). C: β = 0 (rational price-setting, Diamond & Verrecchia) |
+| size | ln total assets, USD | not predicted |
+| leverage | total debt / total assets | not predicted |
+| profitability | ROA | + |
+| growth | FY2025 revenue growth | + |
+| ln GDP per capita, GDP growth, inflation | World Bank | controls, not interpreted |
+| sector | Yahoo sector dummies | fixed effects |
+
+**Why ≥ 2 analysts for H2b.** With one analyst, high = low, so dispersion is 0 by
+arithmetic: 646 of the 647 one-analyst firms in the EV/Sales sample. That zero
+says nothing about agreement. Analyst following enters the H2b model as ln(number
+of analysts), so coverage is held constant.
+
+**Why 0.01 inside the log.** Dispersion can be exactly 0 with two or more analysts
+too (identical targets). The offset is fixed here, before estimation, so it cannot
+be tuned.
+
+## Specifications
+
+Each is OLS with sector fixed effects and standard errors clustered by country.
+
+| Model | Adds | Purpose |
+|---|---|---|
+| M1 | firm controls | baseline; how far firm fundamentals go |
+| M2 | + control of corruption, GDP growth, inflation | H1 without the development control |
+| **M3** | + ln GDP per capita | **H1 test of record**: the conservative version, since corruption and ln GDP per capita correlate at 0.86 |
+| **M4** | + disclosure index | **H2a test of record**, and H1 holding disclosure fixed |
+| **M5** | firm controls + ln analysts + ln dispersion + **country fixed effects** | **H2b test of record**: identified within countries, so every country-level variable, corruption included, is absorbed. Firms with ≥ 2 analysts |
+
+M2 and M3 are both reported for every dependent variable, whatever they show.
+
+## Inference
+
+- Country-clustered (CR1) standard errors. **34 clusters** (36 for P/E), so
+  *t*-statistics are compared with *t*(G − 1), not the normal.
+- **Wild cluster bootstrap** (restricted, Rademacher weights, 9,999 draws) for the
+  H1, H2a and H2b coefficients of record, because 34 clusters is at the low end
+  for asymptotic cluster-robust inference (Cameron & Miller 2015). Where the two
+  disagree on significance at 5%, the bootstrap p-value governs, and both are
+  reported.
+- Significance level 5%, two-sided for every test, including the directional
+  H1 and H2a. Coefficients are reported with 95% confidence intervals.
+
+## How each hypothesis will be read
+
+- **H1** is *supported* if β(control of corruption) > 0 and significant in M3 for
+  EV/Sales. A positive and significant β in M2 that loses significance in M3 is
+  reported as **"not separable from the development gradient"**, not as support.
+  A significant negative β is reported as contradicting H1.
+- **H2a** is *supported* if β(disclosure index) > 0 and significant in M4 for
+  EV/Sales. The Doing Business data problems (`SOURCES.md`) are stated alongside
+  any H2a result, whichever way it goes.
+- **H2b**: a significant negative β is evidence for Prediction A, a significant
+  positive β for B, and a non-significant β for C. **A non-significant β is read
+  as C only if its 95% confidence interval lies entirely within ±0.05.** β is an
+  elasticity, so that means a doubling of dispersion moves the multiple by less
+  than about 3.5% (0.05 × ln 2). The threshold is fixed now. If the interval is
+  wider, the result is reported as **inconclusive**, not as support for C.
+- Sector and firm-control coefficients are reported but carry no hypothesis.
+
+## Robustness (reported in an appendix; the text summarises)
+
+1. Random-intercept multilevel model (firms in countries) for M3 and M4.
+2. Minimum firms per country of 10 and of 30, instead of 20.
+3. Without China (27% of each sample).
+4. Without the 470 firms whose Yahoo country differs from their ISIN domicile
+   (decision D0; also the cross-listing concern, Doidge, Karolyi & Stulz 2004).
+5. Trimming at 1/99 instead of winsorising.
+6. Financials and REITs included in the EV/Sales sample.
+7. Corruption coefficient with ln GDP per capita **and** a country random intercept
+   together (the most demanding version).
+
+H-share instead of A-share lines, and Taiwan on substitute data, wait on the
+supervisor's decisions D2 and the A/H rule. They are added as deviations if run.
+
+**Robustness results never replace the test of record.** If a check reverses a
+result, both are reported, and the discussion says so.
+
+## Known limitations, fixed in advance
+
+- **Timing of the H2b measure.** Analyst price targets come from the September
+  2026 `.info` snapshot, while the multiple is priced at the Q1 2026 average. The
+  dispersion is therefore measured about six months *after* the price. This is
+  stated as a limitation of H2b, not corrected.
+- One cross-section: every result is an association, never an effect.
+- Corruption and development cannot be fully separated in a single cross-section
+  (corr 0.86); M2 vs M3 makes the size of the problem visible.
+
+## Deviations
+
+*(none yet)*
