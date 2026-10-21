@@ -90,6 +90,8 @@ def stamp():
         "FILES HERE\n"
         "  MANIFEST.txt              what period the data covers, plus checksums\n"
         "  coverage_tables.xlsx      coverage and usability tables\n"
+        "  sample_tables.xlsx        estimation samples: attrition, descriptives,\n"
+        "                            firms per country (08_sample.py)\n"
         "  fig1_field_coverage.png   field coverage\n"
         "  fig2_dv_by_region.png     usable observations per DV, by region\n"
         "  cache_<asof>.tar.gz       raw Yahoo responses - the only archived copy.\n"
