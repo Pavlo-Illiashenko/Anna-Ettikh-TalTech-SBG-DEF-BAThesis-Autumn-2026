@@ -109,14 +109,12 @@ def build():
 
 
 def sample_panel(disc):
-    """Country-level panel over the estimation sample, with firm weights."""
-    raw = pd.read_csv(config.OUTPUT_DIR / "full_raw.csv", low_memory=False)
-    res = raw[raw["resolved"] == True].copy()
-    res, _ = countrykey.clean_numeric(res)
-    res, _ = countrykey.attach_iso2(res, strict=False)
-    res, _ = countrykey.drop_nvdr_duplicates(res)
-    res = countrykey.attach_dv(res)
-    res = res[countrykey.usable(res, "EV/Sales")]
+    """Country-level panel over the EV/Sales estimation sample from 08_sample.py,
+    with firm weights. Read, not re-derived: an earlier version rebuilt its own
+    sample (usable EV/Sales, >=20 firms) and so tested a different set of
+    countries from the one the regressions use."""
+    s = pd.read_csv(config.OUTPUT_DIR / "analysis_sample.csv", low_memory=False)
+    res = s[s["in::EV/Sales"]]
 
     firm = pd.read_csv(config.OUTPUT_DIR / "opacity_firm.csv", low_memory=False)
     agg = firm.groupby("iso2").agg(

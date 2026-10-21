@@ -23,24 +23,34 @@ MARKET CAP AT THE Q1 2026 AVERAGE. Computed as Yahoo's own marketCap (step 4,
 observed on the pull date) scaled by the ratio of the Q1 2026 average Close to
 the Close on the pull date, both from the same split-adjusted series:
 
-    mcap_q1 = marketCap_pull * mean(Close, Q1 2026) / Close(pull date) * fx_adj
+    mcap_q1 = marketCap_pull * mean(Close, Q1 2026) / Close(pull date) * fx_q1
 
 Rescaling Yahoo's figure, rather than multiplying price by a share count,
-inherits three things Yahoo already gets right: multi-class share structures,
-quote sub-units (GBp, ZAc, ILA are pence/cents, KWF is fils) and the conversion
-into the reporting currency. Splits between Q1 and the pull date cancel because
+inherits two things Yahoo already gets right: multi-class share structures and
+quote sub-units (GBp, ZAc, ILA are pence/cents, KWF is fils; marketCap is in the
+major unit). Splits between Q1 and the pull date cancel because
 both prices come from one split-adjusted series. What it assumes is that the
 share count did not change between Q1 and September 2026; buybacks and
 issuance over six months are small for almost every firm, and stated as a
 limitation.
 
 CURRENCY. 1,168 firms (12%) quote in one currency and report in another - Hong
-Kong-listed Chinese firms quote in HKD and report in CNY. marketCap_pull is
-already in the reporting currency at the pull-date rate (verified: EV/revenue
-from step 4 matches Yahoo's own enterpriseToRevenue for every currency pair),
-so the only FX correction needed is the change in that rate between Q1 and the
-pull date: fx_adj = mean(rate, Q1 2026) / rate(pull date). Same-currency firms,
-and sub-unit pairs such as GBp/GBP, have fx_adj = 1 exactly.
+Kong-listed Chinese firms quote in HKD and report in CNY. **marketCap_pull is in
+the QUOTE currency**, so it is converted in full at the Q1 2026 average rate:
+fx_q1 = mean(rate, Q1 2026), report units per quote unit. Same-currency firms, and
+sub-unit pairs such as GBp/GBP, have fx_q1 = 1 exactly.
+
+An earlier version assumed marketCap_pull was already in the reporting currency,
+"verified" because EV/revenue matched Yahoo's own enterpriseToRevenue. That check
+was circular: Yahoo builds enterpriseToRevenue from the same mixed-currency
+marketCap. Infosys on NSE shows enterpriseToRevenue 211 (INR market cap over USD
+revenue). Measured 2026-10-21 against price x sharesOutstanding in the step-4
+cache, 191 cross-currency firms carry marketCap unambiguously in the quote
+currency and none clearly in the reporting currency. Against Yahoo's per-share
+trailingPE, which is currency-consistent and so not circular, the out-of-band
+cross-currency P/Es fall from 207 to 52 of 645 after full conversion. `report()`
+prints that check on every build. Yahoo's step-4 `enterpriseValue` carries the
+same defect, so the TTM basis is wrong for these firms too, and is not fixed here.
 
     EV        = mcap_q1 + Total Debt - Cash (FY2025 balance sheet)
     EV/Sales  = EV / Total Revenue             (FY2025)
@@ -292,23 +302,22 @@ def build(base, info_extra):
         rc = ex.get("financialCurrency") or qc
         rec["quote_ccy"], rec["report_ccy"] = ex.get("currency"), rc
         if qc == rc or qc is None:
-            rec["fx_adj"] = 1.0
+            rec["fx_q1"] = 1.0
         else:
             fx = load_series(f"FX_{qc}{rc}")
             m, _ = _window_mean(fx, q_lo, q_hi)
-            at = _on_or_before(fx, pull_day) if pd.notna(pull_day) else np.nan
-            rec["fx_adj"] = m / at if (at and at > 0) else np.nan
+            rec["fx_q1"] = m if (m and m > 0) else np.nan
 
         rec["marketCap_pull"] = r.marketCap
         rows.append(rec)
 
     a = pd.DataFrame(rows)
     num = ["revenue", "ebitda", "net_income", "revenue_prior", "total_debt", "cash",
-           "total_assets", "equity", "price_q1_mean", "price_pull", "fx_adj",
+           "total_assets", "equity", "price_q1_mean", "price_pull", "fx_q1",
            "marketCap_pull"]
     for c in num:
         a[c] = pd.to_numeric(a.get(c), errors="coerce")
-    a["mcap_q1"] = a.marketCap_pull * a.price_q1_mean / a.price_pull * a.fx_adj
+    a["mcap_q1"] = a.marketCap_pull * a.price_q1_mean / a.price_pull * a.fx_q1
     # Missing debt/cash count as zero only when the balance sheet exists at all:
     # a firm with no debt line usually has no debt; a firm with no balance sheet
     # has no EV.
@@ -359,8 +368,8 @@ def report(a, base):
                       fy.dt.to_period('M').dt.to_timestamp().value_counts().head(5).items()))
     print(f"no Q1 2026 price               {int((a.price_q1_days == 0).sum())}")
     print(f"Q1 trading days, median        {a.price_q1_days.median():.0f}")
-    print(f"fx_adj != 1                    {int((a.fx_adj.sub(1).abs() > 1e-9).sum())} "
-          f"(missing: {int(a.fx_adj.isna().sum())})")
+    print(f"converted quote -> report ccy  {int((a.fx_q1.sub(1).abs() > 1e-9).sum())} "
+          f"(missing rate: {int(a.fx_q1.isna().sum())})")
     print(f"failed revenue check           {int((~a.revenue_ok).sum())} "
           f"(FY2025/TTM revenue outside 1/3..3)")
     print(f"failed price check             {int((~a.price_ok).sum())} "
@@ -375,12 +384,17 @@ def report(a, base):
     # near 1 with a few-percent spread is expected; a factor of 10 or 100 is a
     # unit error (the sort the GBp/ZAc sub-units would produce). Run on the firms
     # that passed the consistency check, so it tests what the DVs actually use.
+    # Same-currency firms only: Yahoo's TTM enterpriseValue leaves cross-currency
+    # market caps in the quote currency, so for those firms the TTM side is the
+    # one that is wrong (see CURRENCY in the module docstring).
     m = a[a.consistent].merge(base[["resolved_symbol", "enterpriseValue", "totalRevenue",
                                     "sector"]], on="resolved_symbol")
-    ok = (m.ev_q1 > 0) & (m.revenue > 0) & (m.enterpriseValue > 0) & (m.totalRevenue > 0)
+    same = m.quote_ccy.map(lambda c: SUBUNIT.get(c, c)) == m.report_ccy
+    ok = ((m.ev_q1 > 0) & (m.revenue > 0) & (m.enterpriseValue > 0)
+          & (m.totalRevenue > 0) & same)
     r = (m.ev_q1 / m.revenue) / (m.enterpriseValue / m.totalRevenue)
     r = r[ok]
-    print(f"\ncross-check annual EV/Sales / TTM EV/Sales (n={len(r)}):")
+    print(f"\ncross-check annual EV/Sales / TTM EV/Sales, same-currency firms (n={len(r)}):")
     print(f"  median {r.median():.3f}   IQR {r.quantile(.25):.3f}-{r.quantile(.75):.3f}")
     for k in (2, 3, 10):
         print(f"  off by more than {k:>2}x       {int((np.abs(np.log(r)) > np.log(k)).sum())}")
@@ -393,6 +407,23 @@ def report(a, base):
         fin = bad.sector.astype(str).str.contains("Financial|Real Estate", na=False)
         print(f"  of the >10x cases, financials/real estate (no EV multiple): "
               f"{int(fin.sum())} of {len(bad)}")
+
+    # The non-circular currency check. Yahoo's trailingPE is price / EPS, both per
+    # share and in the quote currency, so it does not inherit the marketCap currency
+    # problem that enterpriseValue does. Annual P/E against it, split by whether the
+    # firm quotes and reports in different currencies: the two out-of-band shares
+    # should be similar. A cross-currency share far above the same-currency one
+    # means market caps are being left in the wrong currency again.
+    m = a[a.consistent].merge(base[["resolved_symbol", "trailingPE"]], on="resolved_symbol")
+    tpe = pd.to_numeric(m.trailingPE, errors="coerce")
+    ok = (m.pe > 0) & (tpe > 0)
+    xccy = (m.quote_ccy.map(lambda c: SUBUNIT.get(c, c)) != m.report_ccy)
+    r = m.pe / tpe
+    print("\ncross-check annual P/E / Yahoo trailingPE, share outside 1/3..3:")
+    for label, sel in (("same currency", ok & ~xccy), ("cross-currency", ok & xccy)):
+        out = ((r < 1 / 3) | (r > 3))[sel]
+        print(f"  {label:15s} n={int(sel.sum()):5d}  outside {int(out.sum()):4d} "
+              f"({out.mean() * 100:.1f}%)  median ratio {r[sel].median():.3f}")
 
 
 def main():

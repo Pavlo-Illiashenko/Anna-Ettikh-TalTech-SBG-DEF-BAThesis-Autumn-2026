@@ -28,6 +28,14 @@ PRICE_WINDOW = ("2026-01-01", "2026-03-31")   # average daily Close over this wi
 REVENUE_CHECK = (1 / 3, 3)                    # FY2025 / TTM revenue outside this -> unit mismatch
 MAX_DAILY_JUMP = 3.0                          # one-day price move above this -> broken series
 
+# Sample definition (step 8). Reasons and costs: SAMPLE_DEFINITION.md.
+MIN_FIRMS_PER_COUNTRY = 20        # D1; robustness slices at 10 and 30
+ROBUST_MIN_FIRMS = (10, 30)
+WINSOR = (0.01, 0.99)             # D3, within each estimation sample
+EV_EXCLUDE = ("financials", "reits")   # D4: dropped from EV/Sales and EV/EBITDA only
+TAIWAN = "exclude"                # D2, PROPOSED (Pavlo): no World Bank data; "exclude" or "keep"
+                                  # ("keep" needs CPI + IMF WEO substitutes, not yet pulled)
+
 HOLDINGS_FILE = INPUT_DIR / HOLDINGS_FILENAME
 
 # Pilot design

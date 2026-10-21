@@ -21,7 +21,8 @@ import tarfile
 import pandas as pd
 import config
 
-FILES = ["full_raw.csv", "annual_raw.csv", "holdings_symbols.csv",
+FILES = ["full_raw.csv", "annual_raw.csv", "usd_rates_q1.csv", "analysis_sample.csv",
+         "exclusion_ledger.csv", "holdings_symbols.csv",
          "holdings_clean.csv", "country_vars.csv", "holdings_asof.txt"]
 # Every raw-response directory. The archive carries all of them: step 4's `.info`
 # pull and step 15's statements/prices are each unrepeatable on their own.

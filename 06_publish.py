@@ -12,7 +12,7 @@ import sys
 import config
 
 PUBLISH = {
-    "Output": ["coverage_tables.xlsx",
+    "Output": ["coverage_tables.xlsx", "sample_tables.xlsx",
                "figures/fig1_field_coverage.png",
                "figures/fig2_dv_by_region.png",
                "README.txt"],

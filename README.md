@@ -77,8 +77,10 @@ On the annual basis:
   in pence, Johannesburg in cents). It assumes the share count did not change
   between Q1 and September 2026.
 - **Currency.** 12% of firms quote in one currency and report in another (HKD
-  vs CNY for Hong Kong-listed Chinese firms). Ratios are put into the reporting
-  currency with the Q1 2026 average exchange rate.
+  vs CNY for Hong Kong-listed Chinese firms). Yahoo's market cap is in the
+  *quote* currency, so it is converted into the reporting currency at the Q1 2026
+  average exchange rate. `15_pull_annual.py` checks this on every build against
+  Yahoo's per-share `trailingPE`, which is currency-consistent.
 - **EV** = market cap + total debt − cash and short-term investments (FY2025
   balance sheet). This is the same definition Yahoo uses for the TTM basis.
 - **P/E** = market cap ÷ net income attributable to common shareholders.
@@ -86,7 +88,14 @@ On the annual basis:
   from TTM revenue (Yahoo's statements are sometimes in a different currency from its
   own label), or a one-day price move above 3x (a broken price series). 96 firms.
 - `15_pull_annual.py` prints a cross-check of annual vs TTM EV/Sales for the same
-  firms: median 1.03 (IQR 0.87-1.23) on the full run.
+  firms (single-currency firms only, since the TTM side is wrong for the others):
+  median 1.02 (IQR 0.86-1.22) on the full run.
+
+**Estimation samples.** `08_sample.py` applies the sample rules to the annual
+basis and writes `output/analysis_sample.csv`, the exclusion ledger and the
+attrition and descriptive tables. Rules, reasons and costs are in
+`SAMPLE_DEFINITION.md`. Run `08_sample.py --rates` once first: it writes the Q1
+2026 USD rates used for the size control.
 
 Results land in `output/` (gitignored). Raw Yahoo responses are cached per symbol
 in `cache/`, so reruns are free and a throttled run can be resumed. The full
@@ -122,7 +131,8 @@ cap for the size strata, since the index is cap-weighted.
 Negative EBITDA and negative EPS remove firms that Yahoo reports perfectly well,
 so coverage and usability are reported separately.
 
-On the TTM basis, Yahoo's own market cap and EV are already in the reporting
-currency, so the ratios are currency-neutral. The annual basis converts
-explicitly (see above). Any size control in levels would still need conversion
-to one common currency; `currency` is captured for that reason.
+On the TTM basis, Yahoo's market cap and EV are in the quote currency while
+revenue and EBITDA are in the reporting currency, so TTM EV multiples are wrong
+for firms where the two differ (Infosys on NSE: EV/Sales 211). That basis is kept
+for comparison only and is not corrected. The annual basis converts explicitly
+(see above). The size control is in USD (`08_sample.py`).
