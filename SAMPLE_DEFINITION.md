@@ -155,6 +155,39 @@ middle of the Q1 2026 price window (median 1.5). The >18-month cut-off considere
 for the trailing-twelve-month basis is not needed here. If
 `config.BASIS = "ttm"` is chosen instead, it has to be revisited.
 
+## Is the attrition related to the treatment variable?
+
+Only losses to missing data can bias the sample against corruption: an unusable
+multiple, no sector, or missing firm controls. Exclusions by design (listed twice,
+financials, REITs, Taiwan, small countries) are rules, not data loss.
+
+Per country, among firms not excluded by design, the share lost to missing data is
+correlated with control of corruption across countries with at least 20 such firms
+(`sample_tables.xlsx`, sheet `06_attrition_test`):
+
+| | Countries | Median country loss | corr with corruption | Rank corr |
+|---|---:|---:|---:|---:|
+| EV/Sales | 34 | 10.7% | 0.08 | −0.01 |
+| EV/EBITDA | 37 | 21.2% | −0.11 | −0.15 |
+| P/E | 38 | 15.1% | 0.03 | 0.08 |
+
+**None is distinguishable from zero.** By World Bank income group the loss runs
+*against* the naive expectation. For EV/Sales it is 12.5% in high-income countries,
+6.7% upper-middle and 5.4% lower-middle. Lost firms are somewhat smaller by market
+cap than retained ones (EV/Sales: median USD 2.0bn against 2.9bn), and
+over-represent Japan, where Yahoo's balance sheets more often lack a Total Debt line.
+Sheet `05_retained_vs_lost` has the full comparison.
+
+## Collinearity in the firm-level specification
+
+China is about a quarter of each sample, so the country variables correlate more
+across firms than across countries: corruption ↔ disclosure is −0.52 across firms
+against −0.30 across the 34 countries. The regression sees the firm-level version.
+VIFs of the firm-level specification, without sector dummies (sheet
+`09_vif_firm_level`): **all below 5**. The largest is ln GDP per capita at 4.6–4.7,
+with control of corruption at 4.3–4.6, which falls to 2.2–2.3 without GDP per
+capita. Hence the corruption coefficient is reported with and without it.
+
 ## Data correction made while building this (2026-10-21)
 
 `15_pull_annual.py` had assumed Yahoo's `marketCap` was already in the

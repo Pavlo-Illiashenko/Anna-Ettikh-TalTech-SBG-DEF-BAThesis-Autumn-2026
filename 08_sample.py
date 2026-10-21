@@ -142,11 +142,13 @@ def build():
                   ("no_country_vars", df[countrykey.COUNTRY_VARS].isna().any(axis=1)),
                   ("no_firm_controls", df[CONTROLS].isna().any(axis=1))]
         row = {"dv": dv, "firms_in_cross_section": int(alive.sum())}
+        why = pd.Series("", index=df.index)       # first rule each firm fails
         for i, (rule, bad) in enumerate(steps, 1):
             hit = alive & bad
             ledger += [{"dv": dv, "step": i, "rule": rule, "country": c, "n_dropped": n}
                        for c, n in df[hit].country.fillna("(none)").value_counts().items()]
             row[rule] = int(hit.sum())
+            why[hit] = rule
             alive &= ~bad
         counts = df[alive].groupby("iso2").size()
         small = alive & df.iso2.isin(counts[counts < config.MIN_FIRMS_PER_COUNTRY].index)
@@ -158,7 +160,9 @@ def build():
             keep = counts[counts >= m].index
             row[f"n_if_min{m}"] = int((alive & df.iso2.isin(keep)).sum())
             row[f"countries_if_min{m}"] = len(keep)
+        why[small] = "small_country"
         alive &= ~small
+        df[f"drop::{dv}"] = why
         row["estimation_sample"] = int(alive.sum())
         row["countries"] = int(df[alive].iso2.nunique())
         attrition.append(row)
@@ -204,6 +208,126 @@ def descriptives(df):
                         "mean": x.mean(), "sd": x.std(), "p1": x.quantile(.01),
                         "median": x.median(), "p99": x.quantile(.99)})
     return pd.DataFrame(out).round(4)
+
+
+# Exclusion rules that lose a firm because a number is missing or unusable, as
+# opposed to rules that exclude it by design. Only the first kind can bias the
+# sample against the treatment variable, so only it enters the attrition test.
+DATA_LOSS = {"dv_unusable", "no_sector", "no_firm_controls"}
+
+
+def _group(why):
+    return np.where(why == "", "retained",
+                    np.where(why.isin(DATA_LOSS), "lost: missing data", "excluded by design"))
+
+
+def retained_vs_lost(df):
+    """D5 table 4: retained firms against lost ones, on everything observable for
+    both. Size and region show who the sample under-represents; corruption shows
+    whether the loss leans on the treatment variable."""
+    rows = []
+    for dv in DVS:
+        g = _group(df[f"drop::{dv}"])
+        for name in ("retained", "lost: missing data", "excluded by design"):
+            x = df[g == name]
+            rows.append({
+                "sample": dv, "group": name, "n": len(x),
+                "median market cap, USD bn": x.mcap_usd.median() / 1e9,
+                "median total assets, USD bn": x.assets_usd.median() / 1e9,
+                "% Emerging": (x.region == "Emerging").mean() * 100,
+                "% North America": (x.region == "North America").mean() * 100,
+                "% Japan": (x.region == "Japan").mean() * 100,
+                "% Developed Europe": (x.region == "Developed Europe").mean() * 100,
+                "mean control of corruption": x.control_of_corruption.mean(),
+            })
+    return pd.DataFrame(rows).round(3)
+
+
+def attrition_test(df):
+    """Is losing a firm to missing data related to the treatment variable?
+
+    Per country, among firms not excluded by design: the share lost to missing
+    data. Correlated across countries with control of corruption, in countries
+    with at least MIN_FIRMS_PER_COUNTRY such firms. Also by World Bank income
+    group, where the naive expectation (more loss in poorer countries) can be
+    checked directly.
+    """
+    rows, by_income = [], []
+    for dv in DVS:
+        why = df[f"drop::{dv}"]
+        elig = why.isin(DATA_LOSS | {""}) | (why == "small_country")
+        d = df[elig].assign(lost=why[elig].isin(DATA_LOSS))
+        c = d.groupby("iso2").agg(firms=("lost", "size"), loss=("lost", "mean"),
+                                  corruption=("control_of_corruption", "first"))
+        c = c[(c.firms >= config.MIN_FIRMS_PER_COUNTRY) & c.corruption.notna()]
+        rows.append({"sample": dv, "countries": len(c),
+                     "firms": int(c.firms.sum()),
+                     "loss rate, median country": c.loss.median(),
+                     "corr(control of corruption, loss rate)": c[["corruption", "loss"]].corr().iat[0, 1],
+                     "rank corr": c[["corruption", "loss"]].corr("spearman").iat[0, 1]})
+        inc = d.groupby("income").lost.agg(["size", "mean"]).rename(
+            columns={"size": "firms", "mean": "loss rate"})
+        inc.insert(0, "sample", dv)
+        by_income.append(inc.reset_index())
+    return pd.DataFrame(rows).round(3), pd.concat(by_income).round(3)
+
+
+def country_table(df):
+    """Appendix table: one row per country, sample sizes and country variables."""
+    t = df.groupby("country").agg(
+        iso2=("iso2", "first"), region=("region", "first"), income=("income", "first"),
+        firms_in_cross_section=("iso2", "size"),
+        **{f"n {dv}": (f"in::{dv}", "sum") for dv in DVS},
+        control_of_corruption=("control_of_corruption", "first"),
+        gdp_per_capita_usd=("gdp_per_capita_usd", "first"),
+        gdp_growth_pct=("gdp_growth_pct", "first"),
+        inflation_cpi_pct=("inflation_cpi_pct", "first"),
+        disclosure_index=("disclosure_index", "first"))
+    return t.sort_values("n EV/Sales", ascending=False).round(3)
+
+
+def correlations(df, dv="EV/Sales"):
+    """Firm-level Pearson correlations over one estimation sample, with the
+    winsorised versions of the variables that enter the regression."""
+    s = SLUG[dv]
+    e = df[df[f"in::{dv}"]]
+    x = pd.DataFrame({
+        f"ln {dv}": e[f"ln_{s}"], "size": e["size"],
+        "leverage": e[f"leverage_w::{s}"], "roa": e[f"roa_w::{s}"],
+        "growth": e[f"growth_w::{s}"],
+        "control of corruption": e.control_of_corruption,
+        "ln GDP per capita": np.log(e.gdp_per_capita_usd),
+        "GDP growth": e.gdp_growth_pct, "inflation": e.inflation_cpi_pct,
+        "disclosure index": e.disclosure_index,
+        "forecast dispersion": e.forecast_dispersion,
+        "analyst following": e.analyst_following})
+    return x.corr().round(3), x.notna().sum().rename("n")
+
+
+def vifs(df):
+    """VIFs of the firm-level specification (without sector dummies), per DV.
+    Firm-weighted, unlike the country-level check in 14_discriminant.py: China is
+    a quarter of each sample, so the country variables are more correlated across
+    firms than across countries, and the regression sees the firm-level version."""
+    import importlib
+    vif = importlib.import_module("14_discriminant")._vif
+    out = []
+    for dv in DVS:
+        s = SLUG[dv]
+        e = df[df[f"in::{dv}"]]
+        X = pd.DataFrame({
+            "control of corruption": e.control_of_corruption,
+            "disclosure index": e.disclosure_index,
+            "ln GDP per capita": np.log(e.gdp_per_capita_usd),
+            "GDP growth": e.gdp_growth_pct, "inflation": e.inflation_cpi_pct,
+            "size": e["size"], "leverage": e[f"leverage_w::{s}"],
+            "roa": e[f"roa_w::{s}"], "growth": e[f"growth_w::{s}"]})
+        v = vif(X).set_index("variable").VIF.rename(dv)
+        v["control of corruption, without ln GDP per capita"] = vif(
+            X.drop(columns="ln GDP per capita")).set_index("variable").VIF[
+            "control of corruption"]
+        out.append(v)
+    return pd.concat(out, axis=1)
 
 
 def usd_rates():
@@ -256,8 +380,8 @@ def main():
             "sector", "industry", "is_financial", "is_reit", "listed_twice_excess",
             "a_fy_end", "a_report_ccy", "a_mcap_q1", "mcap_usd", "assets_usd", "dv_ev", "dv_sales",
             "dv_ebitda", "dv_pe"] + CONTROLS + countrykey.COUNTRY_VARS + H2
-    extra = [c for c in df.columns if c.startswith(("in::", "ln_")) or c.endswith("_raw")
-             or "_w::" in c]
+    extra = [c for c in df.columns if c.startswith(("in::", "drop::", "ln_"))
+             or c.endswith("_raw") or "_w::" in c]
     df[keep + extra].to_csv(config.OUTPUT_DIR / "analysis_sample.csv", index=False)
     led.to_csv(config.OUTPUT_DIR / "exclusion_ledger.csv", index=False)
 
@@ -265,18 +389,34 @@ def main():
                              for dv in DVS}, axis=1).fillna(0).astype(int)
     per_country = per_country.sort_values("EV/Sales", ascending=False)
     desc = descriptives(df)
+    rvl = retained_vs_lost(df)
+    test, by_income = attrition_test(df)
+    corr, corr_n = correlations(df)
     with pd.ExcelWriter(config.OUTPUT_DIR / "sample_tables.xlsx") as xl:
         att.to_excel(xl, sheet_name="01_attrition")
         desc.to_excel(xl, sheet_name="02_descriptives", index=False)
         per_country.to_excel(xl, sheet_name="03_firms_per_country")
         led.pivot_table(index="country", columns=["dv", "rule"], values="n_dropped",
                         aggfunc="sum", fill_value=0).to_excel(xl, sheet_name="04_ledger_pivot")
+        rvl.to_excel(xl, sheet_name="05_retained_vs_lost", index=False)
+        test.to_excel(xl, sheet_name="06_attrition_test", index=False)
+        by_income.to_excel(xl, sheet_name="06_attrition_test", index=False,
+                           startrow=len(test) + 3)
+        country_table(df).to_excel(xl, sheet_name="07_country_table")
+        corr.to_excel(xl, sheet_name="08_correlations_EV_Sales")
+        corr_n.to_frame().T.to_excel(xl, sheet_name="08_correlations_EV_Sales",
+                                     startrow=len(corr) + 3)
+        vifs(df).to_excel(xl, sheet_name="09_vif_firm_level")
 
     print(f"\nlisted twice: {n_groups} companies on two lines -> "
           f"{int(df.listed_twice_excess.sum())} excess lines dropped")
     print(f"Taiwan: {config.TAIWAN} (PROPOSED, decision D2)\n")
     print(att.to_string())
     print("\n" + desc[desc.variable.str.startswith(("ln ", "size"))].to_string(index=False))
+    print("\nretained vs lost:\n" + rvl.to_string(index=False))
+    print("\nattrition test:\n" + test.to_string(index=False))
+    print("\n" + by_income.to_string(index=False))
+    print("\ncorrelations, EV/Sales sample:\n" + corr.to_string())
     print(f"\nwrote analysis_sample.csv, exclusion_ledger.csv, sample_tables.xlsx")
 
 
