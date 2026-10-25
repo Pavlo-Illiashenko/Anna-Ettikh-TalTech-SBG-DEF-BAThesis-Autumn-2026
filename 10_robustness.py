@@ -14,6 +14,12 @@ Two kinds of variant:
               D0 reassigned away from their ISIN country; trimming)
 plus the random-intercept multilevel model (firms in countries), for M3 and M4.
 
+Subsample slicing by market development, region and sector (supervisor's design,
+16 June 2026; added 2026-10-26, see ANALYSIS_PLAN.md, Deviations): developed and
+emerging markets separately; each region left out in turn, because Japan (1
+country) and North America (2) are too few clusters to estimate a country-level
+coefficient within; and each sector on its own.
+
 Writes output/results_robustness.xlsx and output/robustness_raw.txt.
 
 Usage: 10_robustness.py
@@ -31,16 +37,21 @@ est = importlib.import_module("09_estimate")       # also installs its warning f
 sample = importlib.import_module("08_sample")
 
 
-def tests(d, dv):
-    """The three tests of record on one frame (already passed through est.frame)."""
+def tests(d, dv, wcb=False):
+    """The three tests of record on one frame (already passed through est.frame).
+    wcb: also the wild cluster bootstrap p-value, for the slices, several of which
+    have few clusters (emerging markets only: 12 countries)."""
     out = []
     for h, (m, term) in est.RECORD.items():
         res, y, X, codes = est.ols(est.MODELS[m], d)
         ci = res.conf_int()
-        out.append({"hypothesis": h, "dv": dv, "model": m, "coef": res.params[term],
-                    "se": res.bse[term], "p": res.pvalues[term],
-                    "ci_low": ci.loc[term, 0], "ci_high": ci.loc[term, 1],
-                    "n": int(res.nobs), "clusters": int(codes.max() + 1)})
+        r = {"hypothesis": h, "dv": dv, "model": m, "coef": res.params[term],
+             "se": res.bse[term], "p": res.pvalues[term],
+             "ci_low": ci.loc[term, 0], "ci_high": ci.loc[term, 1],
+             "n": int(res.nobs), "clusters": int(codes.max() + 1)}
+        if wcb:
+            r["p_wcb"] = est.wild_cluster_p(y, X, codes, term, DRAWS)[0]
+        out.append(r)
     return out
 
 
@@ -88,6 +99,21 @@ def multilevel(d, dv, raw):
     return out
 
 
+REGIONS = ["North America", "Japan", "Developed Europe", "Developed Asia-Pac"]
+MIN_CLUSTERS = 5        # below this a country-clustered SE is not worth reporting
+DRAWS = 9999            # wild cluster bootstrap draws, as for the tests of record
+
+
+def slices(b):
+    """(name, mask) for the development, region and sector subsamples."""
+    yield "developed markets only", b.region != "Emerging"
+    yield "emerging markets only", b.region == "Emerging"
+    for reg in REGIONS:                  # "without Emerging" = developed markets only
+        yield f"without {reg}", b.region != reg
+    for sec in sorted(b.sector.unique()):
+        yield f"sector: {sec}", b.sector == sec
+
+
 def main():
     base = pd.read_csv(config.OUTPUT_DIR / "analysis_sample.csv", low_memory=False)
     variants = {
@@ -116,6 +142,11 @@ def main():
         t["y"] = np.log(t[f"{slug}_raw"])
         for r in tests(t, dv):
             rows.append({"check": "trimmed 1/99 instead of winsorised", **r})
+        for name, keep in slices(b):
+            if b[keep].iso2.nunique() < MIN_CLUSTERS:
+                continue
+            for r in tests(b[keep], dv, wcb=True):
+                rows.append({"check": name, **r})
         for name, df in variants.items():
             if name.startswith("financials") and dv == "P/E":
                 continue                     # P/E already includes them
@@ -126,9 +157,12 @@ def main():
     r = pd.DataFrame(rows)
     r["sig_5pct"] = r.p < 0.05
     order = list(dict.fromkeys(r.check))
+    if "p_wcb" not in r:
+        r["p_wcb"] = np.nan
     wide = r.assign(cell=r.apply(
         lambda x: f"{x.coef:.3f}{'**' if x.p < .05 else '*' if x.p < .1 else ''} "
-                  f"({x.se:.3f}) n={x.n}", axis=1)).pivot_table(
+                  f"({x.se:.3f}) n={x.n}"
+                  + (f" wcb={x.p_wcb:.3f}" if pd.notna(x.p_wcb) else ""), axis=1)).pivot_table(
         index="check", columns=["hypothesis", "dv"], values="cell", aggfunc="first"
     ).reindex(order)
     with pd.ExcelWriter(config.OUTPUT_DIR / "results_robustness.xlsx") as xl:

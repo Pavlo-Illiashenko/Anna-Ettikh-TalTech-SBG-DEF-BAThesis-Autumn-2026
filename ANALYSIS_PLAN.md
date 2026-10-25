@@ -114,4 +114,14 @@ result, both are reported, and the discussion says so.
 
 ## Deviations
 
-*(none yet)*
+**1. Subsample slicing added (2026-10-26, after the baseline results were seen).**
+The supervisor's design (16 June 2026) lists robustness by region, by market
+development and by sector; this plan omitted them. Added to `10_robustness.py`:
+developed and emerging markets separately; each region left out in turn (Japan is one
+country and North America two, too few clusters to estimate a country-level
+coefficient within them); and each sector on its own. Because several slices have
+few clusters (emerging markets: 12), every slice also gets the wild cluster bootstrap
+p-value (same settings as the tests of record). **The tests of record and their
+readings are unchanged**; the slices are reported in the appendix and summarised in
+the text. Result: 6 of 147 slice estimates have a bootstrap p below 0.05, about the
+number expected by chance (7.4). None is a positive H1 coefficient.
