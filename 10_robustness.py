@@ -37,13 +37,18 @@ est = importlib.import_module("09_estimate")       # also installs its warning f
 sample = importlib.import_module("08_sample")
 
 
-def tests(d, dv, wcb=False):
+OLS_RAW = []    # every fit's summary: SGB requires all raw software output in the electronic appendix
+
+
+def tests(d, dv, wcb=False, check=""):
     """The three tests of record on one frame (already passed through est.frame).
     wcb: also the wild cluster bootstrap p-value, for the slices, several of which
     have few clusters (emerging markets only: 12 countries)."""
     out = []
     for h, (m, term) in est.RECORD.items():
         res, y, X, codes = est.ols(est.MODELS[m], d)
+        OLS_RAW.append(f"{'=' * 78}\nROBUST {check} | {dv} | {h} ({m})\n{'=' * 78}\n"
+                       f"{res.summary()}\n")
         ci = res.conf_int()
         r = {"hypothesis": h, "dv": dv, "model": m, "coef": res.params[term],
              "se": res.bse[term], "p": res.pvalues[term],
@@ -128,29 +133,29 @@ def main():
     rows, raw = [], []
     for dv, slug in est.DVS.items():
         b = est.frame(base, dv)
-        for r in tests(b, dv):
+        for r in tests(b, dv, check="baseline"):
             rows.append({"check": "baseline", **r})
         for r in multilevel(b, dv, raw):
             rows.append({"check": "multilevel (random country intercept)", **r})
-        for r in tests(b[b.iso2 != "CN"], dv):
+        for r in tests(b[b.iso2 != "CN"], dv, check="without China"):
             rows.append({"check": "without China", **r})
-        for r in tests(b[~reassigned.reindex(b.index)], dv):
+        for r in tests(b[~reassigned.reindex(b.index)], dv, check="without D0-reassigned firms"):
             rows.append({"check": "without D0-reassigned firms", **r})
         t = b.copy()
         lo, hi = t[f"{slug}_raw"].quantile(list(config.WINSOR))
         t = t[t[f"{slug}_raw"].between(lo, hi)]
         t["y"] = np.log(t[f"{slug}_raw"])
-        for r in tests(t, dv):
+        for r in tests(t, dv, check="trimmed 1/99 instead of winsorised"):
             rows.append({"check": "trimmed 1/99 instead of winsorised", **r})
         for name, keep in slices(b):
             if b[keep].iso2.nunique() < MIN_CLUSTERS:
                 continue
-            for r in tests(b[keep], dv, wcb=True):
+            for r in tests(b[keep], dv, wcb=True, check=name):
                 rows.append({"check": name, **r})
         for name, df in variants.items():
             if name.startswith("financials") and dv == "P/E":
                 continue                     # P/E already includes them
-            for r in tests(est.frame(df, dv), dv):
+            for r in tests(est.frame(df, dv), dv, check=name):
                 rows.append({"check": name, **r})
         print(f"{dv}: done")
 
@@ -168,7 +173,7 @@ def main():
     with pd.ExcelWriter(config.OUTPUT_DIR / "results_robustness.xlsx") as xl:
         wide.to_excel(xl, sheet_name="01_summary")
         r.round(4).to_excel(xl, sheet_name="02_long", index=False)
-    (config.OUTPUT_DIR / "robustness_raw.txt").write_text("\n".join(raw))
+    (config.OUTPUT_DIR / "robustness_raw.txt").write_text("\n".join(raw + OLS_RAW))
 
     pd.set_option("display.width", 250)
     for h in est.RECORD:
