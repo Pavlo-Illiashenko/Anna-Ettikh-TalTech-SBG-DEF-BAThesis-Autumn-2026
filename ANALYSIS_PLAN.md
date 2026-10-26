@@ -125,3 +125,23 @@ p-value (same settings as the tests of record). **The tests of record and their
 readings are unchanged**; the slices are reported in the appendix and summarised in
 the text. Result: 6 of 147 slice estimates have a bootstrap p below 0.05, about the
 number expected by chance (7.4). None is a positive H1 coefficient.
+
+**2. Exploratory conditional tests (2026-10-26, written before they were run).**
+H1 is reframed in the text as information reliability (corruption read as a sign of an
+unreliable information environment, the supervisor's 16 June framing). H1's predicted
+sign and its test of record do not change. The supervisor noted the link is "probably
+conditional on other factors", so three interactions are added, all exploratory, in
+`11_conditional.py`:
+
+| Test | Base model | Added term |
+|---|---|---|
+| C1 | M4 | control of corruption × disclosure index |
+| C2 | M3 + ln analysts | control of corruption × ln analysts |
+| C3 | M5 | ln dispersion × control of corruption (main effect absorbed by country FE) |
+
+Both variables in each product are centred at their sample means before multiplying, so
+the main effects keep their meaning at the average. C2 uses firms with at least one
+analyst. Every estimate is reported for all three DVs (9 interaction coefficients), with
+the CR1 and the wild cluster bootstrap p (9,999 draws); the bootstrap governs. No
+interaction is a hypothesis: a significant one is described as a conditional association
+to be tested in future work, not as support for or against H1, H2a or H2b.
