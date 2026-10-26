@@ -103,7 +103,13 @@ M1–M5 for the three multiples. It uses OLS with sector fixed effects,
 country-clustered standard errors on t(G − 1), and a wild cluster bootstrap for the
 tests of record. Output: `output/results_main.xlsx`, plus the raw statsmodels output
 in `output/estimation_raw.txt`. `10_robustness.py` re-runs the tests of record under
-every check in the plan: `output/results_robustness.xlsx`, `output/robustness_raw.txt`.
+every check in the plan, including the subsamples by market development, region and
+sector (Deviation 1), each with a wild cluster bootstrap p:
+`output/results_robustness.xlsx`, `output/robustness_raw.txt`. `11_conditional.py`
+runs the exploratory interaction tests of Deviation 2 (corruption × disclosure,
+corruption × analyst coverage, dispersion × corruption):
+`output/results_conditional.xlsx`, `output/conditional_raw.txt`. Run order:
+`08_sample.py` → `09_estimate.py` → `10_robustness.py` → `11_conditional.py`.
 
 Results land in `output/` (gitignored). Raw Yahoo responses are cached per symbol
 in `cache/`, so reruns are free and a throttled run can be resumed. The full
