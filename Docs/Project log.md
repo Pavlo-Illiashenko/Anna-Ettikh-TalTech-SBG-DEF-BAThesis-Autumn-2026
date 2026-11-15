@@ -44,3 +44,48 @@ only the stage-8 logs could be audited: every step reads 8,418 firms and the cou
 (7,546 share counts → 7,511 market caps → 7,479 EV/Sales; 38 Input fixes = 35 + 3
 applied). Script-level audit (headers, relative paths, imports) to do when the scripts
 arrive.
+
+**16 Nov · Decisions on the numbers (C16-C18).** 9.9 verifies the FX identities of
+8.5/8.6 exactly (market cap = price × shares × window-average cross rate; 743 firms with a
+ratio have a price currency different from the statement currency, mostly mainland
+Chinese firms listed in Hong Kong). Negative-multiple convention closed on Liu, Nissim &
+Thomas (2002), Bhojraj & Lee (2002) and Lee & Ng (2009) (`READING_NOTES.md`). Sample rules
+written to `Input/10. Estimation sample/Sample rules.xlsx`: **provisional until Pavlo
+confirms on 17 Nov**.
+
+**16 Nov · Deviation 3 committed before estimation (`3ce7116`).** `Docs/ANALYSIS_PLAN.md`
+records the TTM variable mapping, timing dummies, cluster counts and robustness changes
+(check 4 replaced by its closest proxy, because stage 8 has no ISIN country).
+
+**16 Nov · Stages 10-11.** Samples: EV/Sales 5,413 firms / 31 countries; EV/EBITDA
+5,030 / 31; P/E 5,468 / 33. The ledger reconciles each to 8,418.
+- **Tests of record:** same readings as the FY2025 design on all nine tests. H1 and
+  H2a are not supported (negative, wild bootstrap p 0.14–0.70); H2b is inconclusive.
+- **Robustness:** H1 is not stable in sign. It is negative and borderline with
+  last-value macro variables (bootstrap p 0.06–0.09), positive in the multilevel model
+  and without the US. 5 of 153 slices have bootstrap p < 0.05, about chance (7.7).
+- **Conditional tests:** C2 (corruption × analysts) is positive for all three ratios
+  (bootstrap p ≤ 0.002) and C3 for EV/Sales and P/E. Both replicate the FY2025 results.
+- **Entropy balancing** balances exactly. Firms in cleaner countries have 18–25% lower
+  multiples than comparable firms elsewhere (EV/EBITDA p 0.04; others not significant);
+  illustrative only.
+
+**16 Nov · Stage 12.**
+- **Thesis figures** 1–4, without embedded titles (SGB).
+- **Dashboard aggregates** with an automated disclosure test (n ≥ 10, no firm fields or
+  identifiers).
+- **Dashboard page**, published privately at
+  https://claude.ai/artifact/HfVT65Q92Fmkkg9eXBSzqX. Sharing is Anna's decision.
+- **PDF appendix**, 12 pages.
+
+Yahoo's terms (read 16 Nov,
+legal.yahoo.com/us/en/yahoo/terms/otos) forbid:
+- automated data collection without permission;
+- reproducing, distributing or creating derivative works of their content without
+  written permission;
+- any "aggregated data source" that competes with or substitutes for Yahoo's services.
+
+The dashboard shows only country/sector medians and counts, which are not a substitute
+for Yahoo's data. But the terms do not explicitly permit publishing them. Recommendation:
+share the link with the supervisor and committee rather than publicly. Also state the
+automated collection as a data limitation in Ch. 2. Not legal advice.
