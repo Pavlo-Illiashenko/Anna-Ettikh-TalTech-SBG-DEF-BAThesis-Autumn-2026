@@ -39,8 +39,10 @@ the affected results are run. Language: "is associated with", never causal.
 
 ## Where things are synced
 - **Code → GitHub**: Pavlo's repo (`origin`), branch `ttm-pipeline`. Push only when Anna
-  says so. Only `Scripts/`, the `.md` files in `Docs/`, this file, `requirements.txt` and
-  `.gitignore` are tracked; never `Input/`, `Output/` or licensed data.
+  says so. Only code and its documentation are tracked: `Scripts/`, `README.md`, this file,
+  `requirements.txt`, `.gitignore`, and in `Docs/` the pipeline overview, the project log and
+  `Anna's documents/Analysis plan.md` (the pre-registration), plus the archived FY2025 code
+  documentation. Thesis documents travel via OneDrive only; never `Input/`, `Output/` or licensed data.
 - **Data and documents → OneDrive** shared folder: this folder *is* the upload set; upload
   `Input/`, `Output/`, `Docs/` and `Scripts/` stage by stage, same names as here.
 - Downloads on this Mac gets cleared: save incoming files to `_incoming/` instead.

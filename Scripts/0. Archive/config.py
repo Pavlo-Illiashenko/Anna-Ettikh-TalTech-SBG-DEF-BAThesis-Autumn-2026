@@ -5,8 +5,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent
 
 # Local path to the shared OneDrive folder. None -> fall back to repo-local data/.
-SHARED = None   # e.g. Path("/Users/anna.ettikh/Library/CloudStorage/OneDrive-Shared/Anna Ettikh BA Thesis Shared Folder")
-# e.g. SHARED = Path("/Users/anna.ettikh/Library/CloudStorage/OneDrive-Shared/Anna Ettikh BA Thesis Shared Folder")
+SHARED = None   # e.g. Path.home() / "Library/CloudStorage/OneDrive-Shared/Anna Ettikh BA Thesis Shared Folder"
 
 HOLDINGS_FILENAME = "vt_holdings.json"
 

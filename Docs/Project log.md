@@ -1,15 +1,15 @@
 # Project log
 
 What changed, why, and in what order. Short dated entries, newest at the bottom.
-Status and next steps live in `~/Thesis/ACTION_PLAN.md`. The reasoning behind each
+Status and next steps are kept in Anna's action plan. The reasoning behind each
 descriptive chart is in the section *Descriptive findings (stage 9)* at the end.
 
 ---
 
 **5 Nov 2026 · Supervisor meeting.** The design moves to Pavlo's TTM pipeline (shared
 folder, stages 1–8). Priority: descriptive analysis before regressions. Action plan
-written (`~/Thesis/ACTION_PLAN.md`). Literature note on negative multiples added to
-`~/Thesis/reference/literature/READING_NOTES.md`.
+written. Literature note on the treatment of negative multiples written (Liu, Nissim &
+Thomas 2002; Bhojraj & Lee 2002; Lee & Ng 2009).
 
 **7 Nov · Environment.** Pavlo's 30 scripts parse on Anna's Python 3.9.6 `.venv`
 (no 3.10-only syntax; every import installed), so no new Python. Pre-defence
@@ -19,9 +19,7 @@ confirmed for **27 Nov**.
 Docs files were copied in. On macOS `Output/` and the old `output/` are the same
 folder, so the old annual outputs (40 files) moved to `Output/0. Archive/` and the
 folder was renamed `Output`. The old `cache*` folders and scripts are untouched.
-**Not yet here:** `Scripts/1–8` and `Input/` (the 7 Nov copies were lost from
-Downloads), and the stage 1–7 outputs (sent 15 Nov but gone from Downloads before
-they could be copied).
+**Not yet here:** `Scripts/1–8`, `Input/1–8` and the stage 1–7 outputs.
 
 **15 Nov · Stage 9 built.** Scripts 9.1–9.8 in `Scripts/9. Descriptive statistics/`,
 one judgment table `Input/9. Descriptive statistics/Regions.xlsx`, outputs in
@@ -32,8 +30,7 @@ one judgment table `Input/9. Descriptive statistics/Regions.xlsx`, outputs in
   rule (half-yearly reporting). This is for Pavlo.
 - Rerun from an empty `Output/9` gives identical workbooks.
 
-Findings pack: `Docs/Anna's documents/Findings for supervisor.docx`, built
-by `~/Thesis/tools/build_findings_pack.js`.
+Findings pack: `Docs/Anna's documents/Findings for supervisor.docx`.
 
 **16 Nov · Restructure finished (C1, C5); audit (C3, partial).** Old FY2025 scripts and
 `mapping/` moved to `Scripts/0. Archive/`, old docs to `Docs/Anna's documents/`, the
@@ -74,8 +71,7 @@ records the TTM variable mapping, timing dummies, cluster counts and robustness 
 - **Thesis figures** 1–4, without embedded titles (SGB).
 - **Dashboard aggregates** with an automated disclosure test (n ≥ 10, no firm fields or
   identifiers).
-- **Dashboard page**, published privately at
-  https://claude.ai/artifact/HfVT65Q92Fmkkg9eXBSzqX. Sharing is Anna's decision.
+- **Dashboard page**, published privately as a web page; sharing is Anna's decision.
 - **PDF appendix**, 12 pages.
 
 Yahoo's terms (read 16 Nov,
@@ -94,16 +90,14 @@ automated collection as a data limitation in Ch. 2. Not legal advice.
 - **Draft v03** is rewritten on the TTM basis; Chapter 1 is unchanged.
   `build_draft.py` is retargeted to stages 10–12 and builds 15 tables and 4 figures,
   11,592 words incl. tables.
-- **Checks** (`~/Thesis/tools/check_draft.py`): every citation is in the reference
+- **Checks** (pre-submission script): every citation is in the reference
   list and vice versa (37 entries, 28 journal articles); 2 causal-word hits, both
   non-causal; no section starts or ends with a table or figure.
 - **Electronic appendix** rebuilt from the stage-11 raw output (294 extracts).
 - **Other deliverables:**
-  - slides (9, with speaker notes): https://claude.ai/artifact/Jgn7vkLKSv4SXPFqgpE76i
-  - `Docs/Anna's documents/Defence Q&A.md`
+  - pre-defence slides (9, with speaker notes)
+  - a defence Q&A sheet
   - the findings pack, extended with preliminary results
-  - the email draft, rewritten
-  - the HANDOFF current-state box
   - the pipeline overview, extended with stages 10–12
 
 **16 Nov · Files organised like the shared folder.**
@@ -125,9 +119,10 @@ automated collection as a data limitation in Ch. 2. Not legal advice.
   - `Variable rationale.xlsx`, `Findings for supervisor.docx`, `Defence Q&A.md`;
   - `0. Archive FY2025/` (old README, sample definition, feasibility memo,
     problem/hypotheses note).
-- **Moved to `~/Thesis`:** the private planning notes (HANDOFF, SOURCES,
-  LITERATURE_PLAN, FY2025 plans). The October upload set and cache tarball are in
-  `Output/0. Archive/FY2025 upload set/`.
+- **Private planning notes** left this folder. The October upload set and cache tarball
+  are in `Output/0. Archive/FY2025 upload set/`.
+- **GitHub** holds the code and its documentation only; the Word and Excel documents,
+  the defence Q&A and the problem/hypotheses note travel via OneDrive.
 
 ---
 

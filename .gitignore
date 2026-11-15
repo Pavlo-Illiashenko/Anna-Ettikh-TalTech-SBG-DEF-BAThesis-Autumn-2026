@@ -23,6 +23,10 @@ package-lock.json
 *.tar.gz
 
 # Private working notes live in ~/Thesis, outside this repository.
+# Thesis documents are files, not code: they travel via OneDrive only
+# (the analysis plan stays: it is the pre-registration and its git history is the proof).
+Docs/Anna's documents/Defence Q&A.md
+Docs/Anna's documents/0. Archive FY2025/problem_objective_hypotheses_v1.md
 
 # The old pipeline's mapping layer was its sample definition; it stays versioned (archived).
 !Scripts/0. Archive/mapping/
