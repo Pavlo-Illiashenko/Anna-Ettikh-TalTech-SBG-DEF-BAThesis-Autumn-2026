@@ -89,3 +89,19 @@ The dashboard shows only country/sector medians and counts, which are not a subs
 for Yahoo's data. But the terms do not explicitly permit publishing them. Recommendation:
 share the link with the supervisor and committee rather than publicly. Also state the
 automated collection as a data limitation in Ch. 2. Not legal advice.
+
+**16 Nov · Thesis text and handover (C26-C36).**
+- **Draft v03** is rewritten on the TTM basis; Chapter 1 is unchanged.
+  `build_draft.py` is retargeted to stages 10–12 and builds 15 tables and 4 figures,
+  11,592 words incl. tables.
+- **Checks** (`~/Thesis/tools/check_draft.py`): every citation is in the reference
+  list and vice versa (37 entries, 28 journal articles); 2 causal-word hits, both
+  non-causal; no section starts or ends with a table or figure.
+- **Electronic appendix** rebuilt from the stage-11 raw output (294 extracts).
+- **Other deliverables:**
+  - slides (9, with speaker notes): https://claude.ai/artifact/Jgn7vkLKSv4SXPFqgpE76i
+  - `Docs/Defence Q&A.md`
+  - the findings pack, extended with preliminary results
+  - the email draft, rewritten
+  - the HANDOFF current-state box
+  - the pipeline overview, extended with stages 10–12
