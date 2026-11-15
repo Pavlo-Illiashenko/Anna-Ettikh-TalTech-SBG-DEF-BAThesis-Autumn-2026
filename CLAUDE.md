@@ -45,7 +45,7 @@ the affected results are run. Language: "is associated with", never causal.
   documentation. Thesis documents travel via OneDrive only; never `Input/`, `Output/` or licensed data.
 - **Data and documents → OneDrive** shared folder: this folder *is* the upload set; upload
   `Input/`, `Output/`, `Docs/` and `Scripts/` stage by stage, same names as here.
-- Downloads on this Mac gets cleared: save incoming files to `_incoming/` instead.
+- New files from the shared folder go to `_incoming/` (gitignored) before they are filed.
 
 ## Documents — few, central, updated in place (no dated copies)
 `Docs/` holds the pipeline documents:
