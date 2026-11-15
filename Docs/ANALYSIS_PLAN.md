@@ -145,3 +145,41 @@ analyst. Every estimate is reported for all three DVs (9 interaction coefficient
 the CR1 and the wild cluster bootstrap p (9,999 draws); the bootstrap governs. No
 interaction is a hypothesis: a significant one is described as a conditional association
 to be tested in future work, not as support for or against H1, H2a or H2b.
+
+**3. Data basis moved to trailing twelve months (2026-11-16, written and committed before
+any regression on the TTM data was run).** At the meeting of 5 November 2026 the supervisor
+replaced the FY2025 annual basis with his trailing-twelve-month pipeline (stages 1–8,
+`Docs/Pipeline overview.md`): twelve months ending May–August 2026, priced over the two
+calendar months after, same-date balance sheet, all in USD. The hypotheses, predicted
+signs, models M1–M5, inference (CR1 on t(G − 1); restricted wild cluster bootstrap,
+Rademacher, 9,999 draws for the tests of record), the readings and the H2b ±0.05 band are
+**unchanged**. What changes:
+
+| Item | FY2025 plan | TTM |
+|---|---|---|
+| control of corruption | WGI, latest | `corruption_avg5` (WGI 2021–2025 mean) |
+| disclosure index | Doing Business, latest | `disclosure_last` (2019, the last survey) |
+| ln GDP per capita, GDP growth, inflation | latest year | 5-year means 2021–2025 (`ln_gdppc_avg5`, `growth_avg5`, `inflation_avg5`) |
+| growth | FY2025 revenue growth | year-on-year growth of the last quarter of the twelve months (8.7) |
+| ln analysts, ln dispersion | September snapshot | 26 October 2026 snapshot (8.8): about two months after most price windows, not six |
+| timing | one fiscal year | **end-month dummies (May, July, August; June = base) and a rebuilt-from-quarters dummy in every model** |
+| sample rules | `SAMPLE_DEFINITION.md` | `Input/10. Estimation sample/Sample rules.xlsx` (same rules where they carry over: sign rule, financials/REITs out of EV ratios, ≥ 20 firms per country applied last, winsorise 1/99, log DVs; new: price-window flags) |
+| clusters | 34 (P/E 36) | about 31 (P/E 33) |
+
+Robustness list: checks 1–3 and 5–7 carry over unchanged. **Check 4** (firms whose
+Yahoo country differs from their ISIN domicile) cannot be built, because the TTM outputs
+carry no ISIN country; it is replaced by its closest available proxy, **without the
+firms whose price currency differs from their statement currency** (743 firms with a
+ratio, mostly mainland Chinese firms listed in Hong Kong: a listing venue outside the
+reporting home). Added for the TTM design: firms with a price-window flag reinserted;
+macro variables as last values instead of 5-year means; volatility and the market z-score
+added to the firm controls; June-ending firms only; without the United States; Taiwan in
+M1 + institutions without macro controls (Taiwan has no World Bank macro data); trimming
+at 3/97 (Lee & Ng 2009). Matching (entropy balancing of firms in high- vs low-control-of-
+corruption countries on size, ROA, growth, leverage and sector) is added as an
+illustrative check suggested by the supervisor, not as a test of record.
+
+India: 521 of 561 Indian firms have no balance sheet dated at the end of the twelve months
+(half-yearly reporting), so India enters with 40 firms at most; whether half-yearly
+reporters may use an earlier balance sheet is open with the supervisor. If that changes,
+stage 8 onward is rerun and recorded here as a further deviation.
