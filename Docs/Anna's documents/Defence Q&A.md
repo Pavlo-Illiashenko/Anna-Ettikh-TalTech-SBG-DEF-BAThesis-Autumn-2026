@@ -126,7 +126,7 @@ why → effect**. Numbers are from `Output/9–11`, 16 Nov 2026; where Pavlo's a
   hypothesis tests.
 
 **20. Pre-registration.**
-- `Docs/ANALYSIS_PLAN.md` was committed before estimation.
+- `Docs/Anna's documents/Analysis plan.md` was committed before estimation.
 - Deviations 1–3 are recorded with dates. Deviation 3 (TTM) was committed before any TTM
   regression ran (`3ce7116`).
 
@@ -142,4 +142,4 @@ why → effect**. Numbers are from `Output/9–11`, 16 Nov 2026; where Pavlo's a
   - literature search and checking
   - draft text, which you revised
 - Pavlo restructured stages 1–8.
-- Declared in §2.4 (TalTech seminar slide 21). The facts are in `~/Thesis/drafts/ai_use_facts.md`.
+- Declared in §2.4 (TalTech seminar slide 21). The facts are in `~/Thesis/drafts/source/ai_use_facts.md`.

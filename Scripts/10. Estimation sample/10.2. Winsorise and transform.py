@@ -7,7 +7,7 @@ What it does
       - winsorises the ratio and the continuous firm controls at the quantile in
         Input/10. Estimation sample/Sample rules.xlsx (sheet Settings,
         'winsorise'; 1st/99th percentile), within that ratio's sample only, as
-        fixed in Docs/ANALYSIS_PLAN.md;
+        fixed in Docs/Anna's documents/Analysis plan.md;
       - takes the natural log of the winsorised ratio (the dependent variable);
       - keeps the country variables, timing dummies, sector, market grouping
         (Input sheet Markets) and the variables the robustness checks need.
@@ -24,9 +24,8 @@ Reads:
     Input/10. Estimation sample/Sample rules.xlsx               (sheets Settings, Markets)
 
 Produces:
-    Output/10. Estimation sample/10.2. Estimation samples.xlsx
+    Output/10. Estimation sample/10.2. Winsorise and transform.xlsx
         EV_Sales, EV_EBITDA, PE     one row per firm in the sample, regression-ready
-    Output/10. Estimation sample/10.2. Sample tables.xlsx
         02_descriptives             sample x variable: n, mean, sd, p1, median, p99
         07_country_table            country: firms, sample sizes, country variables
         08_correlations_EV_Sales    Pearson correlations, EV/Sales sample
@@ -50,8 +49,7 @@ FIRM_XLSX = "Output/9. Descriptive statistics/9.1. Firm table.xlsx"
 RULES_OUT = "Output/10. Estimation sample/10.1. Sample rules.xlsx"
 RULES_IN = "Input/10. Estimation sample/Sample rules.xlsx"
 OUT_DIR = "Output/10. Estimation sample"
-OUT_SAMPLES = f"{OUT_DIR}/10.2. Estimation samples.xlsx"
-OUT_TABLES = f"{OUT_DIR}/10.2. Sample tables.xlsx"
+OUT_XLSX = f"{OUT_DIR}/10.2. Winsorise and transform.xlsx"
 OUT_LOG = f"{OUT_DIR}/10.2. Winsorise and transform log.txt"
 
 RATIOS = {"ev_sales": ("EV/Sales", "EV_Sales"), "ev_ebitda": ("EV/EBITDA", "EV_EBITDA"), "pe": ("P/E", "PE")}
@@ -141,15 +139,14 @@ def main():
         c[f"n {label}"] = df.groupby(["iso3", "country"])[f"in_sample_{r}"].sum()
     country = c.reset_index().sort_values("firms_in_ttm_sample", ascending=False)
 
-    with pd.ExcelWriter(OUT_SAMPLES) as w:
+    with pd.ExcelWriter(OUT_XLSX) as w:
         for sheet, s in samples.items():
             s.to_excel(w, sheet_name=sheet, index=False)
-    with pd.ExcelWriter(OUT_TABLES) as w:
         desc.round(4).to_excel(w, sheet_name="02_descriptives", index=False)
         country.round(4).to_excel(w, sheet_name="07_country_table", index=False)
         corr.round(3).to_excel(w, sheet_name="08_correlations_EV_Sales")
         vif.round(3).to_excel(w, sheet_name="09_vif", index=False)
-    log(f"\nWrote: {OUT_SAMPLES}; {OUT_TABLES}")
+    log(f"\nWrote: {OUT_XLSX}")
     with open(OUT_LOG, "w", encoding="utf-8") as fh:
         fh.write("\n".join(log_lines) + "\n")
 

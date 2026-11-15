@@ -1,5 +1,5 @@
 """
-11.2. Robustness: the checks listed in Docs/ANALYSIS_PLAN.md (and its
+11.2. Robustness: the checks listed in Docs/Anna's documents/Analysis plan.md (and its
 Deviations 1 and 3), each re-estimating the three tests of record.
 
 What it does
@@ -40,7 +40,7 @@ What it does
 Reads:
     Output/9. Descriptive statistics/9.1. Firm table.xlsx        (sheet Firms)
     Output/10. Estimation sample/10.1. Sample rules.xlsx          (sheet Firms)
-    Output/10. Estimation sample/10.2. Estimation samples.xlsx    (sheets EV_Sales, EV_EBITDA, PE)
+    Output/10. Estimation sample/10.2. Winsorise and transform.xlsx    (sheets EV_Sales, EV_EBITDA, PE)
     Input/10. Estimation sample/Sample rules.xlsx                 (sheets Rules, Settings, Markets)
 
 Produces:
@@ -69,7 +69,7 @@ warnings.filterwarnings("ignore", message="covariance of constraints does not ha
 # ---------------------------------------------------------------------------
 FIRM_XLSX = "Output/9. Descriptive statistics/9.1. Firm table.xlsx"
 FLAGS_XLSX = "Output/10. Estimation sample/10.1. Sample rules.xlsx"
-SAMPLES_XLSX = "Output/10. Estimation sample/10.2. Estimation samples.xlsx"
+SAMPLES_XLSX = "Output/10. Estimation sample/10.2. Winsorise and transform.xlsx"
 RULES_IN = "Input/10. Estimation sample/Sample rules.xlsx"
 OUT_DIR = "Output/11. Regressions"
 OUT_XLSX = f"{OUT_DIR}/11.2. Robustness.xlsx"

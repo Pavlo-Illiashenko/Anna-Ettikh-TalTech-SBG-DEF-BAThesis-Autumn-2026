@@ -21,7 +21,7 @@ Reads:
     Output/11. Regressions/11.1. Baseline.xlsx                            (sheet 01_tests_of_record)
 
 Produces:
-    Output/12. Thesis figures and dashboard/12.1. Figure 1.png ... Figure 4.png
+    Output/12. Thesis figures and dashboard/12.1. Thesis figures/Figure 1.png ... Figure 4.png
     Output/12. Thesis figures and dashboard/12.1. Thesis figures.xlsx   (sheet Captions)
     Output/12. Thesis figures and dashboard/12.1. Thesis figures log.txt
 
@@ -46,6 +46,7 @@ COUNTRY_XLSX = "Output/9. Descriptive statistics/9.4. Countries and regions.xlsx
 SECTOR_XLSX = "Output/9. Descriptive statistics/9.5. Sectors and country x sector.xlsx"
 BASE_XLSX = "Output/11. Regressions/11.1. Baseline.xlsx"
 OUT_DIR = "Output/12. Thesis figures and dashboard"
+FIG_DIR = f"{OUT_DIR}/12.1. Thesis figures"
 OUT_XLSX = f"{OUT_DIR}/12.1. Thesis figures.xlsx"
 OUT_LOG = f"{OUT_DIR}/12.1. Thesis figures log.txt"
 
@@ -87,7 +88,7 @@ def log_ticks(ax, lo, hi, axis="x"):
 
 
 def main():
-    os.makedirs(OUT_DIR, exist_ok=True)
+    os.makedirs(FIG_DIR, exist_ok=True)
     firm = pd.read_excel(FIRM_XLSX, sheet_name="Firms")
     captions = []
 
@@ -110,9 +111,9 @@ def main():
         ns.append(len(s))
     axes[0].set_ylabel("firms", fontsize=7, color=INK2)
     fig.tight_layout()
-    fig.savefig(f"{OUT_DIR}/12.1. Figure 1.png", dpi=DPI)
+    fig.savefig(f"{FIG_DIR}/Figure 1.png", dpi=DPI)
     plt.close(fig)
-    captions.append({"figure": 1, "file": "12.1. Figure 1.png",
+    captions.append({"figure": 1, "file": "12.1. Thesis figures/Figure 1.png",
                      "title": f"Distribution of valuation ratios, log scale, {PERIOD}",
                      "note": f"Firms with a positive ratio and the variables of the models (EV/Sales {ns[0]:,}, "
                              f"EV/EBITDA {ns[1]:,}, P/E {ns[2]:,}); the 0.5-99.5 percentile range is shown; the "
@@ -134,9 +135,9 @@ def main():
         ax.set_title(label, fontsize=7.5, loc="left", color=INK)
         style(ax)
     fig.tight_layout()
-    fig.savefig(f"{OUT_DIR}/12.1. Figure 2.png", dpi=DPI)
+    fig.savefig(f"{FIG_DIR}/Figure 2.png", dpi=DPI)
     plt.close(fig)
-    captions.append({"figure": 2, "file": "12.1. Figure 2.png",
+    captions.append({"figure": 2, "file": "12.1. Thesis figures/Figure 2.png",
                      "title": f"Valuation ratios by country, {PERIOD}",
                      "note": f"Median (dot) and interquartile range (bar), log scale; countries with at least "
                              f"{MIN_FIRMS_SHOW} firms, number of firms in brackets.", "source": SOURCE})
@@ -170,9 +171,9 @@ def main():
     cb.ax.tick_params(labelsize=6, colors=INK2)
     cb.outline.set_visible(False)
     fig.tight_layout()
-    fig.savefig(f"{OUT_DIR}/12.1. Figure 3.png", dpi=DPI)
+    fig.savefig(f"{FIG_DIR}/Figure 3.png", dpi=DPI)
     plt.close(fig)
-    captions.append({"figure": 3, "file": "12.1. Figure 3.png",
+    captions.append({"figure": 3, "file": "12.1. Thesis figures/Figure 3.png",
                      "title": f"EV/Sales by country and sector relative to the sector's global median, {PERIOD}",
                      "note": f"Country median divided by the global median of the same sector; the {HEAT_COUNTRIES} "
                              "countries with most firms; cells with at least 10 firms, blank otherwise. Blue = above "
@@ -199,9 +200,9 @@ def main():
         ax.set_title(lab, fontsize=7, loc="left", color=INK)
         style(ax)
     fig.tight_layout()
-    fig.savefig(f"{OUT_DIR}/12.1. Figure 4.png", dpi=DPI)
+    fig.savefig(f"{FIG_DIR}/Figure 4.png", dpi=DPI)
     plt.close(fig)
-    captions.append({"figure": 4, "file": "12.1. Figure 4.png",
+    captions.append({"figure": 4, "file": "12.1. Thesis figures/Figure 4.png",
                      "title": "Tests of record: coefficients and 95% confidence intervals",
                      "note": "OLS with sector fixed effects and timing dummies; standard errors clustered by country "
                              "(CR1, t(G-1)); p = restricted wild cluster bootstrap p-value (9,999 draws), which governs. "

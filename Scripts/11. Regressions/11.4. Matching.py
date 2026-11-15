@@ -5,7 +5,7 @@ them alike on observable firm characteristics (entropy balancing).
 What it does
     Country groups contain different kinds of firms, even within sectors
     (meeting of 5 November 2026, section 16). As an illustrative check, not a
-    test of record (ANALYSIS_PLAN.md, Deviation 3), this step:
+    test of record (Analysis plan.md, Deviation 3), this step:
 
       1. splits each ratio's estimation sample (10.2) into 'treated' firms, in
          countries whose control of corruption (5-year mean) is above the median
@@ -25,7 +25,7 @@ What it does
     and is read as illustrative.
 
 Reads:
-    Output/10. Estimation sample/10.2. Estimation samples.xlsx   (sheets EV_Sales, EV_EBITDA, PE)
+    Output/10. Estimation sample/10.2. Winsorise and transform.xlsx   (sheets EV_Sales, EV_EBITDA, PE)
 
 Produces:
     Output/11. Regressions/11.4. Matching.xlsx
@@ -49,7 +49,7 @@ warnings.filterwarnings("ignore", message=".*encountered in matmul", category=Ru
 # ---------------------------------------------------------------------------
 # Configuration
 # ---------------------------------------------------------------------------
-IN_XLSX = "Output/10. Estimation sample/10.2. Estimation samples.xlsx"
+IN_XLSX = "Output/10. Estimation sample/10.2. Winsorise and transform.xlsx"
 OUT_DIR = "Output/11. Regressions"
 OUT_XLSX = f"{OUT_DIR}/11.4. Matching.xlsx"
 OUT_LOG = f"{OUT_DIR}/11.4. Matching log.txt"

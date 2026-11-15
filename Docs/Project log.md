@@ -1,8 +1,8 @@
 # Project log
 
 What changed, why, and in what order. Short dated entries, newest at the bottom.
-Status and next steps live in `~/Thesis/ACTION_PLAN.md`; the reasoning behind each
-descriptive chart lives in `Docs/Insight log.md`.
+Status and next steps live in `~/Thesis/ACTION_PLAN.md`. The reasoning behind each
+descriptive chart is in the section *Descriptive findings (stage 9)* at the end.
 
 ---
 
@@ -32,12 +32,12 @@ one judgment table `Input/9. Descriptive statistics/Regions.xlsx`, outputs in
   rule (half-yearly reporting). This is for Pavlo.
 - Rerun from an empty `Output/9` gives identical workbooks.
 
-Findings pack: `Docs/Findings for supervisor - descriptive statistics.docx`, built
+Findings pack: `Docs/Anna's documents/Findings for supervisor.docx`, built
 by `~/Thesis/tools/build_findings_pack.js`.
 
 **16 Nov · Restructure finished (C1, C5); audit (C3, partial).** Old FY2025 scripts and
 `mapping/` moved to `Scripts/0. Archive/`, old docs to `Docs/Anna's documents/`, the
-pre-registration to `Docs/ANALYSIS_PLAN.md` (git history kept), caches and `data/` to
+pre-registration to `Docs/Anna's documents/Analysis plan.md` (git history kept), caches and `data/` to
 `Output/0. Archive/`. New `.gitignore` keeps `Input/`, `Output/` and all data out of git.
 `CLAUDE.md` written. Audit: Pavlo's `Scripts/1–8` and `Input/` are not on this Mac, so
 only the stage-8 logs could be audited: every step reads 8,418 firms and the counts chain
@@ -53,7 +53,7 @@ Thomas (2002), Bhojraj & Lee (2002) and Lee & Ng (2009) (`READING_NOTES.md`). Sa
 written to `Input/10. Estimation sample/Sample rules.xlsx`: **provisional until Pavlo
 confirms on 17 Nov**.
 
-**16 Nov · Deviation 3 committed before estimation (`3ce7116`).** `Docs/ANALYSIS_PLAN.md`
+**16 Nov · Deviation 3 committed before estimation (`3ce7116`).** `Docs/Anna's documents/Analysis plan.md`
 records the TTM variable mapping, timing dummies, cluster counts and robustness changes
 (check 4 replaced by its closest proxy, because stage 8 has no ISIN country).
 
@@ -100,8 +100,110 @@ automated collection as a data limitation in Ch. 2. Not legal advice.
 - **Electronic appendix** rebuilt from the stage-11 raw output (294 extracts).
 - **Other deliverables:**
   - slides (9, with speaker notes): https://claude.ai/artifact/Jgn7vkLKSv4SXPFqgpE76i
-  - `Docs/Defence Q&A.md`
+  - `Docs/Anna's documents/Defence Q&A.md`
   - the findings pack, extended with preliminary results
   - the email draft, rewritten
   - the HANDOFF current-state box
   - the pipeline overview, extended with stages 10–12
+
+**16 Nov · Files organised like the shared folder.**
+- **This folder is now an exact mirror of the shared folder:** `Input/ Scripts/
+  Output/ Docs/` plus `CLAUDE.md`, and it is the OneDrive upload set (`to_upload/` is
+  gone).
+- **Output names follow the step names:**
+  - `10.2. Winsorise and transform.xlsx`, one workbook (it was two);
+  - `12.1. Thesis figures/Figure n.png`;
+  - `12.3. Dashboard page.html`;
+  - `12.4. PDF appendix.pdf`.
+
+  A rerun from empty folders gave identical data (51 sheets).
+- **`Docs/`** = Pipeline overview, Variable definitions, this log (the Insight log is
+  merged in as its last section).
+- **Thesis documents** are in `Docs/Anna's documents/`:
+  - `Ettikh_draft.docx` (= v03) and `Ettikh_electronic_appendix.docx`;
+  - `Analysis plan.md` (the pre-registration, formerly `ANALYSIS_PLAN.md`);
+  - `Variable rationale.xlsx`, `Findings for supervisor.docx`, `Defence Q&A.md`;
+  - `0. Archive FY2025/` (old README, sample definition, feasibility memo,
+    problem/hypotheses note).
+- **Moved to `~/Thesis`:** the private planning notes (HANDOFF, SOURCES,
+  LITERATURE_PLAN, FY2025 plans). The October upload set and cache tarball are in
+  `Output/0. Archive/FY2025 upload set/`.
+
+---
+
+## Descriptive findings (stage 9)
+
+One entry per chart or table: what it shows and the next question it raises (merged here
+from the former Insight log on 16 Nov 2026). Numbers are reproduced by rerunning 9.1–9.9.
+
+**15 Nov 2026 · 9.1 Firm table.** Stage 8 joins cleanly: 8,418 firms, 5,713 with
+all three ratios, both exactly as in the Pipeline overview. Tier 3: EV/Sales 5,543,
+EV/EBITDA 5,160, P/E 5,603. **Taiwan's 501 EV/Sales firms are all outside tier 3**,
+because they have no World Bank macro data.
+*Next:* decide whether Taiwan enters the models without macro controls (robustness)
+or not at all.
+
+**15 Nov · 9.2 Coverage and signs.** **India loses 521 of 561 firms** because there is
+no balance sheet dated at the end of the twelve months; Indian firms publish balance
+sheets half-yearly (March, September). No other country comes close: the UK loses 27%,
+Ireland 24%, Australia 15%, the US 5%. Loss-makers: 1,117 firms have net income ≤ 0
+(no P/E) and 494 have EBITDA ≤ 0 (no EV/EBITDA). There are 184 negative EV/Sales
+values, all from a negative EV, and 48 negative EV/EBITDA values.
+*Next:* ask Pavlo whether half-yearly reporters may use the latest balance sheet
+before the end of the twelve months (March 2026). This is a question for him,
+because it changes step 8.4–8.6.
+
+**15 Nov · 9.3 Distributions.** All three ratios are heavily right-skewed in levels
+(skew 47–69) and close to symmetric in logs (skew 0.4–1.3). Tier-3 medians are
+EV/Sales 2.1x, EV/EBITDA 11.2x and P/E 18.4x.
+*Next:* log ratios as dependent variables; outlier treatment is then a second-order
+choice (see 9.7).
+
+**15 Nov · 9.4 Countries and regions.** Country medians spread by a factor of about
+4 on EV/Sales: Japan 1.05x and Korea 1.2x at the bottom, India 4.0x (21 firms),
+Israel 3.9x and Canada 3.1x at the top. The **US premium over Western Europe is not
+sector mix**:
+
+| | raw gap | within-sector gap |
+|---|---|---|
+| EV/Sales | +56% | +53% |
+| EV/EBITDA | +45% | +63% |
+| P/E | +28% | +27% |
+
+All within-sector gaps have p < 0.001 (HC1).
+*Next:* see whether the US gap survives firm characteristics (growth, size, ROA).
+That is the regression stage, not this one.
+
+**15 Nov · 9.5 Sectors and country × sector.** Sector medians differ by a factor of
+3–4. On EV/Sales the order is real estate (non-REIT) 4.5x, technology 3.9x and
+utilities 3.7x at the top, consumer cyclical 1.2x at the bottom. In the heat-map,
+**Japan and Korea sit below the global sector median in almost every sector**
+(0.4–0.7x). The low country medians are therefore not a sector-composition effect.
+Canada's basic materials sit at 2.4x the global sector median.
+*Next:* the country effect within sector is the descriptive counterpart of H1/H2:
+does it line up with corruption and disclosure?
+
+**15 Nov · 9.6 Subgroup splits.** Country fixed effects alone explain 8–10% of the
+variance of the log ratio, sector alone 11–12%, both together 18–19%. Adding five
+firm variables (size, ROA, growth, volatility, leverage) brings this to 29–35%.
+**Most variation is within country-sector cells.** By tercile, higher growth and
+higher volatility go with higher multiples (P/E: 15.5x in the low-volatility
+tercile vs 27.8x in the high one), and larger firms with lower ones. ROA is
+U-shaped for EV ratios.
+*Next:* the volatility pattern runs against the discount-rate story. It is
+probably growth firms being riskier, and needs the multivariate model.
+
+**15 Nov · 9.7 Data-quality sensitivity.** The price-window flags touch very few
+firms: 55 stale windows (43 with EV/Sales), 40 without an FX rate, 2 with too few
+days, 0 with a jump. In logs, the outlier treatment barely matters: mean log
+EV/Sales is 0.765 with no treatment and 0.751 after trimming 3/97. In levels it
+matters a lot: the mean goes from 15.8 to 3.3.
+*Next:* winsorise 1/99 as the main choice, trim 1/99 and 3/97 as robustness.
+
+**15 Nov · 9.8 Correlations and VIF.** Corruption (5-year average) vs ln GDP per
+capita correlates at 0.86 (52 countries). This is the same collinearity as in the
+annual design (0.859). VIFs are 5.6 for corruption and 4.8 for GDP with 5-year
+averages, and 4.3 / 4.3 with last values. Corruption vs disclosure is −0.13 across
+countries. Last values and 5-year averages correlate at 0.996–0.998, so the window
+choice is nearly immaterial for levels.
+*Next:* report corruption with and without GDP per capita (as pre-registered).

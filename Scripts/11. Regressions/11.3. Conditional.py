@@ -1,6 +1,6 @@
 """
 11.3. Conditional: the three exploratory interaction tests fixed in
-Docs/ANALYSIS_PLAN.md, Deviation 2, on the TTM samples.
+Docs/Anna's documents/Analysis plan.md, Deviation 2, on the TTM samples.
 
 What it does
     Each test adds one product term to a model of 11.1:
@@ -16,7 +16,7 @@ What it does
     first variable at the 10th and 90th percentile of the second.
 
 Reads:
-    Output/10. Estimation sample/10.2. Estimation samples.xlsx   (sheets EV_Sales, EV_EBITDA, PE)
+    Output/10. Estimation sample/10.2. Winsorise and transform.xlsx   (sheets EV_Sales, EV_EBITDA, PE)
 
 Produces:
     Output/11. Regressions/11.3. Conditional.xlsx
@@ -42,7 +42,7 @@ warnings.filterwarnings("ignore", message="covariance of constraints does not ha
 # ---------------------------------------------------------------------------
 # Configuration
 # ---------------------------------------------------------------------------
-IN_XLSX = "Output/10. Estimation sample/10.2. Estimation samples.xlsx"
+IN_XLSX = "Output/10. Estimation sample/10.2. Winsorise and transform.xlsx"
 OUT_DIR = "Output/11. Regressions"
 OUT_XLSX = f"{OUT_DIR}/11.3. Conditional.xlsx"
 OUT_RAW = f"{OUT_DIR}/11.3. Conditional raw.txt"

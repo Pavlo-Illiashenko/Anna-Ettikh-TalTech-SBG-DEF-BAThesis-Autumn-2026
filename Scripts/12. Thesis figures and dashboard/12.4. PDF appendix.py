@@ -9,7 +9,7 @@ What it does
     aggregates as the dashboard, 12.2; groups of at least ten firms).
 
 Reads:
-    Output/12. Thesis figures and dashboard/12.1. Figure 1.png ... Figure 4.png
+    Output/12. Thesis figures and dashboard/12.1. Thesis figures/Figure 1.png ... Figure 4.png
     Output/9. Descriptive statistics/9.4. Countries and regions/Fig 9.4.2 US vs Western Europe.png
     Output/9. Descriptive statistics/9.5. Sectors and country x sector/Fig 9.5.1 Sector medians.png
     Output/9. Descriptive statistics/9.6. Subgroup splits/Fig 9.6.1 Terciles.png
@@ -17,7 +17,7 @@ Reads:
     Output/12. Thesis figures and dashboard/12.2. Dashboard aggregates.json
 
 Produces:
-    Output/12. Thesis figures and dashboard/12.4. Online appendix - valuation multiples.pdf
+    Output/12. Thesis figures and dashboard/12.4. PDF appendix.pdf
 
 Run from the project folder:  python "Scripts/12. Thesis figures and dashboard/12.4. PDF appendix.py"
 """
@@ -35,13 +35,13 @@ from matplotlib.backends.backend_pdf import PdfPages
 # ---------------------------------------------------------------------------
 D12 = "Output/12. Thesis figures and dashboard"
 D9 = "Output/9. Descriptive statistics"
-OUT_PDF = f"{D12}/12.4. Online appendix - valuation multiples.pdf"
+OUT_PDF = f"{D12}/12.4. PDF appendix.pdf"
 AGG = f"{D12}/12.2. Dashboard aggregates.json"
 PAGES = [
-    (f"{D12}/12.1. Figure 1.png", "Figure A1. Distribution of valuation ratios (log scale)"),
-    (f"{D12}/12.1. Figure 2.png", "Figure A2. Valuation ratios by country: median and interquartile range"),
-    (f"{D12}/12.1. Figure 3.png", "Figure A3. EV/Sales by country and sector, relative to the sector's global median"),
-    (f"{D12}/12.1. Figure 4.png", "Figure A4. Tests of record: coefficients and 95% confidence intervals"),
+    (f"{D12}/12.1. Thesis figures/Figure 1.png", "Figure A1. Distribution of valuation ratios (log scale)"),
+    (f"{D12}/12.1. Thesis figures/Figure 2.png", "Figure A2. Valuation ratios by country: median and interquartile range"),
+    (f"{D12}/12.1. Thesis figures/Figure 3.png", "Figure A3. EV/Sales by country and sector, relative to the sector's global median"),
+    (f"{D12}/12.1. Thesis figures/Figure 4.png", "Figure A4. Tests of record: coefficients and 95% confidence intervals"),
     (f"{D9}/9.4. Countries and regions/Fig 9.4.2 US vs Western Europe.png", "Figure A5. US premium over Western Europe, raw and within sector"),
     (f"{D9}/9.5. Sectors and country x sector/Fig 9.5.1 Sector medians.png", "Figure A6. Sector medians"),
     (f"{D9}/9.6. Subgroup splits/Fig 9.6.1 Terciles.png", "Figure A7. Median ratio by tercile of firm characteristics"),

@@ -1,5 +1,5 @@
 """
-11.1. Baseline: the models and tests of record fixed in Docs/ANALYSIS_PLAN.md,
+11.1. Baseline: the models and tests of record fixed in Docs/Anna's documents/Analysis plan.md,
 on the TTM estimation samples.
 
 What it does
@@ -16,7 +16,7 @@ What it does
           + country fixed effects (firms with >= 2 analysts)   H2b test of record
 
     Country variables are the 5-year means 2021-2025 (disclosure: 2019), as set
-    in ANALYSIS_PLAN.md Deviation 3. The three tests of record also get a
+    in Analysis plan.md Deviation 3. The three tests of record also get a
     restricted wild cluster bootstrap p-value (Rademacher weights, 9,999 draws,
     fixed seed; Cameron, Gelbach & Miller 2008), which governs where it and the
     cluster p-value disagree. Each test is read by the rules of the plan.
@@ -29,7 +29,7 @@ What it does
     09_estimate.py), where it was checked against statsmodels to six decimals.
 
 Reads:
-    Output/10. Estimation sample/10.2. Estimation samples.xlsx   (sheets EV_Sales, EV_EBITDA, PE)
+    Output/10. Estimation sample/10.2. Winsorise and transform.xlsx   (sheets EV_Sales, EV_EBITDA, PE)
 
 Produces:
     Output/11. Regressions/11.1. Baseline.xlsx
@@ -62,7 +62,7 @@ warnings.filterwarnings("ignore", message="covariance of constraints does not ha
 # ---------------------------------------------------------------------------
 # Configuration
 # ---------------------------------------------------------------------------
-IN_XLSX = "Output/10. Estimation sample/10.2. Estimation samples.xlsx"
+IN_XLSX = "Output/10. Estimation sample/10.2. Winsorise and transform.xlsx"
 OUT_DIR = "Output/11. Regressions"
 OUT_XLSX = f"{OUT_DIR}/11.1. Baseline.xlsx"
 OUT_RAW = f"{OUT_DIR}/11.1. Baseline raw.txt"
@@ -147,7 +147,7 @@ def wild_cluster_p(y, X, codes, term, draws, seed=SEED):
 
 
 def reading(h, b, p, lo, hi):
-    """The rules in ANALYSIS_PLAN.md, 'How each hypothesis will be read'."""
+    """The rules in Analysis plan.md, 'How each hypothesis will be read'."""
     sig = p < 0.05
     if h in ("H1", "H2a"):
         if sig and b > 0:

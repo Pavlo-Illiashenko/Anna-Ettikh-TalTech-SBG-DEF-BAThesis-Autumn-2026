@@ -19,7 +19,7 @@ Reads:
     Output/12. Thesis figures and dashboard/12.2. Dashboard aggregates.json
 
 Produces:
-    Output/12. Thesis figures and dashboard/12.3. Valuation multiples atlas.html
+    Output/12. Thesis figures and dashboard/12.3. Dashboard page.html
 
 Run from the project folder:  python "Scripts/12. Thesis figures and dashboard/12.3. Dashboard page.py"
 """
@@ -30,7 +30,7 @@ import json
 # Configuration
 # ---------------------------------------------------------------------------
 IN_JSON = "Output/12. Thesis figures and dashboard/12.2. Dashboard aggregates.json"
-OUT_HTML = "Output/12. Thesis figures and dashboard/12.3. Valuation multiples atlas.html"
+OUT_HTML = "Output/12. Thesis figures and dashboard/12.3. Dashboard page.html"
 
 TEMPLATE = r"""<title>Valuation Multiples Atlas</title>
 <meta name="claude:viewport-fit-sides" content="cover">

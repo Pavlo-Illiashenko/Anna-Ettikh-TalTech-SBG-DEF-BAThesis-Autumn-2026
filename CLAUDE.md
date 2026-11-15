@@ -33,20 +33,30 @@ then **every later step in order**. Never patch an output by hand. Stage 9 onwar
 in seconds; a full rerun from an empty `Output/9…12` must give identical workbooks.
 
 ## Analysis integrity
-`Docs/ANALYSIS_PLAN.md` is the pre-registration (specifications, signs, readings). It is
+`Docs/Anna's documents/Analysis plan.md` is the pre-registration (specifications, signs, readings). It is
 never edited above its Deviations section; changes are appended as deviations **before**
 the affected results are run. Language: "is associated with", never causal.
 
 ## Where things are synced
 - **Code → GitHub**: Pavlo's repo (`origin`), branch `ttm-pipeline`. Push only when Anna
-  says so. Never commit `Input/`, `Output/` or licensed data.
-- **Data and documents → OneDrive** shared folder (manual upload; staged in `to_upload/`).
+  says so. Only `Scripts/`, the `.md` files in `Docs/`, this file, `requirements.txt` and
+  `.gitignore` are tracked; never `Input/`, `Output/` or licensed data.
+- **Data and documents → OneDrive** shared folder: this folder *is* the upload set; upload
+  `Input/`, `Output/`, `Docs/` and `Scripts/` stage by stage, same names as here.
 - Downloads on this Mac gets cleared: save incoming files to `_incoming/` instead.
 
-## Central documents (keep few; update in place, no dated copies)
-- `Docs/Pipeline overview.md` — what each stage does and why (Pavlo's, extended).
-- `Docs/Variable definitions - TTM sample.xlsx` — every variable and flag.
-- `Docs/Project log.md` — what changed, why, when.
-- `Docs/Insight log.md` — one entry per descriptive chart: finding → next question.
-- `Docs/ANALYSIS_PLAN.md`, `Docs/Variable rationale.xlsx`, `Docs/Defence Q&A.md`.
-- Status and next steps: `~/Thesis/ACTION_PLAN.md`; private handover: `HANDOFF.md`.
+## Documents — few, central, updated in place (no dated copies)
+`Docs/` holds the pipeline documents:
+- `Pipeline overview.md` — what each stage does and why (Pavlo's, extended to stage 12).
+- `Variable definitions - TTM sample.xlsx` — every variable and flag (Pavlo's).
+- `Project log.md` — what changed, why, when; its last section, *Descriptive findings*,
+  has one entry per descriptive chart.
+
+`Docs/Anna's documents/` holds the thesis documents, as in the shared folder:
+`Ettikh_draft.docx` (the current draft), `Ettikh_electronic_appendix.docx`,
+`Analysis plan.md` (the pre-registration), `Variable rationale.xlsx` (theory and expected
+signs), `Findings for supervisor.docx`, `Defence Q&A.md`; FY2025 material in
+`0. Archive FY2025/`.
+
+Anna's private workspace is `~/Thesis` (drafts with version history, notes, reference
+library, build tools): start there with `ACTION_PLAN.md` (status) and `HANDOFF.md`.

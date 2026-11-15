@@ -238,7 +238,7 @@ estimation sample; that is built in stage 10, once the sample rules are agreed.
 |---|---|---|---|
 | 10.1 Sample rules | 9.1; sample rules (Input) | Applies rules R1–R7 in order per ratio; a ledger that reconciles 8,418 firms to each sample; per-firm rule flags | EV/Sales 5,413, EV/EBITDA 5,030, P/E 5,468 firms |
 | 10.2 Winsorise and transform | 10.1; settings and market grouping (Input) | Winsorises 1/99 within each sample, logs the ratios; thesis sample tables | Regression-ready samples; descriptives, country table, correlations, VIF |
-| 11.1 Baseline | 10.2 | M1–M5 of `Docs/ANALYSIS_PLAN.md`, CR1 country clusters on t(G−1), wild cluster bootstrap for the tests of record, IQR magnitudes | Tests of record, coefficient tables, raw output |
+| 11.1 Baseline | 10.2 | M1–M5 of `Docs/Anna's documents/Analysis plan.md`, CR1 country clusters on t(G−1), wild cluster bootstrap for the tests of record, IQR magnitudes | Tests of record, coefficient tables, raw output |
 | 11.2 Robustness | 9.1, 10.1, 10.2 | Pre-registered checks plus the TTM additions of Deviation 3; slices with the bootstrap | Summary and long tables, raw output |
 | 11.3 Conditional | 10.2 | Exploratory interactions C1–C3 (Deviation 2) | Interaction table, raw output |
 | 11.4 Matching | 10.2 | Entropy balancing, cleaner vs more corrupt countries (illustrative) | Balance and results tables |
