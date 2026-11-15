@@ -34,3 +34,13 @@ one judgment table `Input/9. Descriptive statistics/Regions.xlsx`, outputs in
 
 Findings pack: `Docs/Findings for supervisor - descriptive statistics.docx`, built
 by `~/Thesis/tools/build_findings_pack.js`.
+
+**16 Nov · Restructure finished (C1, C5); audit (C3, partial).** Old FY2025 scripts and
+`mapping/` moved to `Scripts/0. Archive/`, old docs to `Docs/Anna's documents/`, the
+pre-registration to `Docs/ANALYSIS_PLAN.md` (git history kept), caches and `data/` to
+`Output/0. Archive/`. New `.gitignore` keeps `Input/`, `Output/` and all data out of git.
+`CLAUDE.md` written. Audit: Pavlo's `Scripts/1–8` and `Input/` are not on this Mac, so
+only the stage-8 logs could be audited: every step reads 8,418 firms and the counts chain
+(7,546 share counts → 7,511 market caps → 7,479 EV/Sales; 38 Input fixes = 35 + 3
+applied). Script-level audit (headers, relative paths, imports) to do when the scripts
+arrive.

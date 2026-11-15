@@ -1,21 +1,27 @@
+# Only code and documentation go to GitHub. Data travels via OneDrive.
+# Licensed raw data (Yahoo Finance replies, World Bank downloads) must never be committed.
+Input/
+Output/
+_incoming/
+to_upload/
+
+# Environment and tooling
 .venv/
-output/
-cache/
-cache_search/
-cache_annual/
-cache_prices/
-data/
 __pycache__/
 *.pyc
+.DS_Store
+.env
+.idea/
+node_modules/
+package-lock.json
+
+# Data and office files anywhere else
 *.csv
 *.xlsx
 *.docx
-.DS_Store
-.env
-memo/node_modules/
-memo/package-lock.json
-memo/*.pdf
-to_upload/
+*.pdf
+*.png
+*.tar.gz
 
 # Working notes - private, not for the shared repo
 HANDOFF.md
@@ -27,6 +33,6 @@ LITERATURE_PLAN.md
 OPACITY_MEASURE.md
 SOURCES.md
 
-# The mapping layer IS the sample definition - it must be version-controlled.
-!mapping/
-!mapping/*.csv
+# The old pipeline's mapping layer was its sample definition; it stays versioned (archived).
+!Scripts/0. Archive/mapping/
+!Scripts/0. Archive/mapping/*.csv
