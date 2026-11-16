@@ -44,7 +44,7 @@ and reads its judgment calls, if any, from `Input/4. Download prices/`):
 | 12. Thesis figures and dashboard | thesis figures, aggregates-only dashboard, PDF appendix | Anna |
 
 `Scripts/0. Archive/` keeps Anna's earlier fiscal-year pipeline for reference; it is not
-part of this pipeline. Stage 1–8 scripts live in the shared folder.
+part of this pipeline.
 
 ## Documents
 

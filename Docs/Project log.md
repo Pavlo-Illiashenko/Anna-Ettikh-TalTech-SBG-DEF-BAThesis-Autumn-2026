@@ -124,6 +124,14 @@ automated collection as a data limitation in Ch. 2. Not legal advice.
 - **GitHub** holds the code and its documentation only; the Word and Excel documents,
   the defence Q&A and the problem/hypotheses note travel via OneDrive.
 
+**16 Nov · Stage 1–8 scripts and inputs received; audit done (C3).** Pavlo's 28 scripts
+(`Scripts/1–8`) and the Input tables (`Input/0–2, 6–8`) are now in the project, and the
+stage 1 and 7 outputs too. Audit against the conventions of the Pipeline overview: every
+script opens with a full description (186–658 words) and names what it reads and
+produces; none uses an absolute path or imports another script; every library they import
+is in `requirements.txt`. Pavlo's copy of `Scripts/0. Archive` matches ours apart from
+Windows line endings and today's relative-path fix in `config.py`.
+
 ---
 
 ## Descriptive findings (stage 9)
