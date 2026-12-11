@@ -232,30 +232,38 @@ estimation sample; that is built in stage 10, once the sample rules are agreed.
 | 9.7 Data-quality sensitivity | 9.1 | Firms per flag; five outlier treatments compared; missing balance sheets by country | Tables |
 | 9.8 Correlations and VIF | 9.1 | Correlations (firm- and country-level); VIFs for three windows of the macro variables | Tables |
 
-### 10–12. Estimation sample, regressions, thesis figures and dashboard (added 16 November 2026)
+### 10–12. Final sample, regressions, thesis figures and dashboard (16 November 2026, changed 11 December: Deviation 4)
 
 | Step | Takes | Does | Produces |
 |---|---|---|---|
-| 10.1 Sample rules | 9.1; sample rules (Input) | Applies rules R1–R7 in order per ratio; a ledger that reconciles 8,418 firms to each sample; per-firm rule flags | EV/Sales 5,413, EV/EBITDA 5,030, P/E 5,468 firms |
-| 10.2 Winsorise and transform | 10.1; settings and market grouping (Input) | Winsorises 1/99 within each sample, logs the ratios; thesis sample tables | Regression-ready samples; descriptives, country table, correlations, VIF |
-| 11.1 Baseline | 10.2 | M1–M5 of `Docs/Anna's documents/Analysis plan.md`, CR1 country clusters on t(G−1), wild cluster bootstrap for the tests of record, IQR magnitudes | Tests of record, coefficient tables, raw output |
+| 10.1 Sample rules | 9.1; sample rules (Input) | One final sample for all ratios: rules R3, R0, R1, R4–R7 on the firm; flow with index weight that reconciles 8,418 firms | 5,440 firms, 31 countries; EV/Sales 5,413, EV/EBITDA 5,030, P/E 4,555 |
+| 10.2 Winsorise and transform | 10.1; settings and market grouping (Input) | Winsorises every variable once at 1/99 on the final sample, logs the ratios | Sheet Sample and one sheet per ratio; descriptives, country table, correlations, VIF |
+| 10.3 Country comparison | 10.2 | Raw median, sector-reweighted median and adjusted gap to the US per country; robust (HC1) intervals | Countries, Steps, Country x sector, Correlations; raw output |
+| 11.1 Baseline | 10.2 | M1–M5 of `Docs/Anna's documents/Analysis plan.md`, CR1 country clusters on t(G−1), wild cluster bootstrap for the tests of record, one-SD effects, residualised corruption | Tests of record, coefficient tables, raw output |
 | 11.2 Robustness | 9.1, 10.1, 10.2 | Pre-registered checks plus the TTM additions of Deviation 3; slices with the bootstrap | Summary and long tables, raw output |
 | 11.3 Conditional | 10.2 | Exploratory interactions C1–C3 (Deviation 2) | Interaction table, raw output |
-| 11.4 Matching | 10.2 | Entropy balancing, cleaner vs more corrupt countries (illustrative) | Balance and results tables |
-| 12.1 Thesis figures | 9.x, 11.1 | Figures 1–4 at print size, captions | PNGs, caption sheet |
+| 11.4 Matching | 10.2 | Entropy balancing (illustrative; not reported in the thesis since December) | Balance and results tables |
+| 11.5 Later prices and balance sheets | 10.1, 10.2 | Downloads closes 1 Jul–26 Oct 2026 and the balance sheets of firms without one at the end (run 11 Dec 2026) | Raw files, never published |
+| 11.6 Timing and balance sheet checks | 9.1, 10.1, 10.2, 11.5, archive | Later price window, latest balance sheet, September dispersion, strict test for all country variables | Results, raw output |
+| 12.1 Thesis figures | 10.2, 10.3 | Figures 1–5 at print size, captions; all from the final sample | PNGs, caption sheet |
 | 12.2 Dashboard aggregates | 9.1, 9.4, 9.6 | Group statistics only, with an automated disclosure test (n ≥ 10, no firm fields) | JSON |
 | 12.3 Dashboard page | 12.2 | Self-contained HTML atlas | HTML (published privately) |
 | 12.4 PDF appendix | 12.1, 9.x, 12.2 | The same views as a static document | PDF |
 
 ## Where to pick up
 
+**Update 11 December 2026: the supervisor's feedback of 23 November and the
+questions of the pre-defence are built in** (one final sample, country comparison,
+one-SD effects, residualised corruption, later prices, latest balance sheet); see
+the 11 Dec entry in `Docs/Project log.md`. Steps 12.2–12.4 (dashboard, PDF) still
+show the November sample.
+
 **Update 15 November 2026: the descriptive analysis is done (stage 9).** Its
-findings and the provisional sample rules are in `Docs/Findings for supervisor -
-descriptive statistics.docx`, and the reasoning per chart is in `Docs/Insight
-log.md`. The largest open data question it found: **India loses 521 of 561 firms**
+findings and the provisional sample rules are in `Docs/Anna's documents/Findings for
+supervisor.docx`, and the reasoning per chart is in the *Descriptive findings*
+section of `Docs/Project log.md`. The largest open data question it found: **India loses 521 of 561 firms**
 because Indian firms publish balance sheets only half-yearly, so none is dated at
-the end of the twelve months. Next is stage 10 (estimation sample), once the rules
-below are agreed.
+the end of the twelve months.
 
 **The TTM sample is complete** through step 8.11. The next stage is the
 estimation sample and the descriptive analysis: the sample rules (financial

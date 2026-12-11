@@ -15,7 +15,8 @@ What it does
                         statement currency (listing outside the reporting home;
                         Deviation 3)
       trimmed 1/99      ratio trimmed instead of winsorised
-      financials        financial firms and REITs in the EV/Sales and EV/EBITDA samples
+      financials        financial firms and REITs back in (out of every ratio since
+                        Deviation 4)
       slices            developed / emerging markets only; each market group
                         left out; each sector alone (Deviation 1), with the wild
                         cluster bootstrap p-value because several have few clusters
@@ -199,22 +200,24 @@ def multilevel(d, dv):
 
 
 def rebuild(firm, flags, ratio, q, min_firms=20, skip=(), r6_cols=None):
-    """A sample with one rule changed: R1-R6 flags from 10.1 (minus `skip`), R6 optionally
-    re-evaluated on other columns, R7 re-applied, then winsorised within the sample (as 10.2)."""
+    """The one final sample with one rule changed: flags of 10.1 (minus `skip`), R6 optionally
+    re-evaluated on other columns, R7 re-applied, every variable winsorised once on the rebuilt
+    sample (as 10.2), then the firms that have the ratio."""
     ok = pd.Series(True, index=firm.index)
-    for k in ("R1", "R2", "R3", "R4", "R5", "R6"):
+    for k in ("R3", "R0", "R1", "R4", "R5", "R6"):
         if k in skip:
             continue
         if k == "R6" and r6_cols is not None:
             ok &= firm[r6_cols].notna().all(axis=1)
         else:
-            ok &= flags[f"pass_{k}_{ratio}"] == 1
+            ok &= flags[f"pass_{k}"] == 1
     counts = firm.loc[ok, "iso3"].value_counts()
     ok &= firm["iso3"].map(counts).ge(min_firms)
     s = firm[ok].copy()
-    s["ln_dv"] = np.log(s[ratio].clip(s[ratio].quantile(q), s[ratio].quantile(1 - q)))
     for c in WINSORISED:
         s[c] = s[c].clip(s[c].quantile(q), s[c].quantile(1 - q))
+    s = s[s[ratio] > 0].copy()
+    s["ln_dv"] = np.log(s[ratio].clip(s[ratio].quantile(q), s[ratio].quantile(1 - q)))
     return s
 
 
@@ -238,17 +241,18 @@ def main():
         rows += multilevel(b, dv)
         for k in (10, 30):
             rows += tests(rebuild(firm, flags, ratio, q, min_firms=k), dv, f"min {k} firms per country")
-        rows += tests(b[b["iso3"] != "CHN"], dv, "without China")
-        rows += tests(b[b["iso3"] != "USA"], dv, "without the United States")
+        rows += tests(b[b["iso3"] != "CHN"], dv, "without China", wcb=True)
+        rows += tests(b[b["iso3"] != "USA"], dv, "without the United States", wcb=True)
         rows += tests(b[b["diff_ccy"] == 0], dv, "without firms listed outside their reporting currency (check 4 proxy)")
         for lo_q, name in ((0.01, "trimmed 1/99 instead of winsorised"), (0.03, "trimmed 3/97 instead of winsorised")):
             lo, hi = b["ratio_raw"].quantile(lo_q), b["ratio_raw"].quantile(1 - lo_q)
             t = b[b["ratio_raw"].between(lo, hi)].copy()
             t["ln_dv"] = np.log(t["ratio_raw"])
             rows += tests(t, dv, name)
-        if ratio != "pe":
-            rows += tests(rebuild(firm, flags, ratio, q, min_firms, skip=("R3",)), dv,
-                          "financials and REITs included")
+        check = rebuild(firm, flags, ratio, q, min_firms)
+        assert len(check) == len(b) and abs(np.sort(check["ln_dv"]) - np.sort(b["ln_dv"])).max() < 1e-8, \
+            "rebuild() does not reproduce the final sample"
+        rows += tests(rebuild(firm, flags, ratio, q, min_firms, skip=("R3",)), dv, "financials and REITs included")
         rows += tests(rebuild(firm, flags, ratio, q, min_firms, skip=("R4",)), dv, "price-flagged firms included")
         last_models = {m: f for m, f in MODELS.items()}
         for a5, last in LAST.items():
@@ -295,7 +299,8 @@ def main():
     sig = r[(r.p < 0.05) & (r.check != "baseline")]
     log(f"\nEstimates with cluster p < 0.05 (excluding baseline): {len(sig)} of {len(r[r.check != 'baseline'])}")
     if r["p_wcb"].notna().any():
-        log(f"Slices with wild bootstrap p < 0.05: {int((r['p_wcb'] < 0.05).sum())} of {int(r['p_wcb'].notna().sum())}")
+        log(f"Estimates with a wild bootstrap p < 0.05: {int((r['p_wcb'] < 0.05).sum())} of {int(r['p_wcb'].notna().sum())}")
+        log(r[r["p_wcb"] < 0.05][["check", "hypothesis", "dv", "coef", "p", "p_wcb"]].round(3).to_string(index=False))
 
     with pd.ExcelWriter(OUT_XLSX) as xl:
         wide.to_excel(xl, sheet_name="01_summary")

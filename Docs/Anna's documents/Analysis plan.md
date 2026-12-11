@@ -183,3 +183,66 @@ India: 521 of 561 Indian firms have no balance sheet dated at the end of the twe
 (half-yearly reporting), so India enters with 40 firms at most; whether half-yearly
 reporters may use an earlier balance sheet is open with the supervisor. If that changes,
 stage 8 onward is rerun and recorded here as a further deviation.
+
+**4. One final sample, country comparison, and two checks asked for at the pre-defence
+(2026-12-11, written before any of the new results below were produced by the pipeline).**
+Sources: the supervisor's feedback of 23 November 2026 and the pre-defence discussion of
+27 November 2026. Hypotheses, predicted signs, models M1–M5, the inference for the tests of
+record and the reading rules are **unchanged**.
+
+*Seen before this was written:* in an exploratory in-memory run on 11 December, P/E without
+financial firms, the residual version of M3, the EV/Sales country gaps and the September
+dispersion snapshot. *Not seen:* the later price window and the earlier-balance-sheet
+results.
+
+| Item | Until now | From now on |
+|---|---|---|
+| Sample | one sample per ratio; financial firms and REITs kept for P/E | **one final sample**: no financial firms or REITs for any ratio; a firm needs at least one usable ratio; a ratio can be missing for a firm that stays in; the 20-firm minimum is counted once, on the final sample |
+| Winsorising | within each ratio's sample | each variable once, at 1/99, on the final sample |
+| Tables and figures | figures from the sample before the country minimum | every table and figure from the final winsorised sample |
+| Country comparison | raw medians; US vs Western Europe | per country: raw median, sector-reweighted median (sector mix of the final sample), and the gap to US firms from ln ratio = country dummies + sector + size, leverage, ROA, growth + timing dummies, as exp(b) − 1 |
+| Economic size | interquartile move | one-standard-deviation move, exp(b × SD) − 1 |
+
+*Confidence intervals of the country gaps.* The supervisor asked for country-clustered
+errors. A country dummy is constant within its own cluster and zero elsewhere, so the
+residuals of that cluster sum to zero and the clustered variance of its coefficient is
+artificially small. The gaps are therefore reported with heteroskedasticity-robust (HC1)
+intervals; the clustered errors are written next to them in the output.
+
+*Residualised corruption.* Control of corruption is regressed on ln GDP per capita across
+the countries of the sample and the residual replaces it in M3 and M4. Because ln GDP per
+capita stays in the model, the coefficient of the residual equals the M3/M4 coefficient of
+corruption exactly; only the GDP coefficient changes. It is reported as an explanation of
+what M3 estimates, not as an additional test.
+
+*New checks (the tests of record stay the tests of record whatever these show):*
+- **Later price window.** Firms with twelve months ending in June 2026, priced at the
+  average close from 1 September to 26 October 2026 instead of July–August, with the
+  exchange rates of the same days. Most results are published by then.
+- **Latest balance sheet.** Firms without a balance sheet at the end of the twelve months
+  use the latest one dated up to six months earlier, with its share count, debt, cash and
+  assets. A share count more than 25% away from Yahoo's own count is not used (the rule of
+  step 8.4).
+- **September dispersion.** M5 with the analyst targets collected on 22–23 September 2026,
+  and the correlation of the two snapshots.
+
+*Reporting.* The thesis text reports seven checks (later price window, latest balance sheet,
+without the United States, without China, latest country values, multilevel model, developed
+and emerging markets separately). All earlier checks are still run, stay in the output of
+11.2, and the thesis says that they were run and what they show. Entropy balancing (11.4)
+is left out of the thesis, subject to the supervisor's agreement.
+
+*Added on 11 December 2026 after the results above were seen (exploratory, not a test of
+record):* M2 with ln GDP per capita in place of control of corruption, with the strict (wild
+cluster bootstrap) p-value for every country variable of M2 and M3. Reason: the strict test
+had only been applied to the hypothesis variables. In M3 ln GDP per capita is significant in
+the ordinary test but not in the strict one (p = 0.13 / 0.48 / 0.30), so the two overlapping
+variables must be judged by the same standard. Result: each of the two is significant in the
+strict test when it stands alone, for all three ratios, and neither is when both are in the
+model. The latest-balance-sheet check was also repeated without India, to see whether India
+explains it.
+
+*Results of the new checks.* Later price window: every reading unchanged. Latest balance
+sheet (5,440 → 6,092 firms, India 21 → 468): H1 and H2b unchanged; the disclosure coefficient
+becomes significantly negative in the strict test for EV/Sales and P/E (opposite to H2a).
+September dispersion: H2b unchanged; the two snapshots correlate at 0.92.

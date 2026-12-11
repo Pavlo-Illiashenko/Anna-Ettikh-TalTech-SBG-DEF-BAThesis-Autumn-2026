@@ -55,7 +55,7 @@ the affected results are run. Language: "is associated with", never causal.
   has one entry per descriptive chart.
 
 `Docs/Anna's documents/` holds the thesis documents, as in the shared folder:
-`Ettikh_draft.docx` (the current draft), `Ettikh_electronic_appendix.docx`,
+`Ettikh_draft.docx` (the draft last shared with Pavlo; the newest version is in `~/Thesis/drafts/`), `Ettikh_electronic_appendix.docx`,
 `Analysis plan.md` (the pre-registration), `Variable rationale.xlsx` (theory and expected
 signs), `Findings for supervisor.docx`, `Defence Q&A.md`; FY2025 material in
 `0. Archive FY2025/`.

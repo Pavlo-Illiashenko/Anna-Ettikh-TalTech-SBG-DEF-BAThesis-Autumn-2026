@@ -178,7 +178,7 @@ def wide_table(long, stats):
 def main():
     draws = int(sys.argv[sys.argv.index("--draws") + 1]) if "--draws" in sys.argv else DRAWS
     os.makedirs(OUT_DIR, exist_ok=True)
-    long, stats, record, raw, mag = [], [], [], [], []
+    long, stats, record, raw, mag, residual = [], [], [], [], [], []
     for dv, sheet in DVS.items():
         d = pd.read_excel(IN_XLSX, sheet_name=sheet)
         for m, rhs in MODELS.items():
@@ -206,9 +206,33 @@ def main():
                 if vm == m and var in res.params:
                     used = d.loc[y.index, var]
                     iqr = used.quantile(0.75) - used.quantile(0.25)
-                    b = res.params[var]
-                    mag.append({"dv": dv, "variable": var, "model": m, "coef": b, "p": res.pvalues[var],
+                    sd = used.std()
+                    b, lo, hi = res.params[var], ci.loc[var, 0], ci.loc[var, 1]
+                    mag.append({"dv": dv, "variable": var, "model": m, "coef": b, "p": res.pvalues[var], "sd": sd,
+                                "effect_of_1sd_pct": 100 * (np.exp(b * sd) - 1),
+                                "ci_low_1sd_pct": 100 * (np.exp(lo * sd) - 1),
+                                "ci_high_1sd_pct": 100 * (np.exp(hi * sd) - 1),
                                 "iqr": iqr, "effect_of_iqr_move_pct": 100 * (np.exp(b * iqr) - 1)})
+        # Residualised corruption (Deviation 4): the part of corruption that income does not explain
+        cty = d.groupby(CLUSTER)[["corruption_avg5", "ln_gdppc_avg5"]].first()
+        slope, const = np.polyfit(cty["ln_gdppc_avg5"], cty["corruption_avg5"], 1)
+        d["corruption_residual"] = d["corruption_avg5"] - const - slope * d["ln_gdppc_avg5"]
+        r_country = cty["corruption_avg5"].corr(cty["ln_gdppc_avg5"])
+        for m in ("M3", "M4"):
+            res, y, X, codes = ols(MODELS[m].replace("corruption_avg5", "corruption_residual"), d)
+            ci = res.conf_int()
+            same = next(x for x in long if x["dv"] == dv and x["model"] == m and x["term"] == "corruption_avg5")
+            assert abs(same["coef"] - res.params["corruption_residual"]) < 1e-8, "must equal the coefficient of corruption"
+            residual.append({"dv": dv, "model": m, "countries": len(cty), "corr_corruption_gdp": r_country,
+                             "share_of_corruption_explained_by_gdp": r_country ** 2,
+                             "coef_residual": res.params["corruption_residual"],
+                             "se": res.bse["corruption_residual"], "p": res.pvalues["corruption_residual"],
+                             "ci_low": ci.loc["corruption_residual", 0], "ci_high": ci.loc["corruption_residual", 1],
+                             "coef_ln_gdppc": res.params["ln_gdppc_avg5"], "se_ln_gdppc": res.bse["ln_gdppc_avg5"],
+                             "p_ln_gdppc": res.pvalues["ln_gdppc_avg5"],
+                             "coef_ln_gdppc_with_corruption": next(
+                                 x["coef"] for x in long if x["dv"] == dv and x["model"] == m and x["term"] == "ln_gdppc_avg5")})
+            raw.append(f"{'=' * 78}\n{dv} - {m} residual corruption\n{'=' * 78}\n{res.summary()}\n")
         log(f"{dv}: fitted M1-M5")
 
     long, stats, record, mag = pd.DataFrame(long), pd.DataFrame(stats), pd.DataFrame(record), pd.DataFrame(mag)
@@ -217,8 +241,13 @@ def main():
     log(f"\nTESTS OF RECORD (wild cluster bootstrap, {draws} draws)")
     log(record[["hypothesis", "dv", "coef", "se", "p_cluster", "p_wild_bootstrap", "ci_low", "ci_high", "n",
                 "clusters", "reading"]].round(4).to_string(index=False))
-    log("\nMagnitudes (IQR move, % change in the multiple):")
-    log(mag.pivot(index="variable", columns="dv", values="effect_of_iqr_move_pct").round(1).to_string())
+    log("\nEconomic size: % change in the multiple for a one-standard-deviation move [95% CI]:")
+    cell = mag.apply(lambda x: f"{x.effect_of_1sd_pct:+.1f} [{x.ci_low_1sd_pct:+.1f}; {x.ci_high_1sd_pct:+.1f}]", axis=1)
+    log(mag.assign(v=cell).pivot(index="variable", columns="dv", values="v").to_string())
+    residual = pd.DataFrame(residual)
+    log("\nResidualised corruption (same coefficient as corruption by construction; the GDP coefficient changes):")
+    log(residual[["dv", "model", "corr_corruption_gdp", "coef_residual", "se", "p", "coef_ln_gdppc", "se_ln_gdppc",
+                  "p_ln_gdppc", "coef_ln_gdppc_with_corruption"]].round(3).to_string(index=False))
     log("\nModel statistics:")
     log(stats.pivot(index="model", columns="dv", values="adj_r2").round(3).to_string())
 
@@ -228,6 +257,7 @@ def main():
         stats.round(4).to_excel(xl, sheet_name="03_model_stats", index=False)
         long.round(6).to_excel(xl, sheet_name="04_all_terms", index=False)
         mag.round(4).to_excel(xl, sheet_name="05_magnitudes", index=False)
+        residual.round(4).to_excel(xl, sheet_name="06_residual_corruption", index=False)
     with open(OUT_RAW, "w", encoding="utf-8") as fh:
         fh.write("\n".join(raw))
     log(f"\nWrote: {OUT_XLSX}; {OUT_RAW}")

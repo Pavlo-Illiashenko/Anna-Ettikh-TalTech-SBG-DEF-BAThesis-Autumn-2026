@@ -132,6 +132,44 @@ produces; none uses an absolute path or imports another script; every library th
 is in `requirements.txt`. Pavlo's copy of `Scripts/0. Archive` matches ours apart from
 Windows line endings and today's relative-path fix in `config.py`.
 
+**23 Nov · Supervisor feedback on the 16 Nov draft and findings pack.** No pipeline change
+yet; the draft text was revised the same day. Changes requested for the analysis:
+- **One final sample** for all three ratios: financial firms and REITs excluded from P/E
+  too; a firm stays in when one ratio is NA; winsorise on that sample. Every table and
+  figure comes from it (the figures still use the raw sample).
+- **Cross-country comparison:** sector-reweighted medians for every country, with the
+  sector mix of the whole final sample as the reference; and the regression of stage 9.6
+  (country and sector dummies plus size, leverage, ROA, growth) on the final sample, with
+  the United States as the omitted country, reporting exp(b) − 1 with country-clustered
+  confidence intervals. One table puts raw median, reweighted median and adjusted gap side
+  by side; one figure plots the adjusted gap against control of corruption.
+- **H1:** control of corruption residualised on ln GDP per capita, in place of corruption
+  in M3 and M4.
+- **Economic significance** per one standard deviation, exp(b · SD) − 1.
+
+These are changes after results exist, so they go into the Analysis plan as a deviation
+before they are run.
+
+**11 Dec · One final sample, country comparison, pre-defence checks (Deviation 4).** Answers
+the supervisor's feedback of 23 Nov (P1–P7) and the pre-defence of 27 Nov.
+- **Sample:** one sample for all ratios, financial firms and REITs out of P/E too: 5,440 firms,
+  31 countries. EV/Sales and EV/EBITDA keep their firms; P/E 5,468 → 4,555. All nine readings
+  unchanged.
+- **10.3 Country comparison:** firms in 27 of 30 countries below comparable US firms on EV/Sales,
+  median gap −34%, Japan −63%. The spread of country effects hardly shrinks (0.34 → 0.31 → 0.30).
+  Clustered errors are about half the robust ones for country dummies, so robust ones are used.
+- **11.6, later prices (1 Sep–26 Oct):** 5,137 firms; the new download reproduces the saved
+  July–August averages for 5,132 of 5,141 firms within 2%. Nothing changes.
+- **11.6, latest balance sheet:** 6,092 firms, India 21 → 468. H1 and H2b unchanged; the
+  disclosure coefficient becomes significantly negative for EV/Sales and P/E, because of India.
+- **Found while checking:** in M3 ln GDP per capita is significant only in the ordinary test.
+  Income alone and corruption alone each pass the strict test; together neither does. The text
+  now says this. The old draft's "24.6% of the sample" for the four countries with Doing
+  Business irregularities was wrong: it is 34.3% (China alone 32.8%).
+- **Not rebuilt:** 12.2–12.4 (dashboard, PDF appendix) still show the November sample. They are
+  not part of the thesis.
+- Committed locally on branch `ttm-pipeline`; not pushed.
+
 ---
 
 ## Descriptive findings (stage 9)

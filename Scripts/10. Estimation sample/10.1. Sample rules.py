@@ -1,28 +1,28 @@
 """
-10.1. Sample rules: build the estimation sample of each valuation ratio from the
-firm table, rule by rule, and count what every rule costs.
+10.1. Sample rules: build the one final sample of the thesis from the firm
+table, rule by rule, and count what every rule costs.
 
 What it does
     The rules are judgment calls and live in Input/10. Estimation sample/Sample
-    rules.xlsx (sheet Rules), each with its reason and source; they were set on
-    the numbers of stage 9 and are provisional until confirmed with the
-    supervisor. This step applies them in their order to every ratio:
+    rules.xlsx (sheet Rules), each with its reason and source. Since Deviation 4
+    of the analysis plan there is ONE sample for all three ratios. The rules are
+    applied to the firm, in this order:
 
-      R1 ratio exists           R5 firm controls and sector present
-      R2 ratio > 0              R6 country variables present
-      R3 not financial / REIT   R7 at least N firms in the country (applied last,
-         (EV ratios only)          counted on the firms that pass R1-R6)
+      R3 not a financial firm or REIT
+      R0 balance sheet at the end of the twelve months
+      R1 at least one usable (positive) ratio
       R4 no price-window flag
+      R5 firm controls and sector present
+      R6 country variables present
+      R7 at least N firms in the country (last, counted on firms passing the rest)
 
-    Each firm is counted under the first rule it fails (the sample-flow ledger),
-    and the ledger must add up from 8,418 firms to each sample. For every firm
-    and ratio it also records which rules it passes, so that the robustness
-    checks of stage 11 can rebuild a sample with one rule changed without
-    repeating this logic.
+    A firm in the sample can lack a ratio; that ratio is then empty and the firm
+    stays in. The regression of a ratio uses the sample firms that have it.
 
-    It compares the firms kept with the firms lost after R1 (they have the
-    ratio but not the sample) on observable characteristics, as evidence on
-    whether attrition is selective.
+    Each firm is counted under the first rule it fails, with its index weight, so
+    the flow adds up from 8,418 firms to the sample. Every flag is also saved per
+    firm, so that the checks of stage 11 can rebuild the sample with one rule
+    changed.
 
 Reads:
     Output/9. Descriptive statistics/9.1. Firm table.xlsx       (sheet Firms)
@@ -30,11 +30,12 @@ Reads:
 
 Produces:
     Output/10. Estimation sample/10.1. Sample rules.xlsx
-        Ledger             ratio x rule: firms removed, remaining, weight remaining
-        Flow               the ledger as rule x ratio (firms removed), for the thesis table
-        Firms              symbol x ratio: pass_R1..R6, in_sample (1/0)
-        Firms per country  country x ratio: firms in the sample
-        Retained vs lost   ratio x variable: mean of firms kept vs lost after R1
+        Flow               rule: firms and index weight removed and remaining
+        Ratios             ratio: firms, countries and index weight in the sample with it
+        Firms              symbol: pass_R0..R7, in_sample, usable_<ratio>, in_sample_<ratio>
+        Firms per country  country: firms in the sample and with each ratio
+        Coverage           country: twelve-month firms, without a balance sheet, in the sample
+        Kept vs lost       variable: mean and median of firms kept and lost
         Summary
     Output/10. Estimation sample/10.1. Sample rules log.txt
 
@@ -73,90 +74,99 @@ def columns(value):
     return [c.strip() for c in str(value).split(",") if c.strip()]
 
 
-def passes(df, ratio, rules):
-    """1/0 per firm for R1-R6 of one ratio (each rule on its own, not cumulative)."""
-    v = rules.set_index("rule_id")
-    applies = {rid: (v.loc[rid, "applies_to"] == "all" or ratio in columns(v.loc[rid, "applies_to"]))
-               for rid in v.index}
-    p = pd.DataFrame(index=df.index)
-    p["R1"] = df[ratio].notna()
-    p["R2"] = df[ratio] > float(v.loc["R2", "value"])
-    p["R3"] = ~(df[columns(v.loc["R3", "value"])] == 1).any(axis=1) if applies["R3"] else True
-    p["R4"] = ~(df[columns(v.loc["R4", "value"])] == 1).any(axis=1) if applies["R4"] else True
-    p["R5"] = df[columns(v.loc["R5", "value"])].notna().all(axis=1)
-    p["R6"] = df[columns(v.loc["R6", "value"])].notna().all(axis=1)
-    return p.astype(int)
-
-
 def main():
     os.makedirs(OUT_DIR, exist_ok=True)
     df = pd.read_excel(IN_XLSX, sheet_name="Firms")
-    rules = pd.read_excel(RULES_XLSX, sheet_name="Rules").sort_values("order")
+    rules = pd.read_excel(RULES_XLSX, sheet_name="Rules").dropna(subset=["rule_id"]).sort_values("order")
     assert len(df) == EXPECTED_FIRMS, len(df)
-    min_firms = int(rules.set_index("rule_id").loc["R7", "value"])
-    log(f"Firms: {len(df):,}; rules: {', '.join(rules['rule_id'])}; minimum firms per country: {min_firms}")
+    v = rules.set_index("rule_id")["value"]
+    min_firms = int(v["R7"])
+    log(f"Firms: {len(df):,}; rules in order: {', '.join(rules['rule_id'])}; minimum firms per country: {min_firms}")
+
+    usable = pd.DataFrame({r: df[r] > float(v["R1"]) for r in RATIOS})
+    p = pd.DataFrame(index=df.index)
+    p["R3"] = ~(df[columns(v["R3"])] == 1).any(axis=1)
+    p["R0"] = df[v["R0"]] == 1
+    p["R1"] = usable.any(axis=1)
+    p["R4"] = ~(df[columns(v["R4"])] == 1).any(axis=1)
+    p["R5"] = df[columns(v["R5"])].notna().all(axis=1)
+    p["R6"] = df[columns(v["R6"])].notna().all(axis=1)
+    before7 = p.all(axis=1)
+    p["R7"] = before7 & df["iso3"].map(df.loc[before7, "iso3"].value_counts()).ge(min_firms)
+    insample = p["R7"]
+
+    w = df["weight_pct"].fillna(0)
+    remaining = pd.Series(True, index=df.index)
+    flow = [{"rule_id": "-", "rule": "firms in the twelve-month sample", "removed": 0, "weight_removed": 0.0,
+             "remaining": len(df), "weight_remaining": w.sum()}]
+    for _, rule in rules.iterrows():
+        keep = remaining & p[rule["rule_id"]]
+        out = remaining & ~keep
+        flow.append({"rule_id": rule["rule_id"], "rule": rule["rule"], "removed": int(out.sum()),
+                     "weight_removed": w[out].sum(), "remaining": int(keep.sum()), "weight_remaining": w[keep].sum()})
+        remaining = keep
+    flow = pd.DataFrame(flow)
+    assert remaining.equals(insample)
+    assert flow["removed"].sum() + int(insample.sum()) == EXPECTED_FIRMS
+    assert abs(flow["weight_removed"].sum() + w[insample].sum() - w.sum()) < 1e-6
+    log("\nSample flow (each firm under the first rule it fails):")
+    log(flow.round(2).to_string(index=False))
 
     firms = df[["symbol", "iso3", "country"]].copy()
-    ledger, retained = [], []
+    for k in p.columns:
+        firms[f"pass_{k}"] = p[k].astype(int)
+    firms["in_sample"] = insample.astype(int)
+    ratios = []
     for r, label in RATIOS.items():
-        p = passes(df, r, rules)
-        before7 = p.all(axis=1)
-        counts = df.loc[before7, "iso3"].value_counts()
-        p["R7"] = (before7 & df["iso3"].map(counts).ge(min_firms)).astype(int)
-        insample = p["R7"] == 1
-        for k in p.columns:
-            firms[f"pass_{k}_{r}"] = p[k]
-        firms[f"in_sample_{r}"] = insample.astype(int)
+        firms[f"usable_{r}"] = usable[r].astype(int)
+        s = insample & usable[r]
+        firms[f"in_sample_{r}"] = s.astype(int)
+        ratios.append({"ratio": label, "firms": int(s.sum()), "countries": int(df.loc[s, "iso3"].nunique()),
+                       "weight_pct": w[s].sum(), "firms_without_it": int((insample & ~usable[r]).sum())})
+    ratios.append({"ratio": "any (the sample)", "firms": int(insample.sum()),
+                   "countries": int(df.loc[insample, "iso3"].nunique()), "weight_pct": w[insample].sum(),
+                   "firms_without_it": 0})
+    ratios = pd.DataFrame(ratios)
+    log("\nThe final sample and the firms with each ratio:")
+    log(ratios.round(2).to_string(index=False))
 
-        remaining = pd.Series(True, index=df.index)
-        ledger.append({"ratio": label, "rule_id": "-", "rule": "firms in the TTM sample", "removed": 0,
-                       "remaining": int(remaining.sum()), "weight_remaining": round(df["weight_pct"].sum(), 2)})
-        for _, rule in rules.iterrows():
-            rid = rule["rule_id"]
-            keep = remaining & (p[rid] == 1)
-            ledger.append({"ratio": label, "rule_id": rid, "rule": rule["rule"],
-                           "removed": int((remaining & ~keep).sum()), "remaining": int(keep.sum()),
-                           "weight_remaining": round(df.loc[keep, "weight_pct"].sum(), 2)})
-            remaining = keep
-        assert remaining.equals(insample), r
-        assert ledger[-1]["remaining"] == int(insample.sum())
-        removed_total = sum(x["removed"] for x in ledger if x["ratio"] == label)
-        assert removed_total + int(insample.sum()) == EXPECTED_FIRMS, r
+    per_country = firms[firms["in_sample"] == 1].groupby(["iso3", "country"])[
+        ["in_sample"] + [f"in_sample_{r}" for r in RATIOS]].sum()
+    per_country.columns = ["sample"] + list(RATIOS.values())
+    per_country = per_country.sort_values("sample", ascending=False).reset_index()
 
-        lost = (p["R1"] == 1) & ~insample
-        for c in COMPARE:
-            retained.append({"ratio": label, "variable": c, "kept_n": int(df.loc[insample, c].notna().sum()),
-                             "kept_mean": df.loc[insample, c].mean(), "kept_median": df.loc[insample, c].median(),
-                             "lost_n": int(df.loc[lost, c].notna().sum()), "lost_mean": df.loc[lost, c].mean(),
-                             "lost_median": df.loc[lost, c].median()})
-        log(f"{label}: sample {int(insample.sum()):,} firms, {df.loc[insample, 'iso3'].nunique()} countries, "
-            f"{df.loc[insample, 'weight_pct'].sum():.2f}% of index weight")
+    cov = pd.DataFrame({"iso3": df["iso3"], "country": df["country"], "firms": 1,
+                        "non_financial": p["R3"].astype(int),
+                        "no_balance_sheet_at_end": (p["R3"] & ~p["R0"]).astype(int), "in_sample": insample.astype(int),
+                        "weight_pct": w, "weight_in_sample": w.where(insample, 0)})
+    cov = cov.groupby(["iso3", "country"]).sum().reset_index().sort_values("firms", ascending=False)
+    cov["share_no_balance_sheet"] = cov["no_balance_sheet_at_end"] / cov["non_financial"]
+    log("\nNon-financial firms without a balance sheet at the end, by country (top 8):")
+    log(cov.sort_values("no_balance_sheet_at_end", ascending=False).head(8)[
+        ["country", "non_financial", "no_balance_sheet_at_end", "share_no_balance_sheet", "in_sample"]]
+        .round(2).to_string(index=False))
 
-    ledger = pd.DataFrame(ledger)
-    flow = ledger.pivot_table(index=["rule_id", "rule"], columns="ratio", values="removed", sort=False)
-    flow = flow[list(RATIOS.values())]
-    log("\nSample flow (firms removed by the first rule they fail):")
-    log(ledger.pivot_table(index=["rule_id", "rule"], columns="ratio", values="remaining", sort=False)
-        [list(RATIOS.values())].to_string())
+    lost = p["R3"] & ~insample
+    kept = pd.DataFrame([{"variable": c, "kept_n": int(df.loc[insample, c].notna().sum()),
+                          "kept_mean": df.loc[insample, c].mean(), "kept_median": df.loc[insample, c].median(),
+                          "lost_n": int(df.loc[lost, c].notna().sum()), "lost_mean": df.loc[lost, c].mean(),
+                          "lost_median": df.loc[lost, c].median()} for c in COMPARE])
+    big = cov[cov["non_financial"] >= min_firms].copy()
+    big["corruption"] = big["iso3"].map(df.groupby("iso3")["corruption_avg5"].first())
+    big["share_lost"] = 1 - big["in_sample"] / big["non_financial"]
+    big = big[(big["corruption"].notna()) & (big["in_sample"] > 0)]
+    log(f"\nShare of non-financial firms lost vs control of corruption, {len(big)} sample countries: "
+        f"r = {big['share_lost'].corr(big['corruption']):.2f}; without India "
+        f"{big[big.iso3 != 'IND']['share_lost'].corr(big[big.iso3 != 'IND']['corruption']):.2f}")
 
-    per_country = firms.groupby(["iso3", "country"])[[f"in_sample_{r}" for r in RATIOS]].sum()
-    per_country.columns = list(RATIOS.values())
-    per_country = per_country[(per_country > 0).any(axis=1)].sort_values("EV/Sales", ascending=False).reset_index()
-    retained = pd.DataFrame(retained)
-    log("\nKept vs lost after R1 (medians), EV/Sales:")
-    log(retained[retained.ratio == "EV/Sales"][["variable", "kept_median", "lost_median", "lost_n"]]
-        .round(3).to_string(index=False))
-
-    summary = pd.DataFrame([{"ratio": l, "firms": int(firms[f"in_sample_{r}"].sum()),
-                             "countries": int(firms.loc[firms[f"in_sample_{r}"] == 1, "iso3"].nunique())}
-                            for r, l in RATIOS.items()])
-    with pd.ExcelWriter(OUT_XLSX) as w:
-        ledger.to_excel(w, sheet_name="Ledger", index=False)
-        flow.to_excel(w, sheet_name="Flow")
-        firms.to_excel(w, sheet_name="Firms", index=False)
-        per_country.to_excel(w, sheet_name="Firms per country", index=False)
-        retained.round(4).to_excel(w, sheet_name="Retained vs lost", index=False)
-        summary.to_excel(w, sheet_name="Summary", index=False)
+    with pd.ExcelWriter(OUT_XLSX) as xl:
+        flow.round(4).to_excel(xl, sheet_name="Flow", index=False)
+        ratios.round(4).to_excel(xl, sheet_name="Ratios", index=False)
+        firms.to_excel(xl, sheet_name="Firms", index=False)
+        per_country.to_excel(xl, sheet_name="Firms per country", index=False)
+        cov.round(4).to_excel(xl, sheet_name="Coverage", index=False)
+        kept.round(4).to_excel(xl, sheet_name="Kept vs lost", index=False)
+        ratios.round(4).to_excel(xl, sheet_name="Summary", index=False)
     log(f"\nWrote: {OUT_XLSX}")
     with open(OUT_LOG, "w", encoding="utf-8") as fh:
         fh.write("\n".join(log_lines) + "\n")
