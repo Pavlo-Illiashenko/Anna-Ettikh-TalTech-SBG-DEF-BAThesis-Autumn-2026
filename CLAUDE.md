@@ -38,11 +38,13 @@ never edited above its Deviations section; changes are appended as deviations **
 the affected results are run. Language: "is associated with", never causal.
 
 ## Where things are synced
-- **Code → GitHub**: Pavlo's repo (`origin`), branch `ttm-pipeline`. Push only when Anna
+- **Code → GitHub**: Pavlo's repo (`origin`), branch `main` (work branch `ttm-pipeline`, merged 16 Dec). Push only when Anna
   says so. Only code and its documentation are tracked: `Scripts/`, `README.md`, this file,
   `requirements.txt`, `.gitignore`, and in `Docs/` the pipeline overview, the project log and
   `Anna's documents/Analysis plan.md` (the pre-registration), plus the archived FY2025 code
-  documentation. Thesis documents travel via OneDrive only; never `Input/`, `Output/` or licensed data.
+  documentation. Thesis documents travel via OneDrive only, with one exception: the online appendix
+  `Docs/Ettikh_online_appendix.md` (raw model output, aggregates only), which the thesis links to
+  (supervisor's request, 16 Dec). Never `Input/`, `Output/` or licensed data.
 - **Data and documents → OneDrive** shared folder: this folder *is* the upload set; upload
   `Input/`, `Output/`, `Docs/` and `Scripts/` stage by stage, same names as here.
 - New files from the shared folder go to `_incoming/` (gitignored) before they are filed.

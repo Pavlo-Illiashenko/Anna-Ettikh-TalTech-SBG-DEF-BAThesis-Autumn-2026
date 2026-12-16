@@ -175,6 +175,13 @@ reports how much of the country part of R-squared the five variables of M4 reach
 EV/Sales / EV/EBITDA / P/E. Weighted by firms the spread of the gaps halves (0.33 → 0.17); counting
 each country once it does not shrink. No earlier number changed.
 
+**16 Dec · Online appendix on GitHub; branch merged into `main`.** At the supervisor's request the raw
+output of all 77 reported models is published as `Docs/Ettikh_online_appendix.md` (aggregates only, so
+the Yahoo Finance terms are respected) and linked from Section 2.4 and the list of references, together
+with the repository. The thesis now states one significance rule: for the hypotheses and the country
+variables the p-value from the wild cluster bootstrap decides (below 0.05 significant, below 0.10 weakly
+significant); H1 is reported as rejected. No script or number changed.
+
 ---
 
 ## Descriptive findings (stage 9)

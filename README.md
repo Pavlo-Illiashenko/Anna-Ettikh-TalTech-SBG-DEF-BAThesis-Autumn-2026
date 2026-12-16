@@ -16,6 +16,7 @@ results to mid-2026, 5,000–5,500 in the estimation samples, 31–33 countries.
 |---|---|
 | `Scripts/`: every script, one per step | `Input/`: judgment tables (Excel) |
 | `Docs/*.md`: pipeline overview, project log | `Output/`: all downloads and results |
+| `Docs/Ettikh_online_appendix.md`: the thesis's online appendix (raw model output) | |
 | `Docs/Anna's documents/Analysis plan.md`: the pre-registration | Thesis documents: draft, findings, variable definitions, defence Q&A |
 
 Data and Office files are not committed: the raw downloads are licensed (Yahoo Finance,
@@ -51,6 +52,7 @@ part of this pipeline.
 - [`Docs/Pipeline overview.md`](Docs/Pipeline%20overview.md): what every step does and why. Read first.
 - [`Docs/Project log.md`](Docs/Project%20log.md): what changed, why and when, plus the descriptive findings.
 - [`Docs/Anna's documents/Analysis plan.md`](Docs/Anna's%20documents/Analysis%20plan.md): the pre-registration (hypotheses, models, reading rules, dated deviations).
+- [`Docs/Ettikh_online_appendix.md`](Docs/Ettikh_online_appendix.md): the online appendix of the thesis, unedited output of every reported model.
 - [`CLAUDE.md`](CLAUDE.md): working rules for the project.
 
 ## Running it
