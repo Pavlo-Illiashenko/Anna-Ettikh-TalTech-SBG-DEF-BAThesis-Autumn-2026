@@ -1,6 +1,6 @@
 # Online appendix: raw software output
 
-Unedited output (Python, statsmodels) of every model reported in the bachelor's thesis *Cross-country differences in valuation multiples: firm characteristics, economic conditions, corruption and disclosure in 31 countries* (Anna Ettikh, Tallinn University of Technology, School of Business and Governance, 2026). Each extract names the table, figure or section it belongs to. The tables print the p-values with country-clustered standard errors; the p-values from the wild cluster bootstrap are computed separately and are printed in Table 8, Appendix 4 and Appendix 5 of the thesis. The code that produces this output is in `Scripts/` of this repository.
+Unedited output (Python, statsmodels) of every model reported in the bachelor's thesis *Cross-country differences in valuation multiples: firm characteristics, economic conditions, corruption and disclosure in 31 countries* (Anna Ettikh, Tallinn University of Technology, School of Business and Governance, 2026). Each extract names the table, figure or section it belongs to. The tables print the p-values with country-clustered standard errors; the p-values from the wild cluster bootstrap (9,999 draws), which decide significance for the hypotheses and the country variables, are printed in Table 8, Appendix 4 and Appendix 5 of the thesis and, as raw output, in the last two extracts below. The code that produces this output is in `Scripts/` of this repository.
 
 ## Extract 1. COUNTRY GAPS EV/Sales
 
@@ -4316,4 +4316,123 @@ Kurtosis:                       5.217   Cond. No.                         709.
 ==============================================================================
 Notes:
 [1] Standard Errors are robust to cluster correlation (cluster)
+```
+
+## Extract 78. WILD CLUSTER BOOTSTRAP: TESTS OF RECORD
+
+Relates to Table 8 and Section 3.2 (H1 in M3, H2a in M4, H2b in M5).
+
+```
+TESTS OF RECORD (wild cluster bootstrap, 9999 draws)
+hypothesis        dv    coef     se  p_cluster  p_wild_bootstrap  ci_low  ci_high    n  clusters                             reading
+        H1  EV/Sales -0.1336 0.1219     0.2819            0.4283 -0.3825   0.1154 5413        31     not supported (not significant)
+       H2a  EV/Sales -0.0332 0.0146     0.0304            0.1402 -0.0631  -0.0034 5413        31     not supported (not significant)
+       H2b  EV/Sales -0.0191 0.0454     0.6771            0.6690 -0.1119   0.0737 3972        31 inconclusive (CI wider than +-0.05)
+        H1 EV/EBITDA -0.1386 0.1333     0.3068            0.6169 -0.4109   0.1337 5030        31     not supported (not significant)
+       H2a EV/EBITDA -0.0080 0.0180     0.6575            0.6956 -0.0447   0.0287 5030        31     not supported (not significant)
+       H2b EV/EBITDA  0.0121 0.0467     0.7978            0.8503 -0.0832   0.1074 3739        31 inconclusive (CI wider than +-0.05)
+        H1       P/E -0.0996 0.1353     0.4675            0.6115 -0.3759   0.1768 4555        31     not supported (not significant)
+       H2a       P/E -0.0467 0.0216     0.0385            0.2046 -0.0908  -0.0026 4555        31     not supported (not significant)
+       H2b       P/E -0.0077 0.0469     0.8705            0.8592 -0.1035   0.0881 3434        31 inconclusive (CI wider than +-0.05)
+```
+
+## Extract 79. WILD CLUSTER BOOTSTRAP: COUNTRY VARIABLES OF M2 AND M3
+
+Relates to Section 3.2 (p_wcb = p-value from the wild cluster bootstrap) and the checks in Section 3.3.
+
+```
+COUNTRY VARIABLES OF M2 AND M3
+              sample        dv                                model        variable   coef    se     p  p_wcb  adj_r2    sd    n  clusters
+        final sample  EV/Sales                                   M2 corruption_avg5  0.256 0.085 0.005  0.002   0.251 0.723 5413        31
+        final sample  EV/Sales                                   M2     growth_avg5  0.203 0.046 0.000  0.014   0.251 1.534 5413        31
+        final sample  EV/Sales                                   M2  inflation_avg5 -0.004 0.004 0.302  0.899   0.251 6.625 5413        31
+        final sample  EV/Sales M2 with income instead of corruption   ln_gdppc_avg5  0.294 0.070 0.000  0.003   0.264 0.826 5413        31
+        final sample  EV/Sales M2 with income instead of corruption     growth_avg5  0.208 0.037 0.000  0.001   0.264 1.534 5413        31
+        final sample  EV/Sales M2 with income instead of corruption  inflation_avg5 -0.009 0.002 0.001  0.921   0.264 6.625 5413        31
+        final sample  EV/Sales                                   M3 corruption_avg5 -0.134 0.122 0.282  0.428   0.265 0.723 5413        31
+        final sample  EV/Sales                                   M3   ln_gdppc_avg5  0.379 0.091 0.000  0.131   0.265 0.826 5413        31
+        final sample  EV/Sales                                   M3     growth_avg5  0.189 0.041 0.000  0.001   0.265 1.534 5413        31
+        final sample  EV/Sales                                   M3  inflation_avg5 -0.011 0.003 0.000  0.741   0.265 6.625 5413        31
+  later price window  EV/Sales                                   M2 corruption_avg5  0.245 0.086 0.008  0.002   0.241 0.730 5107        31
+  later price window  EV/Sales                                   M2     growth_avg5  0.184 0.045 0.000  0.018   0.241 1.536 5107        31
+  later price window  EV/Sales                                   M2  inflation_avg5 -0.007 0.004 0.075  0.902   0.241 6.728 5107        31
+  later price window  EV/Sales M2 with income instead of corruption   ln_gdppc_avg5  0.276 0.071 0.001  0.007   0.252 0.825 5107        31
+  later price window  EV/Sales M2 with income instead of corruption     growth_avg5  0.188 0.036 0.000  0.002   0.252 1.536 5107        31
+  later price window  EV/Sales M2 with income instead of corruption  inflation_avg5 -0.012 0.002 0.000  0.906   0.252 6.728 5107        31
+  later price window  EV/Sales                                   M3 corruption_avg5 -0.114 0.127 0.378  0.506   0.253 0.730 5107        31
+  later price window  EV/Sales                                   M3   ln_gdppc_avg5  0.349 0.096 0.001  0.214   0.253 0.825 5107        31
+  later price window  EV/Sales                                   M3     growth_avg5  0.173 0.040 0.000  0.002   0.253 1.536 5107        31
+  later price window  EV/Sales                                   M3  inflation_avg5 -0.013 0.003 0.000  0.749   0.253 6.728 5107        31
+latest balance sheet  EV/Sales                                   M2 corruption_avg5  0.236 0.074 0.003  0.002   0.249 0.751 6063        32
+latest balance sheet  EV/Sales                                   M2     growth_avg5  0.179 0.040 0.000  0.019   0.249 1.818 6063        32
+latest balance sheet  EV/Sales                                   M2  inflation_avg5 -0.004 0.004 0.262  0.754   0.249 6.273 6063        32
+latest balance sheet  EV/Sales M2 with income instead of corruption   ln_gdppc_avg5  0.274 0.067 0.000  0.001   0.262 1.029 6063        32
+latest balance sheet  EV/Sales M2 with income instead of corruption     growth_avg5  0.216 0.036 0.000  0.000   0.262 1.818 6063        32
+latest balance sheet  EV/Sales M2 with income instead of corruption  inflation_avg5 -0.009 0.003 0.007  0.912   0.262 6.273 6063        32
+latest balance sheet  EV/Sales                                   M3 corruption_avg5 -0.031 0.090 0.732  0.771   0.262 0.751 6063        32
+latest balance sheet  EV/Sales                                   M3   ln_gdppc_avg5  0.290 0.078 0.001  0.103   0.262 1.029 6063        32
+latest balance sheet  EV/Sales                                   M3     growth_avg5  0.213 0.037 0.000  0.004   0.262 1.818 6063        32
+latest balance sheet  EV/Sales                                   M3  inflation_avg5 -0.009 0.003 0.006  0.873   0.262 6.273 6063        32
+        final sample EV/EBITDA                                   M2 corruption_avg5  0.184 0.069 0.013  0.013   0.233 0.728 5030        31
+        final sample EV/EBITDA                                   M2     growth_avg5  0.160 0.029 0.000  0.003   0.233 1.541 5030        31
+        final sample EV/EBITDA                                   M2  inflation_avg5 -0.011 0.003 0.002  0.579   0.233 6.732 5030        31
+        final sample EV/EBITDA M2 with income instead of corruption   ln_gdppc_avg5  0.227 0.074 0.005  0.043   0.247 0.826 5030        31
+        final sample EV/EBITDA M2 with income instead of corruption     growth_avg5  0.167 0.029 0.000  0.001   0.247 1.541 5030        31
+        final sample EV/EBITDA M2 with income instead of corruption  inflation_avg5 -0.015 0.003 0.000  0.701   0.247 6.732 5030        31
+        final sample EV/EBITDA                                   M3 corruption_avg5 -0.139 0.133 0.307  0.617   0.249 0.728 5030        31
+        final sample EV/EBITDA                                   M3   ln_gdppc_avg5  0.316 0.124 0.017  0.477   0.249 0.826 5030        31
+        final sample EV/EBITDA                                   M3     growth_avg5  0.148 0.033 0.000  0.004   0.249 1.541 5030        31
+        final sample EV/EBITDA                                   M3  inflation_avg5 -0.016 0.003 0.000  0.603   0.249 6.732 5030        31
+  later price window EV/EBITDA                                   M2 corruption_avg5  0.180 0.067 0.011  0.013   0.231 0.735 4743        31
+  later price window EV/EBITDA                                   M2     growth_avg5  0.146 0.027 0.000  0.004   0.231 1.542 4743        31
+  later price window EV/EBITDA                                   M2  inflation_avg5 -0.014 0.003 0.000  0.590   0.231 6.835 4743        31
+  later price window EV/EBITDA M2 with income instead of corruption   ln_gdppc_avg5  0.217 0.074 0.006  0.046   0.243 0.827 4743        31
+  later price window EV/EBITDA M2 with income instead of corruption     growth_avg5  0.153 0.028 0.000  0.003   0.243 1.542 4743        31
+  later price window EV/EBITDA M2 with income instead of corruption  inflation_avg5 -0.017 0.003 0.000  0.690   0.243 6.835 4743        31
+  later price window EV/EBITDA                                   M3 corruption_avg5 -0.124 0.137 0.374  0.678   0.245 0.735 4743        31
+  later price window EV/EBITDA                                   M3   ln_gdppc_avg5  0.298 0.131 0.030  0.576   0.245 0.827 4743        31
+  later price window EV/EBITDA                                   M3     growth_avg5  0.136 0.031 0.000  0.004   0.245 1.542 4743        31
+  later price window EV/EBITDA                                   M3  inflation_avg5 -0.019 0.003 0.000  0.614   0.245 6.835 4743        31
+latest balance sheet EV/EBITDA                                   M2 corruption_avg5  0.175 0.062 0.008  0.008   0.230 0.757 5663        32
+latest balance sheet EV/EBITDA                                   M2     growth_avg5  0.152 0.023 0.000  0.002   0.230 1.838 5663        32
+latest balance sheet EV/EBITDA                                   M2  inflation_avg5 -0.011 0.003 0.003  0.652   0.230 6.357 5663        32
+latest balance sheet EV/EBITDA M2 with income instead of corruption   ln_gdppc_avg5  0.202 0.073 0.010  0.035   0.243 1.039 5663        32
+latest balance sheet EV/EBITDA M2 with income instead of corruption     growth_avg5  0.179 0.029 0.000  0.001   0.243 1.838 5663        32
+latest balance sheet EV/EBITDA M2 with income instead of corruption  inflation_avg5 -0.014 0.002 0.000  0.505   0.243 6.357 5663        32
+latest balance sheet EV/EBITDA                                   M3 corruption_avg5 -0.022 0.095 0.821  0.881   0.243 0.757 5663        32
+latest balance sheet EV/EBITDA                                   M3   ln_gdppc_avg5  0.213 0.104 0.049  0.324   0.243 1.039 5663        32
+latest balance sheet EV/EBITDA                                   M3     growth_avg5  0.177 0.029 0.000  0.001   0.243 1.838 5663        32
+latest balance sheet EV/EBITDA                                   M3  inflation_avg5 -0.014 0.002 0.000  0.437   0.243 6.357 5663        32
+        final sample       P/E                                   M2 corruption_avg5  0.227 0.075 0.005  0.006   0.264 0.727 4555        31
+        final sample       P/E                                   M2     growth_avg5  0.183 0.038 0.000  0.014   0.264 1.547 4555        31
+        final sample       P/E                                   M2  inflation_avg5 -0.006 0.004 0.183  0.832   0.264 5.917 4555        31
+        final sample       P/E M2 with income instead of corruption   ln_gdppc_avg5  0.256 0.065 0.000  0.010   0.279 0.828 4555        31
+        final sample       P/E M2 with income instead of corruption     growth_avg5  0.183 0.032 0.000  0.002   0.279 1.547 4555        31
+        final sample       P/E M2 with income instead of corruption  inflation_avg5 -0.010 0.002 0.000  0.853   0.279 5.917 4555        31
+        final sample       P/E                                   M3 corruption_avg5 -0.100 0.135 0.468  0.611   0.280 0.727 4555        31
+        final sample       P/E                                   M3   ln_gdppc_avg5  0.320 0.111 0.007  0.295   0.280 0.828 4555        31
+        final sample       P/E                                   M3     growth_avg5  0.170 0.037 0.000  0.006   0.280 1.547 4555        31
+        final sample       P/E                                   M3  inflation_avg5 -0.011 0.003 0.000  0.761   0.280 5.917 4555        31
+  later price window       P/E                                   M2 corruption_avg5  0.219 0.075 0.006  0.006   0.261 0.735 4289        31
+  later price window       P/E                                   M2     growth_avg5  0.167 0.037 0.000  0.013   0.261 1.551 4289        31
+  later price window       P/E                                   M2  inflation_avg5 -0.009 0.004 0.045  0.856   0.261 6.050 4289        31
+  later price window       P/E M2 with income instead of corruption   ln_gdppc_avg5  0.245 0.067 0.001  0.015   0.275 0.829 4289        31
+  later price window       P/E M2 with income instead of corruption     growth_avg5  0.168 0.032 0.000  0.004   0.275 1.551 4289        31
+  later price window       P/E M2 with income instead of corruption  inflation_avg5 -0.013 0.003 0.000  0.872   0.275 6.050 4289        31
+  later price window       P/E                                   M3 corruption_avg5 -0.092 0.142 0.525  0.665   0.275 0.735 4289        31
+  later price window       P/E                                   M3   ln_gdppc_avg5  0.305 0.119 0.016  0.374   0.275 0.829 4289        31
+  later price window       P/E                                   M3     growth_avg5  0.156 0.036 0.000  0.005   0.275 1.551 4289        31
+  later price window       P/E                                   M3  inflation_avg5 -0.014 0.003 0.000  0.822   0.275 6.050 4289        31
+latest balance sheet       P/E                                   M2 corruption_avg5  0.217 0.067 0.003  0.005   0.262 0.758 5167        32
+latest balance sheet       P/E                                   M2     growth_avg5  0.167 0.031 0.000  0.011   0.262 1.861 5167        32
+latest balance sheet       P/E                                   M2  inflation_avg5 -0.006 0.004 0.156  0.721   0.262 5.576 5167        32
+latest balance sheet       P/E M2 with income instead of corruption   ln_gdppc_avg5  0.230 0.063 0.001  0.005   0.275 1.052 5167        32
+latest balance sheet       P/E M2 with income instead of corruption     growth_avg5  0.193 0.030 0.000  0.000   0.275 1.861 5167        32
+latest balance sheet       P/E M2 with income instead of corruption  inflation_avg5 -0.009 0.003 0.007  0.901   0.275 5.576 5167        32
+latest balance sheet       P/E                                   M3 corruption_avg5  0.012 0.096 0.905  0.927   0.275 0.758 5167        32
+latest balance sheet       P/E                                   M3   ln_gdppc_avg5  0.224 0.088 0.017  0.191   0.275 1.052 5167        32
+latest balance sheet       P/E                                   M3     growth_avg5  0.194 0.032 0.000  0.002   0.275 1.861 5167        32
+latest balance sheet       P/E                                   M3  inflation_avg5 -0.009 0.003 0.007  0.854   0.275 5.576 5167        32
+final sample: across 31 countries corruption vs income 0.875, vs disclosure -0.348
+latest balance sheet: across 32 countries corruption vs income 0.876, vs disclosure -0.344
 ```
