@@ -30,6 +30,15 @@ What it does
     show how much of the differences each step removes, the same-sector
     comparison across countries, and simple country-level correlations.
 
+    Last, it links the country effects to the country variables (Analysis plan,
+    Deviation 5): the share of the R-squared added by country dummies that the five
+    country variables of M4 reach on their own, for all countries and without China
+    and the United States, and the gap to US firms that remains after M4 (the
+    difference of the mean residuals, as exp(d) - 1). A description of the fit. The
+    spread of the gaps before and after M4 is given twice: weighted by firms and
+    counting each country once, because M4 is fitted on firms and therefore fits the
+    countries with many firms best.
+
 Reads:
     Output/10. Estimation sample/10.2. Winsorise and transform.xlsx
         (sheets Sample, EV_Sales, EV_EBITDA, PE)
@@ -41,6 +50,9 @@ Produces:
         Country x sector  ratio x country x sector: firms, median, relative to the sector median
         Sectors           ratio x sector: firms, median
         Correlations      ratio: gaps vs country variables, one observation per country
+        Explained         ratio x sample: R-squared of the three models, share of the country part
+        Spread            ratio: spread of the gaps before and after M4, two ways of counting
+        Remaining gaps    ratio x country: adjusted gap and gap that remains after M4
         Summary
     Output/10. Estimation sample/10.3. Country comparison raw.txt
     Output/10. Estimation sample/10.3. Country comparison log.txt
@@ -74,6 +86,7 @@ COUNTRY = f"C(iso3, Treatment('{BASE}'))"
 FIRM = "size + leverage + roa + growth + end_2026_05 + end_2026_07 + end_2026_08 + rebuilt"
 STEPS = {"country only": COUNTRY, "+ sector": f"{COUNTRY} + C(sector)",
          "+ sector and firm controls": f"{COUNTRY} + C(sector) + {FIRM}"}
+M4_COUNTRY = "corruption_avg5 + ln_gdppc_avg5 + growth_avg5 + inflation_avg5 + disclosure_last"
 COUNTRY_VARS = {"corruption_avg5": "control of corruption", "ln_gdppc_avg5": "ln GDP per capita",
                 "growth_avg5": "GDP growth", "inflation_avg5": "inflation", "disclosure_last": "disclosure index"}
 
@@ -103,7 +116,7 @@ def main():
     log(f"Final sample: {len(sample):,} firms, {sample['iso3'].nunique()} countries; common sector mix: "
         + ", ".join(f"{k} {v:.1%}" for k, v in mix.items()))
 
-    rows, steps, cells, sectors, corrs, raw = [], [], [], [], [], []
+    rows, steps, cells, sectors, corrs, raw, explained, remaining = [], [], [], [], [], [], [], []
     for sheet, label in RATIOS.items():
         d = pd.read_excel(IN_XLSX, sheet_name=sheet)
         fits = {}
@@ -152,6 +165,24 @@ def main():
         for v, name in COUNTRY_VARS.items():
             corrs.append({"ratio": label, "variable": name, "countries": len(t), "r_with_gap": t["coef"].corr(t[v])})
 
+        for name, drop in (("all countries", []), ("without China and the United States", ["CHN", "USA"])):
+            x = d[~d["iso3"].isin(drop)]
+            timing = [v for v in ("end_2026_05", "end_2026_07", "end_2026_08", "rebuilt") if x[v].nunique() > 1]
+            firm = "size + leverage + roa + growth + C(sector) + " + " + ".join(timing)
+            r_firm = smf.ols(f"ln_dv ~ {firm}", x).fit().rsquared
+            m4 = smf.ols(f"ln_dv ~ {firm} + {M4_COUNTRY}", x).fit()
+            r_all = smf.ols(f"ln_dv ~ {firm} + C(iso3)", x).fit().rsquared
+            explained.append({"ratio": label, "sample": name, "firms": len(x), "countries": x["iso3"].nunique(),
+                              "r2_firm_and_sector": r_firm, "r2_plus_country_variables": m4.rsquared,
+                              "r2_plus_country_dummies": r_all, "country_part_of_r2": r_all - r_firm,
+                              "share_reached_by_country_variables_pct": 100 * (m4.rsquared - r_firm) / (r_all - r_firm)})
+            if not drop:
+                left = m4.resid.groupby(x["iso3"]).mean()
+                for iso in t["iso3"]:
+                    remaining.append({"ratio": label, "iso3": iso, "country": t.set_index("iso3").loc[iso, "country"],
+                                      "gap_pct": 100 * (np.exp(t.set_index("iso3").loc[iso, "coef"]) - 1),
+                                      "remaining_gap_pct": 100 * (np.exp(left[iso] - left[BASE]) - 1)})
+
         for s, g in d.groupby("sector"):
             sectors.append({"ratio": label, "sector": s, "firms": len(g), "median": g["ratio_w"].median()})
         for (iso, name, s), g in d.groupby(["iso3", "country", "sector"]):
@@ -160,7 +191,8 @@ def main():
                               "median": g["ratio_w"].median(), "relative_to_sector": g["ratio_w"].median() / sec_med[s]})
 
     out = pd.DataFrame(rows).sort_values(["ratio", "coef"])
-    steps, cells, sectors, corrs = (pd.DataFrame(x) for x in (steps, cells, sectors, corrs))
+    steps, cells, sectors, corrs, explained, remaining = (
+        pd.DataFrame(x) for x in (steps, cells, sectors, corrs, explained, remaining))
     us = out[out["iso3"] == BASE].set_index("ratio")["raw_median"]
     usr = out[out["iso3"] == BASE].set_index("ratio")["reweighted_median"]
     out["raw_vs_us_pct"] = 100 * (out["raw_median"] / out["ratio"].map(us) - 1)
@@ -177,6 +209,27 @@ def main():
     log(steps.round(3).to_string(index=False))
     log("\nGaps and country variables, one observation per country (correlation):")
     log(corrs.pivot(index="variable", columns="ratio", values="r_with_gap").round(2).to_string())
+    spread = []
+    n_firms = out.set_index(["ratio", "iso3"])["firms"]
+    for label, g in remaining.groupby("ratio", sort=False):
+        a, b = np.log(1 + g["gap_pct"] / 100), np.log(1 + g["remaining_gap_pct"] / 100)
+        w = g["iso3"].map(n_firms[label]).to_numpy(float)
+
+        def weighted_sd(v):
+            return float(np.sqrt(np.average((v - np.average(v, weights=w)) ** 2, weights=w)))
+        other = (g["iso3"] != BASE).to_numpy()
+        one = smf.ols(f"coef ~ {M4_COUNTRY}", out[out["ratio"] == label]).fit()
+        spread.append({"ratio": label, "sd_by_firms_before": weighted_sd(a), "sd_by_firms_after": weighted_sd(b),
+                       "sd_each_country_once_before": a.std(), "sd_each_country_once_after": b.std(),
+                       "countries_closer_to_us": int((b.abs() < a.abs())[other].sum()), "countries": int(other.sum()),
+                       "r2_one_observation_per_country": one.rsquared, "adj_r2_one_observation_per_country": one.rsquared_adj})
+    spread = pd.DataFrame(spread)
+    log("\nSpread of the country gaps (logs) before and after the country variables of M4:")
+    log(spread.round(3).T.to_string(header=False))
+    log("\nHow much of the country part of R-squared the five country variables reach:")
+    log(explained.round(3).to_string(index=False))
+    log("\nGap to US firms in %, before and after the country variables of M4:")
+    log(remaining.pivot(index="country", columns="ratio", values=["gap_pct", "remaining_gap_pct"]).round(0).to_string())
     log(f"\nRobust vs clustered error of the gaps: the clustered error is on average "
         f"{(out['se_clustered_not_used'] / out['se_robust']).mean():.2f} times the robust one")
 
@@ -186,6 +239,9 @@ def main():
         cells.round(4).to_excel(xl, sheet_name="Country x sector", index=False)
         sectors.round(4).to_excel(xl, sheet_name="Sectors", index=False)
         corrs.round(4).to_excel(xl, sheet_name="Correlations", index=False)
+        explained.round(5).to_excel(xl, sheet_name="Explained", index=False)
+        spread.round(5).to_excel(xl, sheet_name="Spread", index=False)
+        remaining.round(3).to_excel(xl, sheet_name="Remaining gaps", index=False)
         steps[steps["step"] == "+ sector and firm controls"].round(4).to_excel(xl, sheet_name="Summary", index=False)
     with open(OUT_RAW, "w", encoding="utf-8") as fh:
         fh.write("\n".join(raw))

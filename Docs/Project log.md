@@ -170,6 +170,11 @@ the supervisor's feedback of 23 Nov (P1–P7) and the pre-defence of 27 Nov.
   not part of the thesis.
 - Committed locally on branch `ttm-pipeline`; not pushed.
 
+**11 Dec · Country differences become the first research question (Deviation 5).** Step 10.3 now also
+reports how much of the country part of R-squared the five variables of M4 reach: 70 / 63 / 62% for
+EV/Sales / EV/EBITDA / P/E. Weighted by firms the spread of the gaps halves (0.33 → 0.17); counting
+each country once it does not shrink. No earlier number changed.
+
 ---
 
 ## Descriptive findings (stage 9)

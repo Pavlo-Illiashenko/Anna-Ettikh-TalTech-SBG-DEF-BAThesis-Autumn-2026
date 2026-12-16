@@ -246,3 +246,18 @@ explains it.
 sheet (5,440 → 6,092 firms, India 21 → 468): H1 and H2b unchanged; the disclosure coefficient
 becomes significantly negative in the strict test for EV/Sales and P/E (opposite to H2a).
 September dispersion: H2b unchanged; the two snapshots correlate at 0.92.
+
+**5. How much of the country differences the country variables account for (2026-12-11, added
+after all results above were seen; descriptive, not a test).** The thesis gets a first,
+descriptive research question: how large are the differences between countries once sector and
+firm characteristics are held equal (step 10.3)? The three existing questions, the hypotheses
+and the tests of record are unchanged. To link the two parts, step 10.3 also reports, per
+ratio, the share of the R-squared added by country dummies that the five country variables of
+M4 reach on their own, and the gap to US firms that remains after M4. Seen before writing
+this: an in-memory run giving shares of 62–70% (53–57% without China and the United States).
+It describes the fit in this sample with 31 countries and implies no cause.
+
+*Result and its limit.* Weighted by firms, the spread of the country gaps halves after M4
+(EV/Sales 0.33 → 0.17). Counting each country once it does not shrink (0.30 → 0.30), and the
+remaining gap of some small countries is larger than before (Ireland, Singapore, Sweden). M4
+is fitted on firms, so it fits the large markets. Both ways of counting are reported.
